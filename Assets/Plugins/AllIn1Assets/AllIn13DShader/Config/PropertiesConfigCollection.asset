@@ -56,7 +56,7 @@ MonoBehaviour:
         - FastLighting
         effectProperties:
         - parentEffect:
-            rid: 495407478454091982
+            rid: 7986905889455996928
           propertyIndex: 22
           propertyName: _ToonCutoff
           displayName: Toon Cutoff
@@ -71,7 +71,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091982
+            rid: 7986905889455996928
           propertyIndex: 23
           propertyName: _ToonSmoothness
           displayName: Toon Smoothness
@@ -86,7 +86,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091982
+            rid: 7986905889455996928
           propertyIndex: 24
           propertyName: _ToonRamp
           displayName: Toon Ramp
@@ -101,7 +101,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454091982
+            rid: 7986905889455996928
           propertyIndex: 25
           propertyName: _HalfLambertWrap
           displayName: Half Lambert
@@ -116,7 +116,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091982
+            rid: 7986905889455996928
           propertyIndex: 26
           propertyName: _HardnessFakeGI
           displayName: Fake GI Hardness
@@ -157,7 +157,7 @@ MonoBehaviour:
         - PBR
         effectProperties:
         - parentEffect:
-            rid: 495407478454091983
+            rid: 7986905889455996929
           propertyIndex: 28
           propertyName: _Metallic
           displayName: Metallic
@@ -172,7 +172,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091983
+            rid: 7986905889455996929
           propertyIndex: 29
           propertyName: _Smoothness
           displayName: Smoothness
@@ -187,7 +187,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091983
+            rid: 7986905889455996929
           propertyIndex: 30
           propertyName: _MetallicMapOn
           displayName: Use Metallic(R) / Smoothness(A) Map?
@@ -205,7 +205,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091983
+            rid: 7986905889455996929
           propertyIndex: 31
           propertyName: _MetallicMap
           displayName: Metallic Map
@@ -254,7 +254,7 @@ MonoBehaviour:
         - AnisotropicToon
         effectProperties:
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 33
           propertyName: _SpecularAtten
           displayName: Specular Attenuation
@@ -272,7 +272,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 34
           propertyName: _Shininess
           displayName: Shininess
@@ -289,7 +289,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 35
           propertyName: _AnisoShininess
           displayName: Aniso Shininess
@@ -306,7 +306,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 36
           propertyName: _SpecularToonCutoff
           displayName: Specular Toon Cutoff
@@ -322,7 +322,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 37
           propertyName: _SpecularToonSmoothness
           displayName: Specular Toon Smoothness
@@ -338,7 +338,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 38
           propertyName: _SpecularMap
           displayName: Specular Map
@@ -356,7 +356,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 39
           propertyName: _Anisotropy
           displayName: Anisotropy
@@ -398,7 +398,7 @@ MonoBehaviour:
         - Toon
         effectProperties:
         - parentEffect:
-            rid: 495407478454091985
+            rid: 7986905889455996931
           propertyIndex: 41
           propertyName: _ToonFactor
           displayName: Toon Factor
@@ -413,7 +413,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091985
+            rid: 7986905889455996931
           propertyIndex: 42
           propertyName: _ReflectionsAtten
           displayName: Attenuation
@@ -449,7 +449,7 @@ MonoBehaviour:
         - _NORMAL_MAP_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091986
+            rid: 7986905889455996932
           propertyIndex: 44
           propertyName: _NormalMap
           displayName: Normal Map
@@ -464,7 +464,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091986
+            rid: 7986905889455996932
           propertyIndex: 45
           propertyName: _NormalStrength
           displayName: Normal Strength
@@ -499,7 +499,7 @@ MonoBehaviour:
         - _FLAT_NORMALS_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091987
+            rid: 7986905889455996933
           propertyIndex: 47
           propertyName: _FlatNormalsBlend
           displayName: Blending
@@ -557,7 +557,7 @@ MonoBehaviour:
         - _AFFECTED_BY_LIGHTMAPS_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091988
+            rid: 7986905889455996934
           propertyIndex: 50
           propertyName: _LightmapColorCorrection
           displayName: Lightmap Color Correction?
@@ -574,7 +574,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091988
+            rid: 7986905889455996934
           propertyIndex: 51
           propertyName: _HueShiftLM
           displayName: Hue Shift
@@ -590,7 +590,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091988
+            rid: 7986905889455996934
           propertyIndex: 52
           propertyName: _HueSaturationLM
           displayName: Hue Saturation
@@ -606,7 +606,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091988
+            rid: 7986905889455996934
           propertyIndex: 53
           propertyName: _HueBrightnessLM
           displayName: Hue Brightness
@@ -622,7 +622,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091988
+            rid: 7986905889455996934
           propertyIndex: 54
           propertyName: _ContrastLM
           displayName: Contrast
@@ -638,7 +638,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091988
+            rid: 7986905889455996934
           propertyIndex: 55
           propertyName: _BrightnessLM
           displayName: Brightness
@@ -674,7 +674,7 @@ MonoBehaviour:
         - _CUSTOM_AMBIENT_LIGHT_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091989
+            rid: 7986905889455996935
           propertyIndex: 57
           propertyName: _CustomAmbientColor
           displayName: Custom Ambient Color
@@ -732,7 +732,7 @@ MonoBehaviour:
         - _RECEIVE_SHADOWS_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091990
+            rid: 7986905889455996936
           propertyIndex: 60
           propertyName: _ReceivedShadowsType
           displayName: Shadow Type
@@ -751,7 +751,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091990
+            rid: 7986905889455996936
           propertyIndex: 61
           propertyName: _ShadowCutoff
           displayName: Cutoff
@@ -789,7 +789,7 @@ MonoBehaviour:
         - _COLOR_RAMP_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091991
+            rid: 7986905889455996937
           propertyIndex: 15
           propertyName: _ColorRampLightingStage
           displayName: Stage
@@ -809,7 +809,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091991
+            rid: 7986905889455996937
           propertyIndex: 16
           propertyName: _ColorRampTex
           displayName: Color Ramp Tex
@@ -824,7 +824,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454091991
+            rid: 7986905889455996937
           propertyIndex: 17
           propertyName: _ColorRampLuminosity
           displayName: Color Ramp Luminosity
@@ -839,7 +839,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091991
+            rid: 7986905889455996937
           propertyIndex: 18
           propertyName: _ColorRampBlend
           displayName: Color Ramp Blend
@@ -854,7 +854,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091991
+            rid: 7986905889455996937
           propertyIndex: 19
           propertyName: _ColorRampTiling
           displayName: Tiling
@@ -869,7 +869,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091991
+            rid: 7986905889455996937
           propertyIndex: 20
           propertyName: _ColorRampScrollSpeed
           displayName: Scroll Speed
@@ -904,7 +904,7 @@ MonoBehaviour:
         - _AOMAP_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091992
+            rid: 7986905889455996938
           propertyIndex: 79
           propertyName: _AOMap
           displayName: AO Map
@@ -919,7 +919,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091992
+            rid: 7986905889455996938
           propertyIndex: 80
           propertyName: _AOMapStrength
           displayName: AO Strength
@@ -934,7 +934,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091992
+            rid: 7986905889455996938
           propertyIndex: 81
           propertyName: _AOContrast
           displayName: AO Contrast
@@ -949,7 +949,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091992
+            rid: 7986905889455996938
           propertyIndex: 82
           propertyName: _AOColor
           displayName: AO Color
@@ -984,7 +984,7 @@ MonoBehaviour:
         - _HIGHLIGHTS_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091993
+            rid: 7986905889455996939
           propertyIndex: 84
           propertyName: _HighlightsColor
           displayName: Highlights Color
@@ -999,7 +999,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091993
+            rid: 7986905889455996939
           propertyIndex: 85
           propertyName: _HighlightsStrength
           displayName: Highlights Strength
@@ -1014,7 +1014,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091993
+            rid: 7986905889455996939
           propertyIndex: 86
           propertyName: _HighlightCutoff
           displayName: Highlight Cutoff
@@ -1029,7 +1029,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091993
+            rid: 7986905889455996939
           propertyIndex: 87
           propertyName: _HighlightSmoothness
           displayName: Highlight Smoothness
@@ -1044,7 +1044,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091993
+            rid: 7986905889455996939
           propertyIndex: 88
           propertyName: _HighlightOffset
           displayName: Highlight Offset
@@ -1079,7 +1079,7 @@ MonoBehaviour:
         - _RIM_LIGHTING_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091994
+            rid: 7986905889455996940
           propertyIndex: 90
           propertyName: _RimLightingStage
           displayName: Stage
@@ -1101,7 +1101,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091994
+            rid: 7986905889455996940
           propertyIndex: 91
           propertyName: _RimColor
           displayName: Rim Color
@@ -1116,7 +1116,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091994
+            rid: 7986905889455996940
           propertyIndex: 92
           propertyName: _RimAttenuation
           displayName: Rim Attenuation
@@ -1131,7 +1131,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091994
+            rid: 7986905889455996940
           propertyIndex: 93
           propertyName: _MinRim
           displayName: Min Rim
@@ -1146,7 +1146,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091994
+            rid: 7986905889455996940
           propertyIndex: 94
           propertyName: _MaxRim
           displayName: Max Rim
@@ -1161,7 +1161,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091994
+            rid: 7986905889455996940
           propertyIndex: 95
           propertyName: _RimOffset
           displayName: Rim Offset
@@ -1196,7 +1196,7 @@ MonoBehaviour:
         - _GREYSCALE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091995
+            rid: 7986905889455996941
           propertyIndex: 97
           propertyName: _GreyScaleStage
           displayName: Stage
@@ -1215,7 +1215,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091995
+            rid: 7986905889455996941
           propertyIndex: 98
           propertyName: _GreyscaleLuminosity
           displayName: Luminosity
@@ -1230,7 +1230,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091995
+            rid: 7986905889455996941
           propertyIndex: 99
           propertyName: _GreyscaleTintColor
           displayName: Greyscale Tint
@@ -1245,7 +1245,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091995
+            rid: 7986905889455996941
           propertyIndex: 100
           propertyName: _GreyscaleBlending
           displayName: Blending
@@ -1280,7 +1280,7 @@ MonoBehaviour:
         - _POSTERIZE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091996
+            rid: 7986905889455996942
           propertyIndex: 102
           propertyName: _PosterizeNumColors
           displayName: Number of Colors
@@ -1295,7 +1295,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091996
+            rid: 7986905889455996942
           propertyIndex: 103
           propertyName: _PosterizeGamma
           displayName: Posterize Gamma
@@ -1330,7 +1330,7 @@ MonoBehaviour:
         - _HUE_SHIFT_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091997
+            rid: 7986905889455996943
           propertyIndex: 142
           propertyName: _HueShift
           displayName: Hue Shift
@@ -1345,7 +1345,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091997
+            rid: 7986905889455996943
           propertyIndex: 143
           propertyName: _HueSaturation
           displayName: Saturation
@@ -1360,7 +1360,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091997
+            rid: 7986905889455996943
           propertyIndex: 144
           propertyName: _HueBrightness
           displayName: Brightness
@@ -1395,7 +1395,7 @@ MonoBehaviour:
         - _EMISSION_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091998
+            rid: 7986905889455996944
           propertyIndex: 146
           propertyName: _EmissionSelfGlow
           displayName: Emission Self Glow
@@ -1410,7 +1410,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091998
+            rid: 7986905889455996944
           propertyIndex: 147
           propertyName: _EmissionColor
           displayName: Emission Color
@@ -1425,7 +1425,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091998
+            rid: 7986905889455996944
           propertyIndex: 148
           propertyName: _EmissionMap
           displayName: Emission Map
@@ -1460,7 +1460,7 @@ MonoBehaviour:
         - _HOLOGRAM_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 150
           propertyName: _HologramColor
           displayName: Hologram Color
@@ -1475,7 +1475,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 151
           propertyName: _HologramLineDirection
           displayName: Line Direction
@@ -1490,7 +1490,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 152
           propertyName: _HologramBaseAlpha
           displayName: Hologram Base Alpha
@@ -1505,7 +1505,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 153
           propertyName: _HologramScrollSpeed
           displayName: Hologram Scroll Speed
@@ -1520,7 +1520,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 154
           propertyName: _HologramFrequency
           displayName: Hologram Frequency
@@ -1535,7 +1535,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 155
           propertyName: _HologramAlpha
           displayName: Hologram Alpha
@@ -1550,7 +1550,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 156
           propertyName: _HologramAccentSpeed
           displayName: Hologram Accent Speed
@@ -1565,7 +1565,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 157
           propertyName: _HologramAccentFrequency
           displayName: Hologram Accent Frequency
@@ -1580,7 +1580,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 158
           propertyName: _HologramAccentAlpha
           displayName: Hologram Accent Alpha
@@ -1595,7 +1595,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 159
           propertyName: _HologramLineCenter
           displayName: Hologram Line Center
@@ -1610,7 +1610,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 160
           propertyName: _HologramLineSpacing
           displayName: Hologram Line Spacing
@@ -1625,7 +1625,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 161
           propertyName: _HologramLineSmoothness
           displayName: Hologram Line Smoothness
@@ -1640,7 +1640,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 162
           propertyName: _HologramBlend
           displayName: Hologram Blend
@@ -1675,7 +1675,7 @@ MonoBehaviour:
         - _MATCAP_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092000
+            rid: 7986905889455996946
           propertyIndex: 164
           propertyName: _MatcapBlendMode
           displayName: Blend Mode
@@ -1694,7 +1694,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092000
+            rid: 7986905889455996946
           propertyIndex: 165
           propertyName: _MatcapTex
           displayName: Matcap Tex
@@ -1709,7 +1709,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092000
+            rid: 7986905889455996946
           propertyIndex: 166
           propertyName: _MatcapIntensity
           displayName: Matcap Intensity
@@ -1724,7 +1724,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092000
+            rid: 7986905889455996946
           propertyIndex: 167
           propertyName: _MatcapBlend
           displayName: Matcap Blend
@@ -1759,7 +1759,7 @@ MonoBehaviour:
         - _HIT_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092001
+            rid: 7986905889455996947
           propertyIndex: 169
           propertyName: _HitColor
           displayName: Hit Color
@@ -1774,7 +1774,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092001
+            rid: 7986905889455996947
           propertyIndex: 170
           propertyName: _HitGlow
           displayName: Hit Glow
@@ -1789,7 +1789,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092001
+            rid: 7986905889455996947
           propertyIndex: 171
           propertyName: _HitBlend
           displayName: Hit Blend
@@ -1824,7 +1824,7 @@ MonoBehaviour:
         - _CONTRAST_BRIGHTNESS_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092002
+            rid: 7986905889455996948
           propertyIndex: 173
           propertyName: _Contrast
           displayName: Contrast
@@ -1839,7 +1839,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092002
+            rid: 7986905889455996948
           propertyIndex: 174
           propertyName: _Brightness
           displayName: Brightness
@@ -1874,7 +1874,7 @@ MonoBehaviour:
         - _HEIGHT_GRADIENT_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092003
+            rid: 7986905889455996949
           propertyIndex: 176
           propertyName: _HeightGradientPositionSpace
           displayName: Position Space
@@ -1893,7 +1893,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092003
+            rid: 7986905889455996949
           propertyIndex: 177
           propertyName: _MinGradientHeight
           displayName: Min Height
@@ -1908,7 +1908,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092003
+            rid: 7986905889455996949
           propertyIndex: 178
           propertyName: _MaxGradientHeight
           displayName: Max Height
@@ -1923,7 +1923,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092003
+            rid: 7986905889455996949
           propertyIndex: 179
           propertyName: _GradientHeightColor01
           displayName: Gradient Color 01
@@ -1938,7 +1938,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092003
+            rid: 7986905889455996949
           propertyIndex: 180
           propertyName: _GradientHeightColor02
           displayName: Gradient Color 02
@@ -1976,7 +1976,7 @@ MonoBehaviour:
         - _INTERSECTION_GLOW_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092004
+            rid: 7986905889455996950
           propertyIndex: 182
           propertyName: _DepthGlowDist
           displayName: Depth Distance
@@ -1991,7 +1991,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092004
+            rid: 7986905889455996950
           propertyIndex: 183
           propertyName: _DepthGlowPower
           displayName: Depth Power
@@ -2006,7 +2006,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092004
+            rid: 7986905889455996950
           propertyIndex: 184
           propertyName: _DepthGlowColor
           displayName: Depth Glow Color
@@ -2021,7 +2021,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092004
+            rid: 7986905889455996950
           propertyIndex: 185
           propertyName: _DepthGlowColorIntensity
           displayName: Color Intensity
@@ -2036,7 +2036,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092004
+            rid: 7986905889455996950
           propertyIndex: 186
           propertyName: _DepthGlowGlobalIntensity
           displayName: Global Intensity
@@ -2071,7 +2071,7 @@ MonoBehaviour:
         - _ALBEDO_VERTEX_COLOR_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092005
+            rid: 7986905889455996951
           propertyIndex: 188
           propertyName: _AlbedoVertexColorMode
           displayName: Mode
@@ -2090,7 +2090,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092005
+            rid: 7986905889455996951
           propertyIndex: 189
           propertyName: _VertexColorBlending
           displayName: Blending
@@ -2125,7 +2125,7 @@ MonoBehaviour:
         - _TRIPLANAR_MAPPING_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 191
           propertyName: _TriplanarNormalSpace
           displayName: UV Space
@@ -2144,7 +2144,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 192
           propertyName: _TriplanarTopTex
           displayName: Top Texture
@@ -2159,7 +2159,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 193
           propertyName: _TriplanarTopNormalMap
           displayName: Top Normal Map
@@ -2174,7 +2174,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 194
           propertyName: _TopNormalStrength
           displayName: Top Normal Map Strength
@@ -2189,7 +2189,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 195
           propertyName: _FaceDownCutoff
           displayName: Face Down Cutoff
@@ -2204,7 +2204,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 196
           propertyName: _TriplanarSharpness
           displayName: Sharpness
@@ -2219,7 +2219,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 197
           propertyName: _TriplanarNoiseTransitionOn
           displayName: Noise Transition
@@ -2236,7 +2236,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 198
           propertyName: _TriplanarNoiseTex
           displayName: Noise Tex
@@ -2252,7 +2252,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 199
           propertyName: _TriplanarTransitionPower
           displayName: Transition Power
@@ -2288,7 +2288,7 @@ MonoBehaviour:
         - _TEXTURE_BLENDING_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 201
           propertyName: _TextureBlendingSource
           displayName: Source
@@ -2307,7 +2307,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 202
           propertyName: _TexBlendingMask
           displayName: Texture Blending Mask
@@ -2323,7 +2323,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 203
           propertyName: _BlendingMaskCutoffG
           displayName: Cutoff (G)
@@ -2340,7 +2340,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 204
           propertyName: _BlendingMaskSmoothnessG
           displayName: Smoothness (G)
@@ -2357,7 +2357,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 205
           propertyName: _BlendingMaskCutoffB
           displayName: Cutoff (B)
@@ -2374,7 +2374,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 206
           propertyName: _BlendingMaskSmoothnessB
           displayName: Smoothness (B)
@@ -2391,7 +2391,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 207
           propertyName: _BlendingMaskCutoffWhite
           displayName: Cutoff (White)
@@ -2408,7 +2408,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 208
           propertyName: _BlendingMaskSmoothnessWhite
           displayName: Smoothness (White)
@@ -2425,7 +2425,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 209
           propertyName: _TextureBlendingMode
           displayName: Blending Mode
@@ -2444,7 +2444,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 210
           propertyName: _BlendingTextureG
           displayName: Blending Texture (G)
@@ -2459,7 +2459,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 211
           propertyName: _BlendingTextureB
           displayName: Blending Texture (B)
@@ -2474,7 +2474,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 212
           propertyName: _BlendingTextureWhite
           displayName: Blending Texture (White)
@@ -2489,7 +2489,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 213
           propertyName: _BlendingNormalMapG
           displayName: Blending Normal Map (G)
@@ -2504,7 +2504,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 214
           propertyName: _BlendingNormalMapB
           displayName: Blending Normal Map (B)
@@ -2519,7 +2519,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 215
           propertyName: _BlendingNormalMapWhite
           displayName: Blending Normal Map (White)
@@ -2577,7 +2577,7 @@ MonoBehaviour:
         - _SUBSURFACE_SCATTERING_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 218
           propertyName: _NormalInfluence
           displayName: Normal Influence
@@ -2592,7 +2592,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 219
           propertyName: _SSSPower
           displayName: SSS Power
@@ -2607,7 +2607,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 220
           propertyName: _SSSFrontPower
           displayName: SSS Front Power
@@ -2622,7 +2622,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 221
           propertyName: _SSSFrontAtten
           displayName: SSS Front Atten
@@ -2637,7 +2637,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 222
           propertyName: _SSSAtten
           displayName: SSS General Atten
@@ -2652,7 +2652,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 223
           propertyName: _SSSColor
           displayName: SSS Color
@@ -2667,7 +2667,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 224
           propertyName: _SSSMap
           displayName: SSS Map
@@ -2704,7 +2704,7 @@ MonoBehaviour:
         - _ALPHA_CUTOFF_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092009
+            rid: 7986905889455996955
           propertyIndex: 226
           propertyName: _AlphaCutoffValue
           displayName: Cutoff Value
@@ -2739,7 +2739,7 @@ MonoBehaviour:
         - _FADE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 228
           propertyName: _FadeTex
           displayName: Fade Tex
@@ -2754,7 +2754,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 229
           propertyName: _FadeUVSet
           displayName: UV Set
@@ -2775,7 +2775,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 230
           propertyName: _FadeAmount
           displayName: Fade Amount
@@ -2790,7 +2790,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 231
           propertyName: _FadePower
           displayName: Fade Power
@@ -2805,7 +2805,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 232
           propertyName: _FadeTransition
           displayName: Fade Transition
@@ -2820,7 +2820,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 233
           propertyName: _FadeBurnOn
           displayName: Use Fade Burn Color?
@@ -2837,7 +2837,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 234
           propertyName: _FadeBurnColor
           displayName: Fade Burn Color
@@ -2853,7 +2853,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 235
           propertyName: _FadeBurnWidth
           displayName: Fade Burn Width
@@ -2892,7 +2892,7 @@ MonoBehaviour:
         - _INTERSECTION_FADE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092011
+            rid: 7986905889455996957
           propertyIndex: 237
           propertyName: _IntersectionFadeFactor
           displayName: Intersection Fade Factor
@@ -2947,7 +2947,7 @@ MonoBehaviour:
         - _FADE_BY_CAM_DISTANCE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092012
+            rid: 7986905889455996958
           propertyIndex: 240
           propertyName: _NearFade
           displayName: Near Fade
@@ -2964,7 +2964,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092012
+            rid: 7986905889455996958
           propertyIndex: 241
           propertyName: _MinDistanceToFade
           displayName: Min Distance
@@ -2979,7 +2979,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092012
+            rid: 7986905889455996958
           propertyIndex: 242
           propertyName: _MaxDistanceToFade
           displayName: Max Distance
@@ -3014,7 +3014,7 @@ MonoBehaviour:
         - _DITHER_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092013
+            rid: 7986905889455996959
           propertyIndex: 244
           propertyName: _DitherScale
           displayName: Scale
@@ -3051,7 +3051,7 @@ MonoBehaviour:
         - _VERTEX_SHAKE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092014
+            rid: 7986905889455996960
           propertyIndex: 113
           propertyName: _ShakeSpeed
           displayName: Speed
@@ -3066,7 +3066,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092014
+            rid: 7986905889455996960
           propertyIndex: 114
           propertyName: _ShakeSpeedMult
           displayName: Shake Mult
@@ -3081,7 +3081,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092014
+            rid: 7986905889455996960
           propertyIndex: 115
           propertyName: _ShakeMaxDisplacement
           displayName: Shake Max Displacement
@@ -3096,7 +3096,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092014
+            rid: 7986905889455996960
           propertyIndex: 116
           propertyName: _ShakeBlend
           displayName: Shake Blend
@@ -3131,7 +3131,7 @@ MonoBehaviour:
         - _VERTEX_INFLATE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092015
+            rid: 7986905889455996961
           propertyIndex: 118
           propertyName: _MinInflate
           displayName: Min Inflate
@@ -3146,7 +3146,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092015
+            rid: 7986905889455996961
           propertyIndex: 119
           propertyName: _MaxInflate
           displayName: Max Inflate
@@ -3161,7 +3161,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092015
+            rid: 7986905889455996961
           propertyIndex: 120
           propertyName: _InflateBlend
           displayName: Inflate blend
@@ -3196,7 +3196,7 @@ MonoBehaviour:
         - _VERTEX_DISTORTION_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092016
+            rid: 7986905889455996962
           propertyIndex: 122
           propertyName: _VertexDistortionNoiseTex
           displayName: Noise Tex
@@ -3211,7 +3211,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092016
+            rid: 7986905889455996962
           propertyIndex: 123
           propertyName: _VertexDistortionAmount
           displayName: Distortion Amount
@@ -3226,7 +3226,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092016
+            rid: 7986905889455996962
           propertyIndex: 124
           propertyName: _VertexDistortionNoiseSpeedX
           displayName: Scroll Speed X
@@ -3241,7 +3241,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092016
+            rid: 7986905889455996962
           propertyIndex: 125
           propertyName: _VertexDistortionNoiseSpeedY
           displayName: Scroll Speed Y
@@ -3276,7 +3276,7 @@ MonoBehaviour:
         - _VOXELIZE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092017
+            rid: 7986905889455996963
           propertyIndex: 127
           propertyName: _VoxelSize
           displayName: Voxel Size
@@ -3291,7 +3291,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092017
+            rid: 7986905889455996963
           propertyIndex: 128
           propertyName: _VoxelBlend
           displayName: Blend Amount
@@ -3326,7 +3326,7 @@ MonoBehaviour:
         - _GLITCH_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092018
+            rid: 7986905889455996964
           propertyIndex: 130
           propertyName: _GlitchTiling
           displayName: Glitch Tiling
@@ -3341,7 +3341,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092018
+            rid: 7986905889455996964
           propertyIndex: 131
           propertyName: _GlitchAmount
           displayName: Glitch Amount
@@ -3356,7 +3356,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092018
+            rid: 7986905889455996964
           propertyIndex: 132
           propertyName: _GlitchOffset
           displayName: Glitch Offset
@@ -3371,7 +3371,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092018
+            rid: 7986905889455996964
           propertyIndex: 133
           propertyName: _GlitchSpeed
           displayName: Glitch Speed
@@ -3386,7 +3386,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092018
+            rid: 7986905889455996964
           propertyIndex: 134
           propertyName: _GlitchWorldSpace
           displayName: Use World Space
@@ -3447,7 +3447,7 @@ MonoBehaviour:
         - _WIND_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092019
+            rid: 7986905889455996965
           propertyIndex: 137
           propertyName: _WindAttenuation
           displayName: Attenuation
@@ -3462,7 +3462,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092019
+            rid: 7986905889455996965
           propertyIndex: 138
           propertyName: _UseVerticalMask
           displayName: Use Vertical Mask?
@@ -3479,7 +3479,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092019
+            rid: 7986905889455996965
           propertyIndex: 139
           propertyName: _WindVerticalMaskMinY
           displayName: Min Y
@@ -3495,7 +3495,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092019
+            rid: 7986905889455996965
           propertyIndex: 140
           propertyName: _WindVerticalMaskMaxY
           displayName: Max Y
@@ -3533,7 +3533,7 @@ MonoBehaviour:
         - _SCROLL_TEXTURE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092020
+            rid: 7986905889455996966
           propertyIndex: 63
           propertyName: _ScrollTextureX
           displayName: Scroll X
@@ -3548,7 +3548,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092020
+            rid: 7986905889455996966
           propertyIndex: 64
           propertyName: _ScrollTextureY
           displayName: Scroll Y
@@ -3583,7 +3583,7 @@ MonoBehaviour:
         - _SCREEN_SPACE_UV_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092021
+            rid: 7986905889455996967
           propertyIndex: 66
           propertyName: _ScaleWithCameraDistance
           displayName: Scale with camera distance
@@ -3618,7 +3618,7 @@ MonoBehaviour:
         - _PIXELATE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092022
+            rid: 7986905889455996968
           propertyIndex: 68
           propertyName: _PixelateSize
           displayName: Pixelate Size
@@ -3653,7 +3653,7 @@ MonoBehaviour:
         - _STOCHASTIC_SAMPLING_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092023
+            rid: 7986905889455996969
           propertyIndex: 70
           propertyName: _StochasticScale
           displayName: Grid Scale
@@ -3668,7 +3668,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092023
+            rid: 7986905889455996969
           propertyIndex: 71
           propertyName: _StochasticSkew
           displayName: Grid Skew
@@ -3703,7 +3703,7 @@ MonoBehaviour:
         - _WAVE_UV_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092024
+            rid: 7986905889455996970
           propertyIndex: 73
           propertyName: _WaveAmount
           displayName: Wave Amount
@@ -3718,7 +3718,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092024
+            rid: 7986905889455996970
           propertyIndex: 74
           propertyName: _WaveSpeed
           displayName: Wave Speed
@@ -3733,7 +3733,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092024
+            rid: 7986905889455996970
           propertyIndex: 75
           propertyName: _WaveStrength
           displayName: Wave Strength
@@ -3748,7 +3748,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092024
+            rid: 7986905889455996970
           propertyIndex: 76
           propertyName: _WaveX
           displayName: Wave X Axis
@@ -3763,7 +3763,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092024
+            rid: 7986905889455996970
           propertyIndex: 77
           propertyName: _WaveY
           displayName: Wave Y Axis
@@ -3798,7 +3798,7 @@ MonoBehaviour:
         - _HAND_DRAWN_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092025
+            rid: 7986905889455996971
           propertyIndex: 105
           propertyName: _HandDrawnAmount
           displayName: Hand Drawn Amount
@@ -3813,7 +3813,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092025
+            rid: 7986905889455996971
           propertyIndex: 106
           propertyName: _HandDrawnSpeed
           displayName: Hand Drawn Speed
@@ -3848,7 +3848,7 @@ MonoBehaviour:
         - _UV_DISTORTION_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092026
+            rid: 7986905889455996972
           propertyIndex: 108
           propertyName: _DistortTex
           displayName: Distortion Texture
@@ -3863,7 +3863,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092026
+            rid: 7986905889455996972
           propertyIndex: 109
           propertyName: _DistortAmount
           displayName: Distortion Amount
@@ -3878,7 +3878,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092026
+            rid: 7986905889455996972
           propertyIndex: 110
           propertyName: _DistortTexXSpeed
           displayName: Scroll speed X
@@ -3893,7 +3893,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092026
+            rid: 7986905889455996972
           propertyIndex: 111
           propertyName: _DistortTexYSpeed
           displayName: Scroll speed Y
@@ -3947,7 +3947,7 @@ MonoBehaviour:
         - FadeWithDistance
         effectProperties:
         - parentEffect:
-            rid: 495407478454092027
+            rid: 7986905889455996973
           propertyIndex: 247
           propertyName: _OutlineColor
           displayName: Outline Color
@@ -3964,7 +3964,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092027
+            rid: 7986905889455996973
           propertyIndex: 248
           propertyName: _MaxCameraDistance
           displayName: Max Camera Distance
@@ -3979,7 +3979,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092027
+            rid: 7986905889455996973
           propertyIndex: 249
           propertyName: _MaxFadeDistance
           displayName: Max Fade Distance
@@ -3994,7 +3994,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092027
+            rid: 7986905889455996973
           propertyIndex: 250
           propertyName: _OutlineThickness
           displayName: Outline Thickness
@@ -4011,7 +4011,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092027
+            rid: 7986905889455996973
           propertyIndex: 251
           propertyName: _OutlineMode
           displayName: Outline Mode
@@ -4040,7 +4040,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 495407478454091982
+    - rid: 7986905889455996928
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: LIGHTMODEL
@@ -4082,7 +4082,7 @@ MonoBehaviour:
         - FastLighting
         effectProperties:
         - parentEffect:
-            rid: 495407478454091982
+            rid: 7986905889455996928
           propertyIndex: 22
           propertyName: _ToonCutoff
           displayName: Toon Cutoff
@@ -4097,7 +4097,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091982
+            rid: 7986905889455996928
           propertyIndex: 23
           propertyName: _ToonSmoothness
           displayName: Toon Smoothness
@@ -4112,7 +4112,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091982
+            rid: 7986905889455996928
           propertyIndex: 24
           propertyName: _ToonRamp
           displayName: Toon Ramp
@@ -4127,7 +4127,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454091982
+            rid: 7986905889455996928
           propertyIndex: 25
           propertyName: _HalfLambertWrap
           displayName: Half Lambert
@@ -4142,7 +4142,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091982
+            rid: 7986905889455996928
           propertyIndex: 26
           propertyName: _HardnessFakeGI
           displayName: Fake GI Hardness
@@ -4160,7 +4160,7 @@ MonoBehaviour:
         displayIndex: 1
         effectConfigType: 1
         extraPasses: 06000000
-    - rid: 495407478454091983
+    - rid: 7986905889455996929
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: SHADINGMODEL
@@ -4186,7 +4186,7 @@ MonoBehaviour:
         - PBR
         effectProperties:
         - parentEffect:
-            rid: 495407478454091983
+            rid: 7986905889455996929
           propertyIndex: 28
           propertyName: _Metallic
           displayName: Metallic
@@ -4201,7 +4201,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091983
+            rid: 7986905889455996929
           propertyIndex: 29
           propertyName: _Smoothness
           displayName: Smoothness
@@ -4216,7 +4216,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091983
+            rid: 7986905889455996929
           propertyIndex: 30
           propertyName: _MetallicMapOn
           displayName: Use Metallic(R) / Smoothness(A) Map?
@@ -4234,7 +4234,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091983
+            rid: 7986905889455996929
           propertyIndex: 31
           propertyName: _MetallicMap
           displayName: Metallic Map
@@ -4254,7 +4254,7 @@ MonoBehaviour:
         displayIndex: 2
         effectConfigType: 1
         extraPasses: 
-    - rid: 495407478454091984
+    - rid: 7986905889455996930
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: SPECULARMODEL
@@ -4286,7 +4286,7 @@ MonoBehaviour:
         - AnisotropicToon
         effectProperties:
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 33
           propertyName: _SpecularAtten
           displayName: Specular Attenuation
@@ -4304,7 +4304,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 34
           propertyName: _Shininess
           displayName: Shininess
@@ -4321,7 +4321,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 35
           propertyName: _AnisoShininess
           displayName: Aniso Shininess
@@ -4338,7 +4338,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 36
           propertyName: _SpecularToonCutoff
           displayName: Specular Toon Cutoff
@@ -4354,7 +4354,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 37
           propertyName: _SpecularToonSmoothness
           displayName: Specular Toon Smoothness
@@ -4370,7 +4370,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 38
           propertyName: _SpecularMap
           displayName: Specular Map
@@ -4388,7 +4388,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454091984
+            rid: 7986905889455996930
           propertyIndex: 39
           propertyName: _Anisotropy
           displayName: Anisotropy
@@ -4407,7 +4407,7 @@ MonoBehaviour:
         displayIndex: 3
         effectConfigType: 1
         extraPasses: 
-    - rid: 495407478454091985
+    - rid: 7986905889455996931
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: REFLECTIONS
@@ -4433,7 +4433,7 @@ MonoBehaviour:
         - Toon
         effectProperties:
         - parentEffect:
-            rid: 495407478454091985
+            rid: 7986905889455996931
           propertyIndex: 41
           propertyName: _ToonFactor
           displayName: Toon Factor
@@ -4448,7 +4448,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091985
+            rid: 7986905889455996931
           propertyIndex: 42
           propertyName: _ReflectionsAtten
           displayName: Attenuation
@@ -4467,7 +4467,7 @@ MonoBehaviour:
         displayIndex: 4
         effectConfigType: 1
         extraPasses: 
-    - rid: 495407478454091986
+    - rid: 7986905889455996932
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: NORMAL_MAP
@@ -4487,7 +4487,7 @@ MonoBehaviour:
         - _NORMAL_MAP_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091986
+            rid: 7986905889455996932
           propertyIndex: 44
           propertyName: _NormalMap
           displayName: Normal Map
@@ -4502,7 +4502,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091986
+            rid: 7986905889455996932
           propertyIndex: 45
           propertyName: _NormalStrength
           displayName: Normal Strength
@@ -4520,7 +4520,7 @@ MonoBehaviour:
         displayIndex: 5
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454091987
+    - rid: 7986905889455996933
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: FLAT_NORMALS
@@ -4540,7 +4540,7 @@ MonoBehaviour:
         - _FLAT_NORMALS_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091987
+            rid: 7986905889455996933
           propertyIndex: 47
           propertyName: _FlatNormalsBlend
           displayName: Blending
@@ -4558,7 +4558,7 @@ MonoBehaviour:
         displayIndex: 6
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454091988
+    - rid: 7986905889455996934
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: AFFECTED_BY_LIGHTMAPS
@@ -4578,7 +4578,7 @@ MonoBehaviour:
         - _AFFECTED_BY_LIGHTMAPS_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091988
+            rid: 7986905889455996934
           propertyIndex: 50
           propertyName: _LightmapColorCorrection
           displayName: Lightmap Color Correction?
@@ -4595,7 +4595,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091988
+            rid: 7986905889455996934
           propertyIndex: 51
           propertyName: _HueShiftLM
           displayName: Hue Shift
@@ -4611,7 +4611,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091988
+            rid: 7986905889455996934
           propertyIndex: 52
           propertyName: _HueSaturationLM
           displayName: Hue Saturation
@@ -4627,7 +4627,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091988
+            rid: 7986905889455996934
           propertyIndex: 53
           propertyName: _HueBrightnessLM
           displayName: Hue Brightness
@@ -4643,7 +4643,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091988
+            rid: 7986905889455996934
           propertyIndex: 54
           propertyName: _ContrastLM
           displayName: Contrast
@@ -4659,7 +4659,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091988
+            rid: 7986905889455996934
           propertyIndex: 55
           propertyName: _BrightnessLM
           displayName: Brightness
@@ -4678,7 +4678,7 @@ MonoBehaviour:
         displayIndex: 8
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454091989
+    - rid: 7986905889455996935
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: CUSTOM_AMBIENT_LIGHT
@@ -4698,7 +4698,7 @@ MonoBehaviour:
         - _CUSTOM_AMBIENT_LIGHT_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091989
+            rid: 7986905889455996935
           propertyIndex: 57
           propertyName: _CustomAmbientColor
           displayName: Custom Ambient Color
@@ -4716,7 +4716,7 @@ MonoBehaviour:
         displayIndex: 9
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454091990
+    - rid: 7986905889455996936
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: RECEIVE_SHADOWS
@@ -4739,7 +4739,7 @@ MonoBehaviour:
         - _RECEIVE_SHADOWS_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091990
+            rid: 7986905889455996936
           propertyIndex: 60
           propertyName: _ReceivedShadowsType
           displayName: Shadow Type
@@ -4758,7 +4758,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091990
+            rid: 7986905889455996936
           propertyIndex: 61
           propertyName: _ShadowCutoff
           displayName: Cutoff
@@ -4777,7 +4777,7 @@ MonoBehaviour:
         displayIndex: 11
         effectConfigType: 0
         extraPasses: 02000000
-    - rid: 495407478454091991
+    - rid: 7986905889455996937
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: COLOR_RAMP
@@ -4797,7 +4797,7 @@ MonoBehaviour:
         - _COLOR_RAMP_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091991
+            rid: 7986905889455996937
           propertyIndex: 15
           propertyName: _ColorRampLightingStage
           displayName: Stage
@@ -4817,7 +4817,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091991
+            rid: 7986905889455996937
           propertyIndex: 16
           propertyName: _ColorRampTex
           displayName: Color Ramp Tex
@@ -4832,7 +4832,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454091991
+            rid: 7986905889455996937
           propertyIndex: 17
           propertyName: _ColorRampLuminosity
           displayName: Color Ramp Luminosity
@@ -4847,7 +4847,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091991
+            rid: 7986905889455996937
           propertyIndex: 18
           propertyName: _ColorRampBlend
           displayName: Color Ramp Blend
@@ -4862,7 +4862,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091991
+            rid: 7986905889455996937
           propertyIndex: 19
           propertyName: _ColorRampTiling
           displayName: Tiling
@@ -4877,7 +4877,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091991
+            rid: 7986905889455996937
           propertyIndex: 20
           propertyName: _ColorRampScrollSpeed
           displayName: Scroll Speed
@@ -4895,7 +4895,7 @@ MonoBehaviour:
         displayIndex: 12
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454091992
+    - rid: 7986905889455996938
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: AOMAP
@@ -4915,7 +4915,7 @@ MonoBehaviour:
         - _AOMAP_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091992
+            rid: 7986905889455996938
           propertyIndex: 79
           propertyName: _AOMap
           displayName: AO Map
@@ -4930,7 +4930,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091992
+            rid: 7986905889455996938
           propertyIndex: 80
           propertyName: _AOMapStrength
           displayName: AO Strength
@@ -4945,7 +4945,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091992
+            rid: 7986905889455996938
           propertyIndex: 81
           propertyName: _AOContrast
           displayName: AO Contrast
@@ -4960,7 +4960,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091992
+            rid: 7986905889455996938
           propertyIndex: 82
           propertyName: _AOColor
           displayName: AO Color
@@ -4978,7 +4978,7 @@ MonoBehaviour:
         displayIndex: 13
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454091993
+    - rid: 7986905889455996939
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: HIGHLIGHTS
@@ -4998,7 +4998,7 @@ MonoBehaviour:
         - _HIGHLIGHTS_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091993
+            rid: 7986905889455996939
           propertyIndex: 84
           propertyName: _HighlightsColor
           displayName: Highlights Color
@@ -5013,7 +5013,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091993
+            rid: 7986905889455996939
           propertyIndex: 85
           propertyName: _HighlightsStrength
           displayName: Highlights Strength
@@ -5028,7 +5028,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091993
+            rid: 7986905889455996939
           propertyIndex: 86
           propertyName: _HighlightCutoff
           displayName: Highlight Cutoff
@@ -5043,7 +5043,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091993
+            rid: 7986905889455996939
           propertyIndex: 87
           propertyName: _HighlightSmoothness
           displayName: Highlight Smoothness
@@ -5058,7 +5058,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091993
+            rid: 7986905889455996939
           propertyIndex: 88
           propertyName: _HighlightOffset
           displayName: Highlight Offset
@@ -5076,7 +5076,7 @@ MonoBehaviour:
         displayIndex: 14
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454091994
+    - rid: 7986905889455996940
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: RIM_LIGHTING
@@ -5096,7 +5096,7 @@ MonoBehaviour:
         - _RIM_LIGHTING_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091994
+            rid: 7986905889455996940
           propertyIndex: 90
           propertyName: _RimLightingStage
           displayName: Stage
@@ -5118,7 +5118,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091994
+            rid: 7986905889455996940
           propertyIndex: 91
           propertyName: _RimColor
           displayName: Rim Color
@@ -5133,7 +5133,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091994
+            rid: 7986905889455996940
           propertyIndex: 92
           propertyName: _RimAttenuation
           displayName: Rim Attenuation
@@ -5148,7 +5148,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091994
+            rid: 7986905889455996940
           propertyIndex: 93
           propertyName: _MinRim
           displayName: Min Rim
@@ -5163,7 +5163,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091994
+            rid: 7986905889455996940
           propertyIndex: 94
           propertyName: _MaxRim
           displayName: Max Rim
@@ -5178,7 +5178,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091994
+            rid: 7986905889455996940
           propertyIndex: 95
           propertyName: _RimOffset
           displayName: Rim Offset
@@ -5196,7 +5196,7 @@ MonoBehaviour:
         displayIndex: 15
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454091995
+    - rid: 7986905889455996941
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: GREYSCALE
@@ -5216,7 +5216,7 @@ MonoBehaviour:
         - _GREYSCALE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091995
+            rid: 7986905889455996941
           propertyIndex: 97
           propertyName: _GreyScaleStage
           displayName: Stage
@@ -5235,7 +5235,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091995
+            rid: 7986905889455996941
           propertyIndex: 98
           propertyName: _GreyscaleLuminosity
           displayName: Luminosity
@@ -5250,7 +5250,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091995
+            rid: 7986905889455996941
           propertyIndex: 99
           propertyName: _GreyscaleTintColor
           displayName: Greyscale Tint
@@ -5265,7 +5265,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091995
+            rid: 7986905889455996941
           propertyIndex: 100
           propertyName: _GreyscaleBlending
           displayName: Blending
@@ -5283,7 +5283,7 @@ MonoBehaviour:
         displayIndex: 16
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454091996
+    - rid: 7986905889455996942
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: POSTERIZE
@@ -5303,7 +5303,7 @@ MonoBehaviour:
         - _POSTERIZE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091996
+            rid: 7986905889455996942
           propertyIndex: 102
           propertyName: _PosterizeNumColors
           displayName: Number of Colors
@@ -5318,7 +5318,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091996
+            rid: 7986905889455996942
           propertyIndex: 103
           propertyName: _PosterizeGamma
           displayName: Posterize Gamma
@@ -5336,7 +5336,7 @@ MonoBehaviour:
         displayIndex: 17
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454091997
+    - rid: 7986905889455996943
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: HUE_SHIFT
@@ -5356,7 +5356,7 @@ MonoBehaviour:
         - _HUE_SHIFT_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091997
+            rid: 7986905889455996943
           propertyIndex: 142
           propertyName: _HueShift
           displayName: Hue Shift
@@ -5371,7 +5371,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091997
+            rid: 7986905889455996943
           propertyIndex: 143
           propertyName: _HueSaturation
           displayName: Saturation
@@ -5386,7 +5386,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091997
+            rid: 7986905889455996943
           propertyIndex: 144
           propertyName: _HueBrightness
           displayName: Brightness
@@ -5404,7 +5404,7 @@ MonoBehaviour:
         displayIndex: 18
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454091998
+    - rid: 7986905889455996944
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: EMISSION
@@ -5424,7 +5424,7 @@ MonoBehaviour:
         - _EMISSION_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091998
+            rid: 7986905889455996944
           propertyIndex: 146
           propertyName: _EmissionSelfGlow
           displayName: Emission Self Glow
@@ -5439,7 +5439,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091998
+            rid: 7986905889455996944
           propertyIndex: 147
           propertyName: _EmissionColor
           displayName: Emission Color
@@ -5454,7 +5454,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091998
+            rid: 7986905889455996944
           propertyIndex: 148
           propertyName: _EmissionMap
           displayName: Emission Map
@@ -5472,7 +5472,7 @@ MonoBehaviour:
         displayIndex: 19
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454091999
+    - rid: 7986905889455996945
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: HOLOGRAM
@@ -5492,7 +5492,7 @@ MonoBehaviour:
         - _HOLOGRAM_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 150
           propertyName: _HologramColor
           displayName: Hologram Color
@@ -5507,7 +5507,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 151
           propertyName: _HologramLineDirection
           displayName: Line Direction
@@ -5522,7 +5522,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 152
           propertyName: _HologramBaseAlpha
           displayName: Hologram Base Alpha
@@ -5537,7 +5537,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 153
           propertyName: _HologramScrollSpeed
           displayName: Hologram Scroll Speed
@@ -5552,7 +5552,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 154
           propertyName: _HologramFrequency
           displayName: Hologram Frequency
@@ -5567,7 +5567,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 155
           propertyName: _HologramAlpha
           displayName: Hologram Alpha
@@ -5582,7 +5582,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 156
           propertyName: _HologramAccentSpeed
           displayName: Hologram Accent Speed
@@ -5597,7 +5597,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 157
           propertyName: _HologramAccentFrequency
           displayName: Hologram Accent Frequency
@@ -5612,7 +5612,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 158
           propertyName: _HologramAccentAlpha
           displayName: Hologram Accent Alpha
@@ -5627,7 +5627,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 159
           propertyName: _HologramLineCenter
           displayName: Hologram Line Center
@@ -5642,7 +5642,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 160
           propertyName: _HologramLineSpacing
           displayName: Hologram Line Spacing
@@ -5657,7 +5657,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 161
           propertyName: _HologramLineSmoothness
           displayName: Hologram Line Smoothness
@@ -5672,7 +5672,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454091999
+            rid: 7986905889455996945
           propertyIndex: 162
           propertyName: _HologramBlend
           displayName: Hologram Blend
@@ -5690,7 +5690,7 @@ MonoBehaviour:
         displayIndex: 20
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092000
+    - rid: 7986905889455996946
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: MATCAP
@@ -5710,7 +5710,7 @@ MonoBehaviour:
         - _MATCAP_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092000
+            rid: 7986905889455996946
           propertyIndex: 164
           propertyName: _MatcapBlendMode
           displayName: Blend Mode
@@ -5729,7 +5729,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092000
+            rid: 7986905889455996946
           propertyIndex: 165
           propertyName: _MatcapTex
           displayName: Matcap Tex
@@ -5744,7 +5744,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092000
+            rid: 7986905889455996946
           propertyIndex: 166
           propertyName: _MatcapIntensity
           displayName: Matcap Intensity
@@ -5759,7 +5759,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092000
+            rid: 7986905889455996946
           propertyIndex: 167
           propertyName: _MatcapBlend
           displayName: Matcap Blend
@@ -5777,7 +5777,7 @@ MonoBehaviour:
         displayIndex: 21
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092001
+    - rid: 7986905889455996947
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: HIT
@@ -5797,7 +5797,7 @@ MonoBehaviour:
         - _HIT_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092001
+            rid: 7986905889455996947
           propertyIndex: 169
           propertyName: _HitColor
           displayName: Hit Color
@@ -5812,7 +5812,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092001
+            rid: 7986905889455996947
           propertyIndex: 170
           propertyName: _HitGlow
           displayName: Hit Glow
@@ -5827,7 +5827,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092001
+            rid: 7986905889455996947
           propertyIndex: 171
           propertyName: _HitBlend
           displayName: Hit Blend
@@ -5845,7 +5845,7 @@ MonoBehaviour:
         displayIndex: 22
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092002
+    - rid: 7986905889455996948
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: CONTRAST_BRIGHTNESS
@@ -5865,7 +5865,7 @@ MonoBehaviour:
         - _CONTRAST_BRIGHTNESS_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092002
+            rid: 7986905889455996948
           propertyIndex: 173
           propertyName: _Contrast
           displayName: Contrast
@@ -5880,7 +5880,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092002
+            rid: 7986905889455996948
           propertyIndex: 174
           propertyName: _Brightness
           displayName: Brightness
@@ -5898,7 +5898,7 @@ MonoBehaviour:
         displayIndex: 23
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092003
+    - rid: 7986905889455996949
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: HEIGHT_GRADIENT
@@ -5918,7 +5918,7 @@ MonoBehaviour:
         - _HEIGHT_GRADIENT_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092003
+            rid: 7986905889455996949
           propertyIndex: 176
           propertyName: _HeightGradientPositionSpace
           displayName: Position Space
@@ -5937,7 +5937,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092003
+            rid: 7986905889455996949
           propertyIndex: 177
           propertyName: _MinGradientHeight
           displayName: Min Height
@@ -5952,7 +5952,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092003
+            rid: 7986905889455996949
           propertyIndex: 178
           propertyName: _MaxGradientHeight
           displayName: Max Height
@@ -5967,7 +5967,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092003
+            rid: 7986905889455996949
           propertyIndex: 179
           propertyName: _GradientHeightColor01
           displayName: Gradient Color 01
@@ -5982,7 +5982,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092003
+            rid: 7986905889455996949
           propertyIndex: 180
           propertyName: _GradientHeightColor02
           displayName: Gradient Color 02
@@ -6000,7 +6000,7 @@ MonoBehaviour:
         displayIndex: 24
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092004
+    - rid: 7986905889455996950
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: INTERSECTION_GLOW
@@ -6023,7 +6023,7 @@ MonoBehaviour:
         - _INTERSECTION_GLOW_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092004
+            rid: 7986905889455996950
           propertyIndex: 182
           propertyName: _DepthGlowDist
           displayName: Depth Distance
@@ -6038,7 +6038,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092004
+            rid: 7986905889455996950
           propertyIndex: 183
           propertyName: _DepthGlowPower
           displayName: Depth Power
@@ -6053,7 +6053,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092004
+            rid: 7986905889455996950
           propertyIndex: 184
           propertyName: _DepthGlowColor
           displayName: Depth Glow Color
@@ -6068,7 +6068,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092004
+            rid: 7986905889455996950
           propertyIndex: 185
           propertyName: _DepthGlowColorIntensity
           displayName: Color Intensity
@@ -6083,7 +6083,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092004
+            rid: 7986905889455996950
           propertyIndex: 186
           propertyName: _DepthGlowGlobalIntensity
           displayName: Global Intensity
@@ -6101,7 +6101,7 @@ MonoBehaviour:
         displayIndex: 25
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092005
+    - rid: 7986905889455996951
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: ALBEDO_VERTEX_COLOR
@@ -6121,7 +6121,7 @@ MonoBehaviour:
         - _ALBEDO_VERTEX_COLOR_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092005
+            rid: 7986905889455996951
           propertyIndex: 188
           propertyName: _AlbedoVertexColorMode
           displayName: Mode
@@ -6140,7 +6140,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092005
+            rid: 7986905889455996951
           propertyIndex: 189
           propertyName: _VertexColorBlending
           displayName: Blending
@@ -6158,7 +6158,7 @@ MonoBehaviour:
         displayIndex: 26
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092006
+    - rid: 7986905889455996952
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: TRIPLANAR_MAPPING
@@ -6178,7 +6178,7 @@ MonoBehaviour:
         - _TRIPLANAR_MAPPING_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 191
           propertyName: _TriplanarNormalSpace
           displayName: UV Space
@@ -6197,7 +6197,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 192
           propertyName: _TriplanarTopTex
           displayName: Top Texture
@@ -6212,7 +6212,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 193
           propertyName: _TriplanarTopNormalMap
           displayName: Top Normal Map
@@ -6227,7 +6227,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 194
           propertyName: _TopNormalStrength
           displayName: Top Normal Map Strength
@@ -6242,7 +6242,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 195
           propertyName: _FaceDownCutoff
           displayName: Face Down Cutoff
@@ -6257,7 +6257,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 196
           propertyName: _TriplanarSharpness
           displayName: Sharpness
@@ -6272,7 +6272,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 197
           propertyName: _TriplanarNoiseTransitionOn
           displayName: Noise Transition
@@ -6289,7 +6289,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 198
           propertyName: _TriplanarNoiseTex
           displayName: Noise Tex
@@ -6305,7 +6305,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092006
+            rid: 7986905889455996952
           propertyIndex: 199
           propertyName: _TriplanarTransitionPower
           displayName: Transition Power
@@ -6324,7 +6324,7 @@ MonoBehaviour:
         displayIndex: 27
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092007
+    - rid: 7986905889455996953
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: TEXTURE_BLENDING
@@ -6344,7 +6344,7 @@ MonoBehaviour:
         - _TEXTURE_BLENDING_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 201
           propertyName: _TextureBlendingSource
           displayName: Source
@@ -6363,7 +6363,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 202
           propertyName: _TexBlendingMask
           displayName: Texture Blending Mask
@@ -6379,7 +6379,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 203
           propertyName: _BlendingMaskCutoffG
           displayName: Cutoff (G)
@@ -6396,7 +6396,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 204
           propertyName: _BlendingMaskSmoothnessG
           displayName: Smoothness (G)
@@ -6413,7 +6413,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 205
           propertyName: _BlendingMaskCutoffB
           displayName: Cutoff (B)
@@ -6430,7 +6430,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 206
           propertyName: _BlendingMaskSmoothnessB
           displayName: Smoothness (B)
@@ -6447,7 +6447,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 207
           propertyName: _BlendingMaskCutoffWhite
           displayName: Cutoff (White)
@@ -6464,7 +6464,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 208
           propertyName: _BlendingMaskSmoothnessWhite
           displayName: Smoothness (White)
@@ -6481,7 +6481,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 209
           propertyName: _TextureBlendingMode
           displayName: Blending Mode
@@ -6500,7 +6500,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 210
           propertyName: _BlendingTextureG
           displayName: Blending Texture (G)
@@ -6515,7 +6515,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 211
           propertyName: _BlendingTextureB
           displayName: Blending Texture (B)
@@ -6530,7 +6530,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 212
           propertyName: _BlendingTextureWhite
           displayName: Blending Texture (White)
@@ -6545,7 +6545,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 213
           propertyName: _BlendingNormalMapG
           displayName: Blending Normal Map (G)
@@ -6560,7 +6560,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 214
           propertyName: _BlendingNormalMapB
           displayName: Blending Normal Map (B)
@@ -6575,7 +6575,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092007
+            rid: 7986905889455996953
           propertyIndex: 215
           propertyName: _BlendingNormalMapWhite
           displayName: Blending Normal Map (White)
@@ -6593,7 +6593,7 @@ MonoBehaviour:
         displayIndex: 28
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092008
+    - rid: 7986905889455996954
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: SUBSURFACE_SCATTERING
@@ -6613,7 +6613,7 @@ MonoBehaviour:
         - _SUBSURFACE_SCATTERING_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 218
           propertyName: _NormalInfluence
           displayName: Normal Influence
@@ -6628,7 +6628,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 219
           propertyName: _SSSPower
           displayName: SSS Power
@@ -6643,7 +6643,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 220
           propertyName: _SSSFrontPower
           displayName: SSS Front Power
@@ -6658,7 +6658,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 221
           propertyName: _SSSFrontAtten
           displayName: SSS Front Atten
@@ -6673,7 +6673,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 222
           propertyName: _SSSAtten
           displayName: SSS General Atten
@@ -6688,7 +6688,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 223
           propertyName: _SSSColor
           displayName: SSS Color
@@ -6703,7 +6703,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092008
+            rid: 7986905889455996954
           propertyIndex: 224
           propertyName: _SSSMap
           displayName: SSS Map
@@ -6721,7 +6721,7 @@ MonoBehaviour:
         displayIndex: 30
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092009
+    - rid: 7986905889455996955
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: ALPHA_CUTOFF
@@ -6741,7 +6741,7 @@ MonoBehaviour:
         - _ALPHA_CUTOFF_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092009
+            rid: 7986905889455996955
           propertyIndex: 226
           propertyName: _AlphaCutoffValue
           displayName: Cutoff Value
@@ -6759,7 +6759,7 @@ MonoBehaviour:
         displayIndex: 31
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092010
+    - rid: 7986905889455996956
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: FADE
@@ -6779,7 +6779,7 @@ MonoBehaviour:
         - _FADE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 228
           propertyName: _FadeTex
           displayName: Fade Tex
@@ -6794,7 +6794,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 229
           propertyName: _FadeUVSet
           displayName: UV Set
@@ -6815,7 +6815,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 230
           propertyName: _FadeAmount
           displayName: Fade Amount
@@ -6830,7 +6830,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 231
           propertyName: _FadePower
           displayName: Fade Power
@@ -6845,7 +6845,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 232
           propertyName: _FadeTransition
           displayName: Fade Transition
@@ -6860,7 +6860,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 233
           propertyName: _FadeBurnOn
           displayName: Use Fade Burn Color?
@@ -6877,7 +6877,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 234
           propertyName: _FadeBurnColor
           displayName: Fade Burn Color
@@ -6893,7 +6893,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092010
+            rid: 7986905889455996956
           propertyIndex: 235
           propertyName: _FadeBurnWidth
           displayName: Fade Burn Width
@@ -6912,7 +6912,7 @@ MonoBehaviour:
         displayIndex: 32
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092011
+    - rid: 7986905889455996957
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: INTERSECTION_FADE
@@ -6935,7 +6935,7 @@ MonoBehaviour:
         - _INTERSECTION_FADE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092011
+            rid: 7986905889455996957
           propertyIndex: 237
           propertyName: _IntersectionFadeFactor
           displayName: Intersection Fade Factor
@@ -6953,7 +6953,7 @@ MonoBehaviour:
         displayIndex: 33
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092012
+    - rid: 7986905889455996958
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: FADE_BY_CAM_DISTANCE
@@ -6973,7 +6973,7 @@ MonoBehaviour:
         - _FADE_BY_CAM_DISTANCE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092012
+            rid: 7986905889455996958
           propertyIndex: 240
           propertyName: _NearFade
           displayName: Near Fade
@@ -6990,7 +6990,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092012
+            rid: 7986905889455996958
           propertyIndex: 241
           propertyName: _MinDistanceToFade
           displayName: Min Distance
@@ -7005,7 +7005,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092012
+            rid: 7986905889455996958
           propertyIndex: 242
           propertyName: _MaxDistanceToFade
           displayName: Max Distance
@@ -7023,7 +7023,7 @@ MonoBehaviour:
         displayIndex: 35
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092013
+    - rid: 7986905889455996959
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: DITHER
@@ -7043,7 +7043,7 @@ MonoBehaviour:
         - _DITHER_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092013
+            rid: 7986905889455996959
           propertyIndex: 244
           propertyName: _DitherScale
           displayName: Scale
@@ -7061,7 +7061,7 @@ MonoBehaviour:
         displayIndex: 36
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092014
+    - rid: 7986905889455996960
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: VERTEX_SHAKE
@@ -7081,7 +7081,7 @@ MonoBehaviour:
         - _VERTEX_SHAKE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092014
+            rid: 7986905889455996960
           propertyIndex: 113
           propertyName: _ShakeSpeed
           displayName: Speed
@@ -7096,7 +7096,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092014
+            rid: 7986905889455996960
           propertyIndex: 114
           propertyName: _ShakeSpeedMult
           displayName: Shake Mult
@@ -7111,7 +7111,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092014
+            rid: 7986905889455996960
           propertyIndex: 115
           propertyName: _ShakeMaxDisplacement
           displayName: Shake Max Displacement
@@ -7126,7 +7126,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092014
+            rid: 7986905889455996960
           propertyIndex: 116
           propertyName: _ShakeBlend
           displayName: Shake Blend
@@ -7144,7 +7144,7 @@ MonoBehaviour:
         displayIndex: 37
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092015
+    - rid: 7986905889455996961
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: VERTEX_INFLATE
@@ -7164,7 +7164,7 @@ MonoBehaviour:
         - _VERTEX_INFLATE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092015
+            rid: 7986905889455996961
           propertyIndex: 118
           propertyName: _MinInflate
           displayName: Min Inflate
@@ -7179,7 +7179,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092015
+            rid: 7986905889455996961
           propertyIndex: 119
           propertyName: _MaxInflate
           displayName: Max Inflate
@@ -7194,7 +7194,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092015
+            rid: 7986905889455996961
           propertyIndex: 120
           propertyName: _InflateBlend
           displayName: Inflate blend
@@ -7212,7 +7212,7 @@ MonoBehaviour:
         displayIndex: 38
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092016
+    - rid: 7986905889455996962
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: VERTEX_DISTORTION
@@ -7232,7 +7232,7 @@ MonoBehaviour:
         - _VERTEX_DISTORTION_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092016
+            rid: 7986905889455996962
           propertyIndex: 122
           propertyName: _VertexDistortionNoiseTex
           displayName: Noise Tex
@@ -7247,7 +7247,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092016
+            rid: 7986905889455996962
           propertyIndex: 123
           propertyName: _VertexDistortionAmount
           displayName: Distortion Amount
@@ -7262,7 +7262,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092016
+            rid: 7986905889455996962
           propertyIndex: 124
           propertyName: _VertexDistortionNoiseSpeedX
           displayName: Scroll Speed X
@@ -7277,7 +7277,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092016
+            rid: 7986905889455996962
           propertyIndex: 125
           propertyName: _VertexDistortionNoiseSpeedY
           displayName: Scroll Speed Y
@@ -7295,7 +7295,7 @@ MonoBehaviour:
         displayIndex: 39
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092017
+    - rid: 7986905889455996963
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: VOXELIZE
@@ -7315,7 +7315,7 @@ MonoBehaviour:
         - _VOXELIZE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092017
+            rid: 7986905889455996963
           propertyIndex: 127
           propertyName: _VoxelSize
           displayName: Voxel Size
@@ -7330,7 +7330,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092017
+            rid: 7986905889455996963
           propertyIndex: 128
           propertyName: _VoxelBlend
           displayName: Blend Amount
@@ -7348,7 +7348,7 @@ MonoBehaviour:
         displayIndex: 40
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092018
+    - rid: 7986905889455996964
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: GLITCH
@@ -7368,7 +7368,7 @@ MonoBehaviour:
         - _GLITCH_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092018
+            rid: 7986905889455996964
           propertyIndex: 130
           propertyName: _GlitchTiling
           displayName: Glitch Tiling
@@ -7383,7 +7383,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092018
+            rid: 7986905889455996964
           propertyIndex: 131
           propertyName: _GlitchAmount
           displayName: Glitch Amount
@@ -7398,7 +7398,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092018
+            rid: 7986905889455996964
           propertyIndex: 132
           propertyName: _GlitchOffset
           displayName: Glitch Offset
@@ -7413,7 +7413,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092018
+            rid: 7986905889455996964
           propertyIndex: 133
           propertyName: _GlitchSpeed
           displayName: Glitch Speed
@@ -7428,7 +7428,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092018
+            rid: 7986905889455996964
           propertyIndex: 134
           propertyName: _GlitchWorldSpace
           displayName: Use World Space
@@ -7446,7 +7446,7 @@ MonoBehaviour:
         displayIndex: 41
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092019
+    - rid: 7986905889455996965
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: WIND
@@ -7469,7 +7469,7 @@ MonoBehaviour:
         - _WIND_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092019
+            rid: 7986905889455996965
           propertyIndex: 137
           propertyName: _WindAttenuation
           displayName: Attenuation
@@ -7484,7 +7484,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092019
+            rid: 7986905889455996965
           propertyIndex: 138
           propertyName: _UseVerticalMask
           displayName: Use Vertical Mask?
@@ -7501,7 +7501,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092019
+            rid: 7986905889455996965
           propertyIndex: 139
           propertyName: _WindVerticalMaskMinY
           displayName: Min Y
@@ -7517,7 +7517,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092019
+            rid: 7986905889455996965
           propertyIndex: 140
           propertyName: _WindVerticalMaskMaxY
           displayName: Max Y
@@ -7536,7 +7536,7 @@ MonoBehaviour:
         displayIndex: 43
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092020
+    - rid: 7986905889455996966
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: SCROLL_TEXTURE
@@ -7556,7 +7556,7 @@ MonoBehaviour:
         - _SCROLL_TEXTURE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092020
+            rid: 7986905889455996966
           propertyIndex: 63
           propertyName: _ScrollTextureX
           displayName: Scroll X
@@ -7571,7 +7571,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092020
+            rid: 7986905889455996966
           propertyIndex: 64
           propertyName: _ScrollTextureY
           displayName: Scroll Y
@@ -7589,7 +7589,7 @@ MonoBehaviour:
         displayIndex: 44
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092021
+    - rid: 7986905889455996967
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: SCREEN_SPACE_UV
@@ -7609,7 +7609,7 @@ MonoBehaviour:
         - _SCREEN_SPACE_UV_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092021
+            rid: 7986905889455996967
           propertyIndex: 66
           propertyName: _ScaleWithCameraDistance
           displayName: Scale with camera distance
@@ -7627,7 +7627,7 @@ MonoBehaviour:
         displayIndex: 45
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092022
+    - rid: 7986905889455996968
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: PIXELATE
@@ -7647,7 +7647,7 @@ MonoBehaviour:
         - _PIXELATE_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092022
+            rid: 7986905889455996968
           propertyIndex: 68
           propertyName: _PixelateSize
           displayName: Pixelate Size
@@ -7665,7 +7665,7 @@ MonoBehaviour:
         displayIndex: 46
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092023
+    - rid: 7986905889455996969
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: STOCHASTIC_SAMPLING
@@ -7685,7 +7685,7 @@ MonoBehaviour:
         - _STOCHASTIC_SAMPLING_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092023
+            rid: 7986905889455996969
           propertyIndex: 70
           propertyName: _StochasticScale
           displayName: Grid Scale
@@ -7700,7 +7700,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092023
+            rid: 7986905889455996969
           propertyIndex: 71
           propertyName: _StochasticSkew
           displayName: Grid Skew
@@ -7718,7 +7718,7 @@ MonoBehaviour:
         displayIndex: 47
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092024
+    - rid: 7986905889455996970
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: WAVE_UV
@@ -7738,7 +7738,7 @@ MonoBehaviour:
         - _WAVE_UV_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092024
+            rid: 7986905889455996970
           propertyIndex: 73
           propertyName: _WaveAmount
           displayName: Wave Amount
@@ -7753,7 +7753,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092024
+            rid: 7986905889455996970
           propertyIndex: 74
           propertyName: _WaveSpeed
           displayName: Wave Speed
@@ -7768,7 +7768,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092024
+            rid: 7986905889455996970
           propertyIndex: 75
           propertyName: _WaveStrength
           displayName: Wave Strength
@@ -7783,7 +7783,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092024
+            rid: 7986905889455996970
           propertyIndex: 76
           propertyName: _WaveX
           displayName: Wave X Axis
@@ -7798,7 +7798,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092024
+            rid: 7986905889455996970
           propertyIndex: 77
           propertyName: _WaveY
           displayName: Wave Y Axis
@@ -7816,7 +7816,7 @@ MonoBehaviour:
         displayIndex: 48
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092025
+    - rid: 7986905889455996971
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: HAND_DRAWN
@@ -7836,7 +7836,7 @@ MonoBehaviour:
         - _HAND_DRAWN_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092025
+            rid: 7986905889455996971
           propertyIndex: 105
           propertyName: _HandDrawnAmount
           displayName: Hand Drawn Amount
@@ -7851,7 +7851,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092025
+            rid: 7986905889455996971
           propertyIndex: 106
           propertyName: _HandDrawnSpeed
           displayName: Hand Drawn Speed
@@ -7869,7 +7869,7 @@ MonoBehaviour:
         displayIndex: 49
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092026
+    - rid: 7986905889455996972
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: UV_DISTORTION
@@ -7889,7 +7889,7 @@ MonoBehaviour:
         - _UV_DISTORTION_ON
         effectProperties:
         - parentEffect:
-            rid: 495407478454092026
+            rid: 7986905889455996972
           propertyIndex: 108
           propertyName: _DistortTex
           displayName: Distortion Texture
@@ -7904,7 +7904,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 1
         - parentEffect:
-            rid: 495407478454092026
+            rid: 7986905889455996972
           propertyIndex: 109
           propertyName: _DistortAmount
           displayName: Distortion Amount
@@ -7919,7 +7919,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092026
+            rid: 7986905889455996972
           propertyIndex: 110
           propertyName: _DistortTexXSpeed
           displayName: Scroll speed X
@@ -7934,7 +7934,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092026
+            rid: 7986905889455996972
           propertyIndex: 111
           propertyName: _DistortTexYSpeed
           displayName: Scroll speed Y
@@ -7952,7 +7952,7 @@ MonoBehaviour:
         displayIndex: 50
         effectConfigType: 0
         extraPasses: 
-    - rid: 495407478454092027
+    - rid: 7986905889455996973
       type: {class: AllIn13DEffectConfig, ns: AllIn1Assets.SharedExtensions, asm: AllIn1SharedExtensionsAssembly.Editor}
       data:
         effectName: OUTLINETYPE
@@ -7989,7 +7989,7 @@ MonoBehaviour:
         - FadeWithDistance
         effectProperties:
         - parentEffect:
-            rid: 495407478454092027
+            rid: 7986905889455996973
           propertyIndex: 247
           propertyName: _OutlineColor
           displayName: Outline Color
@@ -8006,7 +8006,7 @@ MonoBehaviour:
           isHDR: 1
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092027
+            rid: 7986905889455996973
           propertyIndex: 248
           propertyName: _MaxCameraDistance
           displayName: Max Camera Distance
@@ -8021,7 +8021,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092027
+            rid: 7986905889455996973
           propertyIndex: 249
           propertyName: _MaxFadeDistance
           displayName: Max Fade Distance
@@ -8036,7 +8036,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092027
+            rid: 7986905889455996973
           propertyIndex: 250
           propertyName: _OutlineThickness
           displayName: Outline Thickness
@@ -8053,7 +8053,7 @@ MonoBehaviour:
           isHDR: 0
           hasTilingAndOffset: 0
         - parentEffect:
-            rid: 495407478454092027
+            rid: 7986905889455996973
           propertyIndex: 251
           propertyName: _OutlineMode
           displayName: Outline Mode
