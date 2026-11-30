@@ -10825,8 +10825,12 @@ PrefabInstance:
       value: obj_SquirrelResults.1
       objectReference: {fileID: 0}
     - target: {fileID: 2322996816830946090, guid: 7f921148371864743a3e22f8e07bd9af, type: 3}
-      propertyPath: customizationReference
+      propertyPath: playerID
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2322996816830946090, guid: 7f921148371864743a3e22f8e07bd9af, type: 3}
+      propertyPath: customizationReference
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7287094010976963953, guid: 7f921148371864743a3e22f8e07bd9af, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10901,7 +10905,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2322996816830946090, guid: 7f921148371864743a3e22f8e07bd9af, type: 3}
       propertyPath: customizationReference
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7287094010976963953, guid: 7f921148371864743a3e22f8e07bd9af, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10976,7 +10980,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2322996816830946090, guid: 7f921148371864743a3e22f8e07bd9af, type: 3}
       propertyPath: customizationReference
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7287094010976963953, guid: 7f921148371864743a3e22f8e07bd9af, type: 3}
       propertyPath: m_LocalPosition.x
@@ -11051,7 +11055,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2322996816830946090, guid: 7f921148371864743a3e22f8e07bd9af, type: 3}
       propertyPath: customizationReference
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7287094010976963953, guid: 7f921148371864743a3e22f8e07bd9af, type: 3}
       propertyPath: m_LocalPosition.x

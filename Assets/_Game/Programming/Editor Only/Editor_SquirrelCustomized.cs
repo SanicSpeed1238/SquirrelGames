@@ -37,10 +37,6 @@ public class Editor_SquirrelCustomized : Editor
 
         switch ((CustomizedPlayer.CustomizationReference)customizationReference.enumValueIndex)
         {
-            case CustomizedPlayer.CustomizationReference.Controller:
-                EditorGUILayout.PropertyField(computerPlayer);
-                break;
-
             case CustomizedPlayer.CustomizationReference.Player:
                 EditorGUILayout.PropertyField(playerID);
                 break;

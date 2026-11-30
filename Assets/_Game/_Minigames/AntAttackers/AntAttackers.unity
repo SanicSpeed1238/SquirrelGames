@@ -227,7 +227,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 442002233996944391, guid: e8540bcf69ca4e44aa1b865556e0c7b1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 442002233996944391, guid: e8540bcf69ca4e44aa1b865556e0c7b1, type: 3}
       propertyPath: m_LocalRotation.x
@@ -355,7 +355,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4279749246701485392, guid: e8540bcf69ca4e44aa1b865556e0c7b1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4279749246701485392, guid: e8540bcf69ca4e44aa1b865556e0c7b1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -401,7 +401,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5477670923746143285, guid: e8540bcf69ca4e44aa1b865556e0c7b1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5477670923746143285, guid: e8540bcf69ca4e44aa1b865556e0c7b1, type: 3}
       propertyPath: m_LocalRotation.x
@@ -433,7 +433,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6029733618752214111, guid: e8540bcf69ca4e44aa1b865556e0c7b1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6029733618752214111, guid: e8540bcf69ca4e44aa1b865556e0c7b1, type: 3}
       propertyPath: m_LocalRotation.x
@@ -518,7 +518,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7295850101384428682, guid: e8540bcf69ca4e44aa1b865556e0c7b1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6
+      value: -5.5
       objectReference: {fileID: 0}
     - target: {fileID: 7295850101384428682, guid: e8540bcf69ca4e44aa1b865556e0c7b1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -819,10 +819,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0227ec1e43d5bf44991dcda16eb203f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnTimer: 2
-  spawnTimerDecreaseAmount: 0.2
-  spawnTimerMinimumDelay: 0.2
-  timeToDecreaseSpawnTimer: 5
+  spawnTimer: 2.5
+  spawnTimerMinimum: 0.2
+  spawnTimerVariation: 0.7
+  spawnTimerDecreaseAmount: 0.3
+  spawnTimerDecreaseInterval: 5
   squirrelObject: {fileID: 8846196140059087682, guid: b408851c2aa98434bbfca24de35c79a6, type: 3}
   antObject: {fileID: 291907533956918691, guid: 52473a85e86f74742ba50752cb311d57, type: 3}
   fireAntObject: {fileID: 3634966539316120189, guid: a5c9c0d056d88fe4ab3e7183e5bb2155, type: 3}
@@ -1047,10 +1048,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0227ec1e43d5bf44991dcda16eb203f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnTimer: 2
-  spawnTimerDecreaseAmount: 0.2
-  spawnTimerMinimumDelay: 0.2
-  timeToDecreaseSpawnTimer: 5
+  spawnTimer: 2.5
+  spawnTimerMinimum: 0.2
+  spawnTimerVariation: 0.7
+  spawnTimerDecreaseAmount: 0.3
+  spawnTimerDecreaseInterval: 5
   squirrelObject: {fileID: 8846196140059087682, guid: b408851c2aa98434bbfca24de35c79a6, type: 3}
   antObject: {fileID: 291907533956918691, guid: 52473a85e86f74742ba50752cb311d57, type: 3}
   fireAntObject: {fileID: 3634966539316120189, guid: a5c9c0d056d88fe4ab3e7183e5bb2155, type: 3}
@@ -1090,7 +1092,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 365574438993126920, guid: 5fb208e8d1e662d49b7fc6ca5c8e0378, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 9.5
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 365574438993126920, guid: 5fb208e8d1e662d49b7fc6ca5c8e0378, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1413,10 +1415,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0227ec1e43d5bf44991dcda16eb203f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnTimer: 1.5
-  spawnTimerDecreaseAmount: 0.2
-  spawnTimerMinimumDelay: 0.2
-  timeToDecreaseSpawnTimer: 5
+  spawnTimer: 2
+  spawnTimerMinimum: 0.2
+  spawnTimerVariation: 0.7
+  spawnTimerDecreaseAmount: 0.3
+  spawnTimerDecreaseInterval: 5
   squirrelObject: {fileID: 8846196140059087682, guid: b408851c2aa98434bbfca24de35c79a6, type: 3}
   antObject: {fileID: 291907533956918691, guid: 52473a85e86f74742ba50752cb311d57, type: 3}
   fireAntObject: {fileID: 3634966539316120189, guid: a5c9c0d056d88fe4ab3e7183e5bb2155, type: 3}
@@ -1448,7 +1451,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 365574438993126920, guid: 5fb208e8d1e662d49b7fc6ca5c8e0378, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14.2
+      value: -14
       objectReference: {fileID: 0}
     - target: {fileID: 365574438993126920, guid: 5fb208e8d1e662d49b7fc6ca5c8e0378, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1785,10 +1788,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0227ec1e43d5bf44991dcda16eb203f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnTimer: 1.5
-  spawnTimerDecreaseAmount: 0.2
-  spawnTimerMinimumDelay: 0.2
-  timeToDecreaseSpawnTimer: 5
+  spawnTimer: 2
+  spawnTimerMinimum: 0.2
+  spawnTimerVariation: 0.7
+  spawnTimerDecreaseAmount: 0.3
+  spawnTimerDecreaseInterval: 5
   squirrelObject: {fileID: 8846196140059087682, guid: b408851c2aa98434bbfca24de35c79a6, type: 3}
   antObject: {fileID: 291907533956918691, guid: 52473a85e86f74742ba50752cb311d57, type: 3}
   fireAntObject: {fileID: 3634966539316120189, guid: a5c9c0d056d88fe4ab3e7183e5bb2155, type: 3}
@@ -2153,10 +2157,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0227ec1e43d5bf44991dcda16eb203f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnTimer: 2
-  spawnTimerDecreaseAmount: 0.2
-  spawnTimerMinimumDelay: 0.2
-  timeToDecreaseSpawnTimer: 5
+  spawnTimer: 2.5
+  spawnTimerMinimum: 0.2
+  spawnTimerVariation: 0.7
+  spawnTimerDecreaseAmount: 0.3
+  spawnTimerDecreaseInterval: 5
   squirrelObject: {fileID: 8846196140059087682, guid: b408851c2aa98434bbfca24de35c79a6, type: 3}
   antObject: {fileID: 291907533956918691, guid: 52473a85e86f74742ba50752cb311d57, type: 3}
   fireAntObject: {fileID: 3634966539316120189, guid: a5c9c0d056d88fe4ab3e7183e5bb2155, type: 3}
@@ -3288,7 +3293,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 365574438993126920, guid: 5fb208e8d1e662d49b7fc6ca5c8e0378, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 9.5
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 365574438993126920, guid: 5fb208e8d1e662d49b7fc6ca5c8e0378, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3708,10 +3713,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0227ec1e43d5bf44991dcda16eb203f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnTimer: 1.5
-  spawnTimerDecreaseAmount: 0.2
-  spawnTimerMinimumDelay: 0.2
-  timeToDecreaseSpawnTimer: 5
+  spawnTimer: 2
+  spawnTimerMinimum: 0.2
+  spawnTimerVariation: 0.7
+  spawnTimerDecreaseAmount: 0.3
+  spawnTimerDecreaseInterval: 5
   squirrelObject: {fileID: 8846196140059087682, guid: b408851c2aa98434bbfca24de35c79a6, type: 3}
   antObject: {fileID: 291907533956918691, guid: 52473a85e86f74742ba50752cb311d57, type: 3}
   fireAntObject: {fileID: 3634966539316120189, guid: a5c9c0d056d88fe4ab3e7183e5bb2155, type: 3}
@@ -3963,7 +3969,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 365574438993126920, guid: 5fb208e8d1e662d49b7fc6ca5c8e0378, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14.2
+      value: -14
       objectReference: {fileID: 0}
     - target: {fileID: 365574438993126920, guid: 5fb208e8d1e662d49b7fc6ca5c8e0378, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4534,10 +4540,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0227ec1e43d5bf44991dcda16eb203f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnTimer: 1.5
-  spawnTimerDecreaseAmount: 0.2
-  spawnTimerMinimumDelay: 0.2
-  timeToDecreaseSpawnTimer: 5
+  spawnTimer: 2
+  spawnTimerMinimum: 0.2
+  spawnTimerVariation: 0.7
+  spawnTimerDecreaseAmount: 0.3
+  spawnTimerDecreaseInterval: 5
   squirrelObject: {fileID: 8846196140059087682, guid: b408851c2aa98434bbfca24de35c79a6, type: 3}
   antObject: {fileID: 291907533956918691, guid: 52473a85e86f74742ba50752cb311d57, type: 3}
   fireAntObject: {fileID: 3634966539316120189, guid: a5c9c0d056d88fe4ab3e7183e5bb2155, type: 3}

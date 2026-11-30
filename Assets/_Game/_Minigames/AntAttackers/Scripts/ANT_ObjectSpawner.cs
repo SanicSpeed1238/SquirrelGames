@@ -5,13 +5,15 @@ public class ANT_ObjectSpawner : MonoBehaviour
 {
     [Header("Spawner Values")]
     [Range(0.1f, 3f)]
-    public float spawnTimer;
+    public float spawnTimer; 
+    [Range(0.1f, 0.5f)]
+    public float spawnTimerMinimum;
+    [Range(0.1f, 1f)]
+    public float spawnTimerVariation;
     [Range(0.01f, 0.5f)]
     public float spawnTimerDecreaseAmount;
-    [Range(0.1f, 0.5f)]
-    public float spawnTimerMinimumDelay;
     [Range(1, 10)]
-    public int timeToDecreaseSpawnTimer;
+    public int spawnTimerDecreaseInterval;
 
     [Header("Object Prefabs")]
     [SerializeField] private GameObject squirrelObject;
@@ -55,8 +57,8 @@ public class ANT_ObjectSpawner : MonoBehaviour
 
         while (MG_GameManager.Instance.gamePlaying)
         {
-            float waitSeconds = spawnTimer + Random.Range(-0.5f, 0.0f);
-            if (waitSeconds < spawnTimerMinimumDelay) waitSeconds = spawnTimerMinimumDelay;
+            float waitSeconds = spawnTimer + Random.Range(-spawnTimerVariation, 0.0f);
+            if (waitSeconds < spawnTimerMinimum) waitSeconds = spawnTimerMinimum;
             yield return new WaitForSeconds(waitSeconds);
    
             SpawnGameObject();
@@ -99,10 +101,10 @@ public class ANT_ObjectSpawner : MonoBehaviour
     {
         increaseSpawnRateTimer += Time.deltaTime;
 
-        if(increaseSpawnRateTimer >= timeToDecreaseSpawnTimer)
+        if(increaseSpawnRateTimer >= spawnTimerDecreaseInterval)
         {
             spawnTimer -= spawnTimerDecreaseAmount;
-            if (spawnTimer < spawnTimerMinimumDelay) spawnTimer = spawnTimerMinimumDelay;
+            if (spawnTimer < spawnTimerMinimum) spawnTimer = spawnTimerMinimum;
             increaseSpawnRateTimer = 0f;
         }
     }

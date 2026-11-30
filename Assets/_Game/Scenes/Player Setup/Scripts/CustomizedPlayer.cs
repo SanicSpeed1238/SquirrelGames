@@ -1,23 +1,19 @@
-using TMPro;
 using UnityEngine;
+using TMPro;
 
 public class CustomizedPlayer : MonoBehaviour
 {
     public enum CustomizationReference
     {
-        Controller,
         Player,
         NPC,
     }
     [Header("Reference for Customization Data")]
-    public CustomizationReference customizationReference = CustomizationReference.Controller;
-
-    [Header("Controller Settings")]
-    public bool computerPlayer;
+    public CustomizationReference customizationReference = CustomizationReference.Player;
 
     [Header("Player Settings")]
-    [Range(1, 4)]
-    public int playerID = 1;
+    [Range(0, 4)]
+    public int playerID = 0;
 
     [Header("NPC Settings")]
     public bool randomizeCustomizations;
@@ -36,95 +32,52 @@ public class CustomizedPlayer : MonoBehaviour
     [HideInInspector] public int currentHat = 0;
     [HideInInspector] public int currentBody = 0;
 
-    private void OnValidate()
-    {
-        if (playerID < 1) playerID = 1;
-    }
-
     private void Start()
     {
-        playerID = GetComponentInParent<Base_PlayerController>().playerID;
+        if (ValidPlayerController())
+            playerID = GetComponentInParent<Base_PlayerController>().playerID;
 
+        ApplyAppearance();
         ApplyName();
-        ApplyBody();
-        ApplyHat();
     }
 
+    private void ApplyAppearance()
+    {
+        switch (customizationReference)
+        {
+            case CustomizationReference.Player:
+                if (ValidJoinData())
+                {
+                    // Apply Body
+                    currentBody = PlayerJoinData.Instance.playerCustomizations[playerID - 1].bodyOption;
+                    Material newMat = squirrelBodies.transform.GetChild(currentBody).GetComponent<MeshRenderer>().material;
+                    foreach (SkinnedMeshRenderer bodyPart in squirrelBodyParts) { bodyPart.material = newMat; }
+
+                    // Apply Hat
+                    currentHat = PlayerJoinData.Instance.playerCustomizations[playerID - 1].hatOption;
+                    squirrelHats.transform.GetChild(0).gameObject.SetActive(false);
+                    squirrelHats.transform.GetChild(currentHat).gameObject.SetActive(true);
+                }
+                break;      
+
+            case CustomizationReference.NPC:
+                break;
+        }
+    }
     private void ApplyName()
     {
         switch (customizationReference)
         {
-            case CustomizationReference.Controller:
-                if (ValidJoinData() && ValidPlayerController() && ValidGameManager())
-                {                 
+            case CustomizationReference.Player:
+                if (ValidJoinData() && ValidPlayerController())
+                {
+                    // Get Name from PlayerData
                     string playerTextObject = "Player" + playerID;
-                    currentName = PlayerJoinData.Instance.playerCustomizations[playerID-1].playerName;
+                    currentName = PlayerJoinData.Instance.playerCustomizations[playerID - 1].playerName;
 
+                    // Apply Name to UI
                     GameObject uiName = MG_GameManager.Instance.scoresUI.transform.Find(playerTextObject).Find("Name").gameObject;
                     uiName.GetComponent<TextMeshProUGUI>().text = currentName;
-                }
-                break;
-
-            case CustomizationReference.Player:
-                break;
-
-            case CustomizationReference.NPC:
-                break;
-        }
-    }
-
-    private void ApplyHat()
-    {
-        switch (customizationReference)
-        {
-            case CustomizationReference.Controller:
-                if (ValidJoinData() && ValidPlayerController())
-                {
-                    currentHat = PlayerJoinData.Instance.playerCustomizations[playerID - 1].hatOption;
-
-                    squirrelHats.transform.GetChild(0).gameObject.SetActive(false);
-                    squirrelHats.transform.GetChild(currentHat).gameObject.SetActive(true);
-                }
-                break;
-
-            case CustomizationReference.Player:
-                if (ValidJoinData())
-                {
-                    currentHat = PlayerJoinData.Instance.playerCustomizations[playerID - 1].hatOption;
-
-                    squirrelHats.transform.GetChild(0).gameObject.SetActive(false);
-                    squirrelHats.transform.GetChild(currentHat).gameObject.SetActive(true);
-                }
-                break;
-
-            case CustomizationReference.NPC:
-                break;
-        }
-    }
-
-    private void ApplyBody()
-    {
-        switch (customizationReference)
-        {
-            case CustomizationReference.Controller:
-                if (ValidJoinData() && ValidPlayerController())
-                {
-                    currentBody = PlayerJoinData.Instance.playerCustomizations[playerID - 1].bodyOption;
-                    Material newMat = squirrelBodies.transform.GetChild(currentBody).GetComponent<MeshRenderer>().material;
-
-                    foreach (SkinnedMeshRenderer bodyPart in squirrelBodyParts) {
-                    bodyPart.material = newMat; }
-                }
-                break;
-
-            case CustomizationReference.Player:
-                if (ValidJoinData())
-                {
-                    currentBody = PlayerJoinData.Instance.playerCustomizations[playerID - 1].bodyOption;
-                    Material newMat = squirrelBodies.transform.GetChild(currentBody).GetComponent<MeshRenderer>().material;
-
-                    foreach (SkinnedMeshRenderer bodyPart in squirrelBodyParts) { 
-                    bodyPart.material = newMat; }
                 }
                 break;
 
@@ -141,11 +94,6 @@ public class CustomizedPlayer : MonoBehaviour
     private bool ValidPlayerController()
     {
         if (GetComponentInParent<Base_PlayerController>() != null) return true;
-        else return false;
-    }
-    private bool ValidGameManager()
-    {
-        if (PlayerJoinData.Instance != null) return true;
         else return false;
     }
 }
