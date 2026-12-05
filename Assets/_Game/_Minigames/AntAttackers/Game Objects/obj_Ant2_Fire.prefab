@@ -15,7 +15,7 @@ PrefabInstance:
     - target: {fileID: 1216028521759408374, guid: 52473a85e86f74742ba50752cb311d57, type: 3}
       propertyPath: hitFX
       value: 
-      objectReference: {fileID: 2092840243891268479, guid: c5259128a123b2a4b9e1b06d0614be9c, type: 3}
+      objectReference: {fileID: 2990009785114029235, guid: da003e04427788a42832ede35ddb0c37, type: 3}
     - target: {fileID: 1216028521759408374, guid: 52473a85e86f74742ba50752cb311d57, type: 3}
       propertyPath: hitVFX
       value: 
@@ -41,16 +41,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 28bde86637b725d49857906975bcdcc8, type: 2}
     - target: {fileID: 6410602521458618310, guid: 52473a85e86f74742ba50752cb311d57, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 1164147060963e44d90659cb30b314c7, type: 2}
+      objectReference: {fileID: 2100000, guid: 2d31476d6d7399b4b9ce4a6d3140e969, type: 2}
     - target: {fileID: 7097505232937420517, guid: 52473a85e86f74742ba50752cb311d57, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7097505232937420517, guid: 52473a85e86f74742ba50752cb311d57, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7097505232937420517, guid: 52473a85e86f74742ba50752cb311d57, type: 3}
       propertyPath: m_LocalPosition.z

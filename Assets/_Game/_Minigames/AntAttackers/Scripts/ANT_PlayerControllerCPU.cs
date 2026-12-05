@@ -19,7 +19,7 @@ public class ANT_PlayerControllerCPU : MonoBehaviour
     [Range(0.2f, 1.0f)]
     public float startingDelayBetweenHammers = 0.5f;
     [Range(0.1f, 0.5f)]
-    public float minDelayBetweenHammers = 0.25f;
+    public float minDelayBetweenHammers = 0.2f;
 
     private void Awake()
     {
@@ -67,7 +67,7 @@ public class ANT_PlayerControllerCPU : MonoBehaviour
     }
     IEnumerator ActionInputCoroutine()
     {
-        yield return new WaitForSeconds(Random.Range(0f, delayBetweenHammers));
+        yield return new WaitForSeconds(Random.Range(minDelayBetweenHammers/2f, delayBetweenHammers));
         controller.SetActionInput(true);
 
         if (delayBetweenHammers > minDelayBetweenHammers) delayBetweenHammers -= 0.01f;

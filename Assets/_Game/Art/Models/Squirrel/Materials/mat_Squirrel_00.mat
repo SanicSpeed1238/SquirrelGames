@@ -217,7 +217,7 @@ Material:
     - _DitherOn: 0
     - _DitherScale: 1
     - _EmissionEnabled: 0
-    - _EmissionSelfGlow: 1
+    - _EmissionSelfGlow: 0
     - _ExtrudeBlend: 0.243
     - _FaceDownCutoff: 0.25
     - _FadeAmount: 0

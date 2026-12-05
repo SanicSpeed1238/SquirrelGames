@@ -14,32 +14,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: AllIn1TextShaderAssembly.Editor::AllIn1Assets.AllIn1TextShader.AllIn1TextShaderConfig
   urpConfiguredFirstTime: 0
   sceneNotificationsEnabled: 1
-  defaultPreset: {fileID: 0}
-  materialPresetCollection: {fileID: 0}
-  blendingPresetCollection: {fileID: 0}
-  effectsExtraData: {fileID: 0}
+  defaultPreset: {fileID: 11400000, guid: 20cb1a51877ebdd44871ad1fcd10cfdc, type: 2}
+  materialPresetCollection: {fileID: 11400000, guid: acf61eb75b9444a45afc1466bb6d5295, type: 2}
+  blendingPresetCollection: {fileID: 11400000, guid: dce34994118e36043b0989f2f4da89b7, type: 2}
+  effectsExtraData: {fileID: 11400000, guid: 4704a64b6b70c4549b31ecff01f422ee, type: 2}
   materialNameDefault: 
   exportFolderPath: 
-  materialSavePath: 
+  materialSavePath: Assets/AllIn1Exports/AllIn1TextShader/Materials
   renderImageSavePath: 
-  normalMapSavePath: 
-  gradientSavePath: 
-  atlasesSavePath: 
-  noiseSavePath: 
+  normalMapSavePath: Assets/AllIn1Exports/AllIn1TextShader/Normal Maps
+  gradientSavePath: Assets/AllIn1Exports/AllIn1TextShader/Gradients
+  atlasesSavePath: Assets/AllIn1Exports/AllIn1TextShader/Atlases
+  noiseSavePath: Assets/AllIn1Exports/AllIn1TextShader/Noises
   bakedShaderSavePath: 
   renderImageScale: 0
   projectConfiguredFirstTime: 0
   lastTimeShaderPropertiesRebuiltKey: 
-  effectsProfileCollection: {fileID: 0}
-  propertiesConfigCollection: {fileID: 0}
-  shStandard: {fileID: 0}
+  effectsProfileCollection: {fileID: 11400000, guid: d55a2642c3f568f4c8960f2237e6ec97, type: 2}
+  propertiesConfigCollection: {fileID: 11400000, guid: 99a51f8b5de0df449986f695f68c3d7b, type: 2}
+  shStandard: {fileID: 4800000, guid: b0ad53c5f3e24db4eab28b6c1e05acbb, type: 3}
   shStandardNoShadowCaster: {fileID: 0}
   shOutline: {fileID: 0}
   shOutlineNoShadowCaster: {fileID: 0}
   urpSettings: {fileID: 0}
   urpSettingsUserPref: {fileID: 0}
-  revealEffectDatabase: {fileID: 0}
-  loopedEffectDatabase: {fileID: 0}
-  revealConfigCollection: {fileID: 0}
-  loopedConfigCollection: {fileID: 0}
-  hideConfigCollection: {fileID: 0}
+  revealEffectDatabase: {fileID: 11400000, guid: 7ab765f2c353a2242a0c2f0003bf9eaa, type: 2}
+  loopedEffectDatabase: {fileID: 11400000, guid: 910a1d11be841044ca2060b42688b520, type: 2}
+  revealConfigCollection: {fileID: 11400000, guid: 24df1777f7eba3242ba750152d0f8062, type: 2}
+  loopedConfigCollection: {fileID: 11400000, guid: 4b5a79b2c58c21b4fa255fdead29de78, type: 2}
+  hideConfigCollection: {fileID: 11400000, guid: 04ac6d7f27f5beb4e950841e19d9138b, type: 2}

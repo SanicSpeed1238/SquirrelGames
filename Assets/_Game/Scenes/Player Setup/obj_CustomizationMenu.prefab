@@ -2066,8 +2066,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
-  m_sharedMaterial: {fileID: 7023625774661737528, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: c0d42847adf4d7f4283229bb6fb74222, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2465,8 +2465,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: NAME
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
-  m_sharedMaterial: {fileID: 7023625774661737528, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: c0d42847adf4d7f4283229bb6fb74222, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2827,8 +2827,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: PLAYER_
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
-  m_sharedMaterial: {fileID: 7023625774661737528, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: c0d42847adf4d7f4283229bb6fb74222, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2894,7 +2894,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: -21.269043, z: 0, w: 8.801025}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &4552981997964930259
@@ -3771,8 +3771,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: HAT
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
-  m_sharedMaterial: {fileID: 7023625774661737528, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: c0d42847adf4d7f4283229bb6fb74222, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5448,8 +5448,8 @@ MonoBehaviour:
 
     IS READY!'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
-  m_sharedMaterial: {fileID: 7023625774661737528, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: a52ad0473f0da1e4e8d2b329a7a020c3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5515,7 +5515,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &4801569744668645776

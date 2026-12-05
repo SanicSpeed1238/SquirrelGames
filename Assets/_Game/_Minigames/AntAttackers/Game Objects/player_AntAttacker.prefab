@@ -8110,7 +8110,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 5486
+  m_VersionIndex: 5510
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -9298,7 +9298,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1035418910822888696}
   m_Layer: 6
-  m_Name: Player Crosshair
+  m_Name: Crosshair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9313,7 +9313,7 @@ Transform:
   m_GameObject: {fileID: 6380511654447869782}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9353,8 +9353,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5015144523723138654}
   - {fileID: 1035418910822888696}
+  - {fileID: 5015144523723138654}
   - {fileID: 1806103508436394780}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -9378,9 +9378,9 @@ MonoBehaviour:
   rangeX: 9.5
   rangeYTop: 6.5
   rangeYBottom: -4
+  smashCooldown: 0.2
   hammerAnimator: {fileID: 6843601955790575930}
-  slamSound: {fileID: 7025733039910558927}
-  smashEffect: {fileID: 3255953431602920726}
+  sfxSmash: {fileID: 7025733039910558927}
 --- !u!114 &1334215001036035921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9799,7 +9799,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.5
+      scalar: 0.4
       minScalar: 0.3
       maxCurve:
         serializedVersion: 2
@@ -9898,8 +9898,8 @@ ParticleSystem:
         m_NumAlphaKeys: 2
     startSize:
       serializedVersion: 2
-      minMaxState: 3
-      scalar: 0.4
+      minMaxState: 0
+      scalar: 0.2
       minScalar: 0.1
       maxCurve:
         serializedVersion: 2
@@ -9933,7 +9933,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 3
+      minMaxState: 0
       scalar: 1
       minScalar: 0
       maxCurve:
@@ -9968,7 +9968,7 @@ ParticleSystem:
         m_RotationOrder: 0
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 3
+      minMaxState: 0
       scalar: 1
       minScalar: 0
       maxCurve:
@@ -10205,7 +10205,7 @@ ParticleSystem:
     serializedVersion: 6
     enabled: 1
     type: 4
-    angle: 25
+    angle: 90
     length: 5
     boxThickness: {x: 0, y: 0, z: 0}
     radiusThickness: 0
@@ -13822,7 +13822,7 @@ ParticleSystem:
           outWeight: 0.1103896
         - serializedVersion: 3
           time: 1
-          value: 0.25807276
+          value: 0
           inSlope: 0
           outSlope: 0
           tangentMode: 0
@@ -14357,7 +14357,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 526134281878987499, guid: 51dd48c236dd97147af2bdb3d9929a69, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.6
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 526134281878987499, guid: 51dd48c236dd97147af2bdb3d9929a69, type: 3}
       propertyPath: m_LocalPosition.z
@@ -14482,6 +14482,10 @@ PrefabInstance:
     - target: {fileID: 2481319564023233592, guid: 51dd48c236dd97147af2bdb3d9929a69, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2481319564023233592, guid: 51dd48c236dd97147af2bdb3d9929a69, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2496633765512797549, guid: 51dd48c236dd97147af2bdb3d9929a69, type: 3}
       propertyPath: m_Layer
@@ -14823,7 +14827,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bf7e2e96a489ddd46a6330d3d66db377, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bf7e2e96a489ddd46a6330d3d66db377, type: 3}
       propertyPath: m_LocalPosition.z

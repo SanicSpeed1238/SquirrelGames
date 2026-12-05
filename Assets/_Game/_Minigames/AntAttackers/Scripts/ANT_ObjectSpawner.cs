@@ -8,11 +8,11 @@ public class ANT_ObjectSpawner : MonoBehaviour
     public float spawnTimer; 
     [Range(0.1f, 0.5f)]
     public float spawnTimerMinimum;
-    [Range(0.1f, 1f)]
+    [Range(0.01f, 1f)]
     public float spawnTimerVariation;
-    [Range(0.01f, 0.5f)]
+    [Range(0.01f, 1f)]
     public float spawnTimerDecreaseAmount;
-    [Range(1, 10)]
+    [Range(1, 60)]
     public int spawnTimerDecreaseInterval;
 
     [Header("Object Prefabs")]

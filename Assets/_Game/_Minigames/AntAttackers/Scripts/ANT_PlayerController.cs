@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class ANT_PlayerController : Base_PlayerController
 {
@@ -10,17 +11,22 @@ public class ANT_PlayerController : Base_PlayerController
     public float rangeYTop;
     public float rangeYBottom;
 
+    [Header("Smash Controls")]
+    [Range(0.1f, 2f)]
+    public float smashCooldown;
+
     [Header("Important Components")]
     [SerializeField] private Animator hammerAnimator;
-    [SerializeField] private AudioSource slamSound;
-    [SerializeField] private ParticleSystem smashEffect;
+    [SerializeField] private AudioSource sfxSmash;
 
     // Other Variables Needed
     private Vector2 movementInput;
     private bool actionPressed;
+    private bool canMove;
 
     private void Start()
     {
+        canMove = true;
         GetComponentInChildren<QuickOutline>().OutlineColor = playerColor;
     }
 
@@ -35,6 +41,8 @@ public class ANT_PlayerController : Base_PlayerController
 
     private void MoveHammer() // Player can move the hammer within the play area
     {
+        if (!canMove) return;
+
         Vector3 newPosition = transform.position + moveSpeed * Time.deltaTime * new Vector3(movementInput.x, 0, movementInput.y);
         newPosition.x = Mathf.Clamp(newPosition.x, -rangeX, rangeX);
         newPosition.z = Mathf.Clamp(newPosition.z, rangeYBottom, rangeYTop);
@@ -42,19 +50,22 @@ public class ANT_PlayerController : Base_PlayerController
     }
     private void SmashHammer() // Player can swing hammer again when current swing animation finishes
     {   
-        if (actionPressed)
+        if (actionPressed && canMove)
         {
-            if (hammerAnimator.GetCurrentAnimatorStateInfo(0).shortNameHash == Animator.StringToHash("Idle"))
-            {
-                hammerAnimator.SetTrigger("Smash");
-                smashEffect.Play();
+            hammerAnimator.SetTrigger("Smash");         
 
-                slamSound.pitch = Random.Range(0.5f, 1.0f);
-                slamSound.PlayOneShot(slamSound.clip);
+            sfxSmash.pitch = Random.Range(0.5f, 1.0f);
+            sfxSmash.PlayOneShot(sfxSmash.clip);
 
-                actionPressed = false;
-            }
+            actionPressed = false;
+            StartCoroutine(SmashCooldown());
         } 
+    }
+    IEnumerator SmashCooldown()
+    {
+        canMove = false;
+        yield return new WaitForSeconds(smashCooldown);
+        canMove = true;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -66,9 +77,8 @@ public class ANT_PlayerController : Base_PlayerController
             animal.SquishObject();
 
             int addedScore = animal.points;
-            playerScore += addedScore;
-            if (playerScore < 0) playerScore = 0;
-            MG_GameManager.Instance.UpdatePlayerScore(playerID, playerScore, addedScore);
+            playerScore = Mathf.Clamp(playerScore + addedScore, 0, 99);
+            MG_GameManager.Instance.UpdatePlayerScore(playerID, playerScore, addedScore);        
         }
     }
 
@@ -95,6 +105,6 @@ public class ANT_PlayerController : Base_PlayerController
     }
     public bool GetActionInputState()
     {
-        return actionPressed;
+        return canMove;
     }
 }
