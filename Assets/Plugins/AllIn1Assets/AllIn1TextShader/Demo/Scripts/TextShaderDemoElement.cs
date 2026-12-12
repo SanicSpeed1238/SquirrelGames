@@ -70,8 +70,9 @@ namespace AllIn1Assets.AllIn1TextShader
 		}
 
 		//Tweens and the toolkit write to a text's material while playing, and a .mat asset keeps those values after Play: texts on an asset get their own copy
-		//first (before the tweens cache their material). Scene embedded materials reset on their own, and builds can't change assets
-		private void UseRuntimeMaterialCopies()
+		//first (before the tweens cache their material). Scene embedded materials reset on their own, and builds can't change assets.
+		//The controller calls it before the showcase first wakes too, since scripts also write from OnEnable; a second call finds no asset left
+		public void UseRuntimeMaterialCopies()
 		{
 #if UNITY_EDITOR
 			foreach (TMPro.TMP_Text text in GetComponentsInChildren<TMPro.TMP_Text>(true))

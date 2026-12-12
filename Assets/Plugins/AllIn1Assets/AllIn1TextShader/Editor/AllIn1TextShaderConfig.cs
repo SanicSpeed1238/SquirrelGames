@@ -23,7 +23,7 @@ namespace AllIn1Assets.AllIn1TextShader
 	public class AllIn1TextShaderConfig : Plugin3DConfig
 	{
 		private const string PLUGIN_NAME = "AllIn1TextShader";
-		private const string VERSION = "1.0";
+		private const string VERSION = "1.11";
 		private const PluginID PLUGIN_ID = PluginID.ALLIN1_TEXT_SHADER;
 
 
@@ -43,7 +43,18 @@ namespace AllIn1Assets.AllIn1TextShader
 		private static readonly string[] SHADER_TEMPLATES = { };
 
 		#region FOLDER PATHS
+		//Outside the plugin folder, so an update that deletes it keeps them
 		public string FontTexturesFolderPath
+		{
+			get
+			{
+				string res = EditorUtils.CombineAssetPath(ExportFolderPath, FOLDER_NAME_USER_FONT_TEXTURES);
+				return res;
+			}
+		}
+
+		//Where 1.1 and older saved them, still read
+		public string LegacyFontTexturesFolderPath
 		{
 			get
 			{
@@ -116,6 +127,15 @@ namespace AllIn1Assets.AllIn1TextShader
 		}
 		
 		public string UserTMPFontAssetsFolderPath
+		{
+			get
+			{
+				string res = EditorUtils.CombineAssetPath(ExportFolderPath, FOLDER_NAME_USER_TMP_FONT_ASSETS);
+				return res;
+			}
+		}
+
+		public string LegacyUserTMPFontAssetsFolderPath
 		{
 			get
 			{
@@ -445,14 +465,18 @@ namespace AllIn1Assets.AllIn1TextShader
 			return res;
 		}
 
+		//Text materials keep many option keywords, and leftovers from switched off effects would split variants in customer projects
+		public override bool ClearsOptionKeywordsOfDisabledEffects => true;
+
 		public override bool IsWritableFolder(string folderPath)
 		{
 			string normalizedFolderPath = EditorUtils.NormalizeAssetPath(folderPath);
 
 			bool isInPluginFolder = normalizedFolderPath.StartsWith(PluginConfigFolderPath);
+			bool isInExportFolder = normalizedFolderPath.StartsWith(ExportFolderPath);
 			bool isInTMPFolder = normalizedFolderPath.StartsWith(TextMeshProFolderPath);
 
-			bool isRestrictedFolder = !isInPluginFolder || isInTMPFolder;
+			bool isRestrictedFolder = !(isInPluginFolder || isInExportFolder) || isInTMPFolder;
 
 			bool res = !isRestrictedFolder;
 			return res;
@@ -476,6 +500,11 @@ namespace AllIn1Assets.AllIn1TextShader
 
 			string blurredAtlasFilenameWithExtension = $"{GetBlurredAtlasName(atlasName)}.png";
 			string blurredAtlasPath = EditorUtils.CombineAssetPath(FontTexturesFolderPath, blurredAtlasFilenameWithExtension);
+
+			if (!File.Exists(blurredAtlasPath))
+			{
+				blurredAtlasPath = EditorUtils.CombineAssetPath(LegacyFontTexturesFolderPath, blurredAtlasFilenameWithExtension);
+			}
 
 			if (!File.Exists(blurredAtlasPath))
 			{
@@ -587,6 +616,8 @@ namespace AllIn1Assets.AllIn1TextShader
 
 			StandardUpgrader standardUpgrader = new StandardUpgrader("Standard");
 			DirectoryInfo dir = new DirectoryInfo(dirPath);
+			//A project can delete the demo
+			if (!dir.Exists) { return; }
 
 			List<string> materialsPathsToConvert = new List<string>();
 			FileInfo[] files = dir.GetFiles("*.mat");

@@ -164,6 +164,8 @@ GameObject:
   - component: {fileID: 1217802198157795771}
   - component: {fileID: 868520983735248865}
   - component: {fileID: 1136166720040201894}
+  - component: {fileID: 4762004927221708508}
+  - component: {fileID: 1291104342886457672}
   m_Layer: 5
   m_Name: Name
   m_TagString: Untagged
@@ -290,6 +292,41 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4762004927221708508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 627406154759138511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 744ea19c89282b14a8e471e3d7bb7f59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.AllIn1TextShaderComponent
+  textComponent: {fileID: 1136166720040201894}
+  materialConfigurator: {fileID: 1291104342886457672}
+  typewriter: {fileID: 0}
+  textLayered: {fileID: 0}
+  spline: {fileID: 0}
+  warp: {fileID: 0}
+--- !u!114 &1291104342886457672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 627406154759138511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2466296a5fb7e414f882c631b2a01579, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.TextMaterialConfiguratorMaster
+  lastMaterial: {fileID: 2100000, guid: ba23b75fd0094a040ada4851ea8e4643, type: 2}
+  needsRefreshFontReferences: 0
+  textComponent: {fileID: 1136166720040201894}
+  textLayeredComponent: {fileID: 0}
+  debugEnabled: 0
 --- !u!1 &648821409128536144
 GameObject:
   m_ObjectHideFlags: 0
@@ -4146,7 +4183,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 1
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 25
+  m_AdditionalShaderChannelsFlag: 31
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -4644,6 +4681,8 @@ GameObject:
   - component: {fileID: 8745295707771949710}
   - component: {fileID: 1943172123568375768}
   - component: {fileID: 6319811396439455777}
+  - component: {fileID: 1103437832867421266}
+  - component: {fileID: 5359948423084513221}
   m_Layer: 5
   m_Name: Name
   m_TagString: Untagged
@@ -4770,6 +4809,41 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1103437832867421266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3618561141055768393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 744ea19c89282b14a8e471e3d7bb7f59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.AllIn1TextShaderComponent
+  textComponent: {fileID: 6319811396439455777}
+  materialConfigurator: {fileID: 5359948423084513221}
+  typewriter: {fileID: 0}
+  textLayered: {fileID: 0}
+  spline: {fileID: 0}
+  warp: {fileID: 0}
+--- !u!114 &5359948423084513221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3618561141055768393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2466296a5fb7e414f882c631b2a01579, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.TextMaterialConfiguratorMaster
+  lastMaterial: {fileID: 2100000, guid: f349f11a6921dfc45b1bd91fbbf780dd, type: 2}
+  needsRefreshFontReferences: 0
+  textComponent: {fileID: 6319811396439455777}
+  textLayeredComponent: {fileID: 0}
+  debugEnabled: 0
 --- !u!1 &3630304009451404426
 GameObject:
   m_ObjectHideFlags: 0
@@ -4781,6 +4855,8 @@ GameObject:
   - component: {fileID: 2492530842929833502}
   - component: {fileID: 4982050715743066680}
   - component: {fileID: 8515934532570014632}
+  - component: {fileID: 6388966728749128204}
+  - component: {fileID: 424602532224913804}
   m_Layer: 5
   m_Name: Name
   m_TagString: Untagged
@@ -4907,6 +4983,41 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6388966728749128204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3630304009451404426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 744ea19c89282b14a8e471e3d7bb7f59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.AllIn1TextShaderComponent
+  textComponent: {fileID: 8515934532570014632}
+  materialConfigurator: {fileID: 424602532224913804}
+  typewriter: {fileID: 0}
+  textLayered: {fileID: 0}
+  spline: {fileID: 0}
+  warp: {fileID: 0}
+--- !u!114 &424602532224913804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3630304009451404426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2466296a5fb7e414f882c631b2a01579, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.TextMaterialConfiguratorMaster
+  lastMaterial: {fileID: 2100000, guid: 477f8396269a3fb48bbeed6d188b2816, type: 2}
+  needsRefreshFontReferences: 0
+  textComponent: {fileID: 8515934532570014632}
+  textLayeredComponent: {fileID: 0}
+  debugEnabled: 0
 --- !u!1 &3649570304205018611
 GameObject:
   m_ObjectHideFlags: 0
@@ -5055,6 +5166,8 @@ GameObject:
   - component: {fileID: 7926086251328708656}
   - component: {fileID: 3102747716513077447}
   - component: {fileID: 8893224961856513025}
+  - component: {fileID: 6235101896882145541}
+  - component: {fileID: 4659574664970660048}
   m_Layer: 5
   m_Name: Name
   m_TagString: Untagged
@@ -5181,6 +5294,41 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6235101896882145541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3707230640411599292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 744ea19c89282b14a8e471e3d7bb7f59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.AllIn1TextShaderComponent
+  textComponent: {fileID: 8893224961856513025}
+  materialConfigurator: {fileID: 4659574664970660048}
+  typewriter: {fileID: 0}
+  textLayered: {fileID: 0}
+  spline: {fileID: 0}
+  warp: {fileID: 0}
+--- !u!114 &4659574664970660048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3707230640411599292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2466296a5fb7e414f882c631b2a01579, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.TextMaterialConfiguratorMaster
+  lastMaterial: {fileID: 2100000, guid: c4b14124c9a462e4eadce6da8b4808dc, type: 2}
+  needsRefreshFontReferences: 0
+  textComponent: {fileID: 8893224961856513025}
+  textLayeredComponent: {fileID: 0}
+  debugEnabled: 0
 --- !u!1 &3725979230515023546
 GameObject:
   m_ObjectHideFlags: 0
@@ -8234,7 +8382,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8144746155102258238
 RectTransform:
   m_ObjectHideFlags: 0

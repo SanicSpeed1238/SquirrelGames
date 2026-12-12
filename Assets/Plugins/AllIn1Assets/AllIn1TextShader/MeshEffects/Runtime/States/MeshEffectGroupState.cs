@@ -131,19 +131,45 @@ namespace AllIn1Assets.AllIn1TextShader
 			}
 		}
 
-		// Each group at the progress of the quad it starts on. Quads past the array's end count as finished
+		// Each group at the progress of the quad it starts on. Quads past the array's end count as finished. The quads are submesh 0's,
+		// so a group in another submesh (an icon) takes the progress of the font's glyph before it, or after it at the start
 		public void SetProgressPerQuad(float[] quadProgress)
 		{
+			float lastMainProgress = -1f;
 			for (int i = 0; i < vertexGroupLayouts.Length; i++)
 			{
-				int quad = vertexGroupLayouts[i].startVertexIndex / 4;
-				float progress = quad < quadProgress.Length ? Mathf.Clamp01(quadProgress[quad]) : 1f;
+				float progress;
+				if (vertexGroupLayouts[i].subMeshIndex == 0)
+				{
+					progress = GetQuadProgress(quadProgress, i);
+					lastMainProgress = progress;
+				}
+				else
+				{
+					progress = lastMainProgress >= 0f ? lastMainProgress : GetNextMainQuadProgress(quadProgress, i);
+				}
 
 				for (int stateIdx = 0; stateIdx < states.Count; stateIdx++)
 				{
 					states[stateIdx].UpdateAtProgress(ref vertexGroupLayouts[i], VertexGroupDisplayState.Revealing, progress);
 				}
 			}
+		}
+
+		private float GetQuadProgress(float[] quadProgress, int groupIndex)
+		{
+			int quad = vertexGroupLayouts[groupIndex].startVertexIndex / 4;
+			return quad < quadProgress.Length ? Mathf.Clamp01(quadProgress[quad]) : 1f;
+		}
+
+		private float GetNextMainQuadProgress(float[] quadProgress, int groupIndex)
+		{
+			for (int i = groupIndex + 1; i < vertexGroupLayouts.Length; i++)
+			{
+				if (vertexGroupLayouts[i].subMeshIndex == 0) { return GetQuadProgress(quadProgress, i); }
+			}
+
+			return 1f;
 		}
 
 		public void FinishImmediate()

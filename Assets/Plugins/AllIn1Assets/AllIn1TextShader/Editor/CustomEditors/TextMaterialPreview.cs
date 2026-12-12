@@ -91,7 +91,7 @@ namespace AllIn1Assets.AllIn1TextShader
 			if (materialChangePending)
 			{
 				tmpText.UpdateMeshPadding();
-				configurator.SetPendingBufferRefreshing(true);
+				configurator.SetPendingQuadDataRefresh(true);
 				materialChangePending = false;
 			}
 
@@ -214,7 +214,7 @@ namespace AllIn1Assets.AllIn1TextShader
 			float margin = Mathf.Max(textBounds.size.x, textBounds.size.y) * RECT_MARGIN;
 			tmpText.rectTransform.sizeDelta = new Vector2(textBounds.size.x + margin, textBounds.size.y + margin);
 
-			configurator.SetPendingBufferRefreshing(true);
+			configurator.SetPendingQuadDataRefresh(true);
 			rectFitPending = false;
 		}
 
@@ -240,7 +240,7 @@ namespace AllIn1Assets.AllIn1TextShader
 
 				if (configurator != null)
 				{
-					configurator.SetPendingBufferRefreshing(true);
+					configurator.SetPendingQuadDataRefresh(true);
 				}
 			}
 

@@ -843,7 +843,7 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		private TextMeshHandler GetMeshHandler()
 		{
-			return TextMeshHandlerRegistry.GetTextMeshHandler(gameObject.GetInstanceID());
+			return TextMeshHandlerRegistry.GetTextMeshHandler(TextObjectKey.Of(gameObject));
 		}
 
 		// The handler may not exist yet; the master configurator attaches the spline when it creates one

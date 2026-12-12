@@ -8,12 +8,32 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: LuckiestGuy - Player2
-  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Shader: {fileID: 4800000, guid: b0ad53c5f3e24db4eab28b6c1e05acbb, type: 3}
   m_Parent: {fileID: 2100000, guid: a52ad0473f0da1e4e8d2b329a7a020c3, type: 2}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - _COLORRAMPSTAGE_BEFOREEFFECTS
+  - _EXTRUDE_ON
+  - _GRADIENTBLENDINGMODE_MULTIPLY
+  - _GRADIENTSCOPE_RECT
+  - _INNERGLOWBLENDING_MULTIPLY
+  - _LIGHTBLENDING_ADDITIVE
+  - _OUTLINE01POSITION_OUTSIDE
+  - _OUTLINE01SMOOTHNESSMODE_CLASSIC
+  - _OUTLINE02POSITION_OUTSIDE
+  - _OUTLINE02SMOOTHNESSMODE_CLASSIC
+  - _OUTLINE03POSITION_INSIDE
+  - _OUTLINE03SMOOTHNESSMODE_CLASSIC
+  - _OUTLINE_ON
+  - _SHADOWBLENDING_MULTIPLY
+  m_InvalidKeywords:
   - UNDERLAY_ON
-  m_InvalidKeywords: []
+  - _BEVELLIGHTSOURCE_MATERIAL
+  - _BEVELSTYLE_CLASSIC
+  - _BLENDINGMODE_NONE
+  - _DISTORTIONMOVEMENTTYPE_CONTINUOUS
+  - _EXTRUDELIGHTSOURCE_MATERIAL
+  - _LEDSGRID_TEXT
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -30,6 +50,7 @@ Material:
     - _ScaleRatioB: 0.6785714
     - _ScaleRatioC: 0.6785714
     m_Colors:
-    - _UnderlayColor: {r: 0, g: 0, b: 1, a: 1}
+    - _ExtrudeOutlineColor: {r: 0, g: 0.39215687, b: 1, a: 1}
+    - _UnderlayColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

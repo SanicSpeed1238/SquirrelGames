@@ -141,7 +141,7 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		private void InitMeshHandler()
 		{
-			int instanceID = gameObject.GetInstanceID();
+			int instanceID = TextObjectKey.Of(gameObject);
 			meshHandler = TextMeshHandlerRegistry.GetOrCreateTextMeshHandler(instanceID, textComponent);
 
 			if(textLayeredComponent != null)
@@ -472,7 +472,9 @@ namespace AllIn1Assets.AllIn1TextShader
 
 			for (int i = 0; i < revealStartedGroups.Count; i++)
 			{
-				int characterIndex = FindCharacterByVertex(textInfo, meshEffectDispatcher.GetRevealGroupStartVertex(revealStartedGroups[i]));
+				if (!meshEffectDispatcher.GetRevealGroupStart(revealStartedGroups[i], out int subMeshIndex, out int vertexIndex)) { continue; }
+
+				int characterIndex = FindCharacterByVertex(textInfo, subMeshIndex, vertexIndex);
 				if (characterIndex < 0) { continue; }
 
 				char character = textInfo.characterInfo[characterIndex].character;
@@ -482,14 +484,14 @@ namespace AllIn1Assets.AllIn1TextShader
 		}
 
 		// Groups know their first vertex, not their character. Reveals mostly run in order, so the search starts at the last hit
-		private int FindCharacterByVertex(TMP_TextInfo textInfo, int vertexIndex)
+		private int FindCharacterByVertex(TMP_TextInfo textInfo, int subMeshIndex, int vertexIndex)
 		{
 			int count = Mathf.Min(textInfo.characterCount, textInfo.characterInfo.Length);
 			for (int n = 0; n < count; n++)
 			{
 				int i = (characterSearchHint + n) % count;
 				ref TMP_CharacterInfo characterInfo = ref textInfo.characterInfo[i];
-				if (characterInfo.isVisible && characterInfo.materialReferenceIndex == 0 && characterInfo.vertexIndex == vertexIndex)
+				if (characterInfo.isVisible && characterInfo.materialReferenceIndex == subMeshIndex && characterInfo.vertexIndex == vertexIndex)
 				{
 					characterSearchHint = i;
 					return i;

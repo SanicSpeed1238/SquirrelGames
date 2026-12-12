@@ -514,7 +514,7 @@ namespace AllIn1Assets.AllIn1TextShader
 			info = t.textInfo;
 			verts = null;
 			cols = null;
-			TextMeshHandler handler = TextMeshHandlerRegistry.GetTextMeshHandler(t.gameObject.GetInstanceID());
+			TextMeshHandler handler = TextMeshHandlerRegistry.GetTextMeshHandler(TextObjectKey.Of(t.gameObject));
 			MeshCache cache = handler != null ? handler.GetMeshCache() : null;
 			if (cache != null && cache.subMeshes != null && cache.subMeshes.Length > 0)
 			{
@@ -769,6 +769,9 @@ namespace AllIn1Assets.AllIn1TextShader
 		private void HandleCharacterRevealStarted(char c, int charIndex)
 		{
 			if (!emission.enabled || !emission.perLetter || paused) { return; }
+			// Sprites and fallback glyphs reveal too, but have no letter quad here, so their burst would land at the emitter's origin
+			TMP_TextInfo info = LinkedText != null ? LinkedText.textInfo : null;
+			if (info == null || charIndex < 0 || charIndex >= info.characterCount || info.characterInfo[charIndex].materialReferenceIndex != 0) { return; }
 			EmitBatch(PerLetterCount(), charIndex);
 		}
 
@@ -803,7 +806,7 @@ namespace AllIn1Assets.AllIn1TextShader
 			{
 				Shader s = particleShader != null ? particleShader : Shader.Find(SHADER_NAME);
 				if (s == null) { return base.defaultMaterial; }
-				int key = s.GetInstanceID() * 4 + (int)rendererModule.blend;
+				int key = TextObjectKey.Of(s) * 4 + (int)rendererModule.blend;
 				if (!sharedMaterials.TryGetValue(key, out Material m) || m == null)
 				{
 					m = new Material(s);

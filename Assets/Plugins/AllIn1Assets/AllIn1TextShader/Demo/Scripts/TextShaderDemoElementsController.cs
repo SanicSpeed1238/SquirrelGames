@@ -41,6 +41,8 @@ namespace AllIn1Assets.AllIn1TextShader
 
 			for (int i = 0; i < demoElements.Length; i++)
 			{
+				// Before the showcase wakes, so what its scripts write in OnEnable lands on the copies, not on the .mat assets
+				demoElements[i].UseRuntimeMaterialCopies();
 				demoElements[i].gameObject.SetActive(true);
 				demoElements[i].Init(this, lerpSpeed);
 
@@ -56,7 +58,7 @@ namespace AllIn1Assets.AllIn1TextShader
 			hidingElements.Clear();
 
 			TMPro.TMP_FontAsset font = ui.txtDemoName != null ? ui.txtDemoName.font : null;
-			if (!TextMaterialConfigurator.AreBuffersSupported())
+			if (!TextMaterialConfigurator.AreEffectsSupported())
 			{
 				TextShaderDemoPrewarmer.ShowPlainTextNotice(font);
 			}

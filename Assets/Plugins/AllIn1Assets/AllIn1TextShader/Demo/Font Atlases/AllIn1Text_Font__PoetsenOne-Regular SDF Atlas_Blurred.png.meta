@@ -4,17 +4,17 @@ AssetOrigin:
   serializedVersion: 1
   productId: 423436
   packageName: All In 1 Text Toolkit
-  packageVersion: 1.0
+  packageVersion: 1.11
   assetPath: Assets/Plugins/AllIn1Assets/AllIn1TextShader/Demo/Font Atlases/AllIn1Text_Font__PoetsenOne-Regular
     SDF Atlas_Blurred.png
-  uploadId: 1035268
+  uploadId: 1045398
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 1
+    enableMipMap: 0
     sRGBTexture: 0
     linearTexture: 0
     fadeOut: 0

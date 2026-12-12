@@ -3151,8 +3151,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
-  m_sharedMaterial: {fileID: 7023625774661737528, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: a639b40bdb4ceca4ea81bcd5f0d6249e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3218,7 +3218,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &5147914723466625687
@@ -3288,8 +3288,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: PLAYER
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
-  m_sharedMaterial: {fileID: 7023625774661737528, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: c0d42847adf4d7f4283229bb6fb74222, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3911,8 +3911,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
-  m_sharedMaterial: {fileID: 7023625774661737528, guid: bc157b9082766bf4e8b09fbe78ca5b49, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: a639b40bdb4ceca4ea81bcd5f0d6249e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3978,7 +3978,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &6355786445289056166
@@ -5390,6 +5390,8 @@ GameObject:
   - component: {fileID: 8157754980216671352}
   - component: {fileID: 8618351690569271112}
   - component: {fileID: 4804080926666250871}
+  - component: {fileID: 3113482007559276859}
+  - component: {fileID: 9169630598004399748}
   m_Layer: 5
   m_Name: Ready!
   m_TagString: Untagged
@@ -5483,7 +5485,7 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 2
   m_characterHorizontalScale: 1
   m_wordSpacing: 5
   m_lineSpacing: 0
@@ -5515,7 +5517,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &4801569744668645776
@@ -5986,6 +5988,41 @@ MonoBehaviour:
   optionalScrambleMode: 0
   optionalShakeRandomnessMode: 0
   optionalString: 
+--- !u!114 &3113482007559276859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8222160785487833827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 744ea19c89282b14a8e471e3d7bb7f59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.AllIn1TextShaderComponent
+  textComponent: {fileID: 7758699957128168819}
+  materialConfigurator: {fileID: 9169630598004399748}
+  typewriter: {fileID: 0}
+  textLayered: {fileID: 0}
+  spline: {fileID: 0}
+  warp: {fileID: 0}
+--- !u!114 &9169630598004399748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8222160785487833827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2466296a5fb7e414f882c631b2a01579, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.TextMaterialConfiguratorMaster
+  lastMaterial: {fileID: 2100000, guid: a52ad0473f0da1e4e8d2b329a7a020c3, type: 2}
+  needsRefreshFontReferences: 0
+  textComponent: {fileID: 7758699957128168819}
+  textLayeredComponent: {fileID: 0}
+  debugEnabled: 0
 --- !u!1 &8252004898605683144
 GameObject:
   m_ObjectHideFlags: 0

@@ -28,6 +28,10 @@ namespace AllIn1Assets.AllIn1TextShader
 		private Material subMeshLayerMaterial;
 		private bool isFallbackMaterial;
 
+		// One per quad, set while the layer has a timing seed of its own (SetCustomTimingSeeds)
+		private float[] customTimingSeeds;
+		private Vector2[] layerUvs2;
+
 		public Material LayerMaterial
 		{
 			get { return m_Material; }
@@ -203,15 +207,22 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		private void CopyBuffers(ref MeshCache.SubMeshBuffers buffers, int[] layoutTriangles, bool full)
 		{
+			// The text shader's quad data follows the letters' positions, so it is copied with every change, not only on a relayout
+			bool quadData = buffers.uvChannel2 != null;
 			if (full)
 			{
 				mesh.Clear();
 				mesh.SetVertices(buffers.outputVerts);
 				mesh.SetUVs(0, buffers.uvs0);
-				mesh.SetUVs(1, buffers.uvs2);
+				mesh.SetUVs(1, GetLayerUvs2(buffers.uvs2, quadData));
 				mesh.SetNormals(buffers.normals);
 				mesh.SetTangents(buffers.tangents);
 				mesh.SetColors(buffers.outputColors);
+				if (quadData)
+				{
+					mesh.SetUVs(2, buffers.uvChannel2);
+					mesh.SetUVs(3, buffers.uvChannel3);
+				}
 
 				// TMP grows the triangles with the vertex arrays, so they never index past them; a stale pair waits for the next relayout
 				if (layoutTriangles != null && layoutTriangles.Length / 6 * 4 <= buffers.outputVerts.Length)
@@ -223,9 +234,55 @@ namespace AllIn1Assets.AllIn1TextShader
 			{
 				mesh.SetVertices(buffers.outputVerts);
 				mesh.SetColors(buffers.outputColors);
+				if (quadData)
+				{
+					mesh.SetUVs(1, GetLayerUvs2(buffers.uvs2, true));
+					mesh.SetUVs(2, buffers.uvChannel2);
+					mesh.SetUVs(3, buffers.uvChannel3);
+				}
 			}
 
 			mesh.RecalculateBounds();
+		}
+
+		// A layer with its own timing seed: the main text's quad data with a seed per quad of its own (TextQuadData.ReplaceSeed)
+		public void SetCustomTimingSeeds(bool custom, bool reroll)
+		{
+			bool changed = custom != (customTimingSeeds != null) || (custom && reroll);
+			customTimingSeeds = custom ? (reroll || customTimingSeeds == null ? new float[0] : customTimingSeeds) : null;
+			if (changed)
+			{
+				Mirror(true);
+			}
+		}
+
+		private Vector2[] GetLayerUvs2(Vector2[] sourceUvs2, bool quadData)
+		{
+			if (customTimingSeeds == null || !quadData || sourceUvs2 == null) { return sourceUvs2; }
+
+			int quadCount = sourceUvs2.Length / 4;
+			if (customTimingSeeds.Length != quadCount)
+			{
+				int kept = Mathf.Min(customTimingSeeds.Length, quadCount);
+				System.Array.Resize(ref customTimingSeeds, quadCount);
+				for (int q = kept; q < quadCount; q++)
+				{
+					customTimingSeeds[q] = Random.Range(0f, 100f);
+				}
+			}
+			if (layerUvs2 == null || layerUvs2.Length != sourceUvs2.Length)
+			{
+				layerUvs2 = new Vector2[sourceUvs2.Length];
+			}
+
+			for (int i = 0; i < sourceUvs2.Length; i++)
+			{
+				Vector2 uv = sourceUvs2[i];
+				uv.x = TextQuadData.ReplaceSeed(uv.x, customTimingSeeds[i / 4]);
+				layerUvs2[i] = uv;
+			}
+
+			return layerUvs2;
 		}
 
 		private void MirrorSubMeshes(MeshCache cache, TMP_TextInfo info, bool full)

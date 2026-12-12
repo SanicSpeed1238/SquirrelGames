@@ -90,7 +90,6 @@ namespace AllIn1Assets.AllIn1TextShader
 		private static void OnBeforeAssemblyReload()
 		{
 			ResetDeltaTime();
-			ReleaseBuffers();
 		}
 
 		private static void OnAfterAssemblyReload()
@@ -99,15 +98,6 @@ namespace AllIn1Assets.AllIn1TextShader
 			ResetDeltaTime(); 
 		}
 
-		private static void OnSceneClosing(Scene scene, bool removingScene)
-		{
-			values.ReleaseBuffers();
-		}
-
-		private static void ReleaseBuffers()
-		{
-			values.ReleaseBuffers();
-		}
 
 		public static void RefreshAndInit()
 		{
@@ -136,7 +126,6 @@ namespace AllIn1Assets.AllIn1TextShader
 			PrefabStage.prefabStageOpened	-= OnPrefabStageOpened;
 			PrefabStage.prefabStageClosing	-= OnPrefabStageClosing;
 			EditorApplication.playModeStateChanged -= OnPlayModeStateChanged; 
-			EditorSceneManager.sceneClosing -= OnSceneClosing;
 			EditorSceneManager.sceneOpened -= OnSceneOpened;
 			AssemblyReloadEvents.beforeAssemblyReload -= OnBeforeAssemblyReload;
 			AssemblyReloadEvents.afterAssemblyReload -= OnAfterAssemblyReload;
@@ -145,7 +134,6 @@ namespace AllIn1Assets.AllIn1TextShader
 			PrefabStage.prefabStageOpened	+= OnPrefabStageOpened;
 			PrefabStage.prefabStageClosing	+= OnPrefabStageClosing;
 			EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
-			EditorSceneManager.sceneClosing += OnSceneClosing;
 			EditorSceneManager.sceneOpened += OnSceneOpened;
 			AssemblyReloadEvents.beforeAssemblyReload += OnBeforeAssemblyReload;
 			AssemblyReloadEvents.afterAssemblyReload += OnAfterAssemblyReload;

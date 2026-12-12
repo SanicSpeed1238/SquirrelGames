@@ -13,11 +13,11 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _COLORRAMPSTAGE_BEFOREEFFECTS
+  - _EXTRUDE_ON
   - _GRADIENTBLENDINGMODE_MULTIPLY
   - _GRADIENTSCOPE_RECT
   - _INNERGLOWBLENDING_ADDITIVE
   - _LIGHTBLENDING_ADDITIVE
-  - _OUTER_GLOW_ON
   - _OUTLINE01POSITION_OUTSIDE
   - _OUTLINE01SMOOTHNESSMODE_CLASSIC
   - _OUTLINE02POSITION_INSIDE
@@ -156,7 +156,7 @@ Material:
     - _CustomFaceDilate: -0.1
     - _CustomOutlineSoftness: 0
     - _Diffuse: 0.5
-    - _DistortAmount: 0.5
+    - _DistortAmount: 0
     - _DistortXSpeed: 0.1
     - _DistortYSpeed: 0.1
     - _Distortion: 0
@@ -173,16 +173,16 @@ Material:
     - _DropShadowsSize: 0.5
     - _DropShadowsSmoothness: 0
     - _ExtrudeAngle: 270
-    - _ExtrudeDepth: 10
+    - _ExtrudeDepth: 0
     - _ExtrudeDepthShade: 0.3
-    - _ExtrudeLetterTint: 1
+    - _ExtrudeLetterTint: 0
     - _ExtrudeLightAngle: 300
     - _ExtrudeLightElevation: 0
     - _ExtrudeLightSmoothness: 1
     - _ExtrudeLightSource: 0
-    - _ExtrudeOn: 0
-    - _ExtrudeOutlineWidth: 0
-    - _FaceDilate: 0.2
+    - _ExtrudeOn: 1
+    - _ExtrudeOutlineWidth: 0.451
+    - _FaceDilate: 0
     - _FaceUVSpeedX: 0
     - _FaceUVSpeedY: 0
     - _FadeAmount: 0
@@ -195,7 +195,7 @@ Material:
     - _FlickerAlpha: 0
     - _FlickerFreq: 0.2
     - _FlickerPercent: 0.05
-    - _FontPropertiesEnabled: 1
+    - _FontPropertiesEnabled: 0
     - _Glitch: 0
     - _GlitchAmount: 10
     - _GlitchSize: 0.5
@@ -208,7 +208,7 @@ Material:
     - _GradientBlend: 1
     - _GradientBlendingMode: 1
     - _GradientOrigin: 0
-    - _GradientScale: 21
+    - _GradientScale: 5
     - _GradientScope: 0
     - _GradientSize: 1
     - _GradientSpeed: 0
@@ -266,13 +266,13 @@ Material:
     - _NormalStrength: 1
     - _NumLeds: 64
     - _OuterGlowAttenuation: 1
-    - _OuterGlowOn: 1
+    - _OuterGlowOn: 0
     - _OuterGlowSize: 0.5
     - _OuterGlowSmoothness: 0
     - _Outline01Position: 1
     - _Outline01Smoothness: 0
     - _Outline01SmoothnessMode: 0
-    - _Outline01Width: 0.8
+    - _Outline01Width: 1
     - _Outline02On: 0
     - _Outline02Position: 0
     - _Outline02Smoothness: 0
@@ -287,7 +287,7 @@ Material:
     - _OutlineSoftness: 0
     - _OutlineUVSpeedX: 0
     - _OutlineUVSpeedY: 0
-    - _OutlineWidth: 0.15
+    - _OutlineWidth: 0
     - _OverlayBlend: 1
     - _OverlayGlow: 1
     - _OverlayTextureOn: 0
@@ -306,9 +306,9 @@ Material:
     - _RoundWave: 0
     - _RoundWaveSpeed: 2
     - _RoundWaveStrength: 0.7
-    - _ScaleRatioA: 0.9
+    - _ScaleRatioA: 1
     - _ScaleRatioB: 1
-    - _ScaleRatioC: 0.55125
+    - _ScaleRatioC: 1
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
@@ -382,10 +382,10 @@ Material:
     - _DropShadow02_Color: {r: 0, g: 0, b: 0, a: 1}
     - _DropShadowColor: {r: 0, g: 0, b: 0, a: 1}
     - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
-    - _ExtrudeColor: {r: 0.6, g: 0.6, b: 0.65, a: 1}
+    - _ExtrudeColor: {r: 0.39215687, g: 0, b: 0, a: 1}
     - _ExtrudeLightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ExtrudeOutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ExtrudeShadowColor: {r: 0.39999998, g: 0.39999998, b: 0.5, a: 1}
+    - _ExtrudeOutlineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ExtrudeShadowColor: {r: 0.4716981, g: 0.4716981, b: 0.4716981, a: 1}
     - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
     - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
     - _GlowColor: {r: 0, g: 1, b: 0, a: 0.5}

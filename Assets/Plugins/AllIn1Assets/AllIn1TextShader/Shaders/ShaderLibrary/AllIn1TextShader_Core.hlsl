@@ -12,15 +12,14 @@ EffectsData CalculateEffectsData(FragmentData i)
 	res.viewDirWS = normalize(GET_VIEWDIR_WS(i));
 	res.texelSize = GET_TEXEL_SIZE(i);
 	
-	uint vid = (uint)GET_VERTEX_ID(i);
-	
-	res.characterUVCorners = extraInfoBuffer[vid].uvCorners;
-	res.uvCornersInAtlas = extraInfoBuffer[vid].uvCornersInAtlas;
+	GET_QUAD_DATA(i, quad)
+
+	res.characterUVCorners = quad.uvCorners;
+	res.uvCornersInAtlas = quad.uvCornersInAtlas;
 	res.faceColor = GET_FACE_COLOR(i);
 
-	float2 glyphRight = extraInfoBuffer[vid].diagonalVector.zw;
-	res.glyphRight = dot(glyphRight, glyphRight) > 0.0001 ? glyphRight : float2(1.0, 0.0);
-	res.quadKind = extraInfoBuffer[vid].characterCenter.w;
+	res.glyphRight = quad.glyphRight;
+	res.quadKind = quad.kind;
 
 	float4 uvCorners = res.characterUVCorners;
 	float2 quadTexels = GET_CHAR_UV_NORMALIZED(i) * float2(uvCorners.y - uvCorners.x, uvCorners.w - uvCorners.z) / res.texelSize;
@@ -35,16 +34,14 @@ float4 ApplyExtrude(CharacterData characterData, EffectsData effectsData, float4
 
 #ifdef _EXTRUDE_ON
 	//Composited like ApplyShadows, the finished text over the extrusion. Marks are translucent boxes, so they are not extruded
-	float textCoverage = Pow_4(saturate(res.a));
+	float textCoverage = saturate(res.a);
 
 	[branch]
 	if (textCoverage < 0.999 && abs(GetBaseQuadKind(effectsData.quadKind) - 3.0) > 0.5)
 	{
 		float4 extrude = Extrude(characterData, effectsData, effectsData.pixelTexels);
-		float coverage = textCoverage + extrude.a * (1.0 - textCoverage);
-		float3 premultiplied = res.rgb * textCoverage + extrude.rgb * extrude.a * (1.0 - textCoverage);
-		res.rgb = premultiplied / max(coverage, 0.0001);
-		res.a = pow(coverage, 0.25);
+		res.rgb += extrude.rgb * extrude.a * (1.0 - textCoverage);
+		res.a = textCoverage + extrude.a * (1.0 - textCoverage);
 	}
 #endif
 
@@ -71,14 +68,10 @@ float4 ApplyShadows(CharacterData characterData, EffectsData effectsData, float4
 	float3 shadowRGB = (shadow01.rgb * shadow01.a + shadow02.rgb * shadow02.a * (1.0 - shadow01.a)) / max(shadowAlpha, 0.0001);
 
 	//Runs after every colour and lighting stage, so the finished text (face, outlines, bevel, glows) is composited
-	//over the shadow and no effect ever touches the shadow colour. The pass ends with Pow_4 on the alpha, so the
-	//text is composited at the coverage it will really get, and the result is stored as its fourth root so the
-	//shadow opacity survives that last step unchanged
-	float textCoverage = Pow_4(saturate(res.a));
-	float coverage = textCoverage + shadowAlpha * (1.0 - textCoverage);
-	float3 premultiplied = res.rgb * textCoverage + shadowRGB * shadowAlpha * (1.0 - textCoverage);
-	res.rgb = premultiplied / max(coverage, 0.0001);
-	res.a = pow(coverage, 0.25);
+	//over the shadow and no effect ever touches the shadow colour
+	float textCoverage = saturate(res.a);
+	res.rgb += shadowRGB * shadowAlpha * (1.0 - textCoverage);
+	res.a = textCoverage + shadowAlpha * (1.0 - textCoverage);
 
 	return res;
 }
@@ -232,28 +225,28 @@ float4 ApplyColorEffects(float4 inputColor, EffectsData data, CharacterData main
 	res.rgb += ringsUnder * (1.0 - faceMask);
 
 	#if defined(_OUTLINE01POSITION_INSIDE)
-	res = Outline(res, outline01Data.characterMask);
+	res = Outline(res, outline01Data.characterMask, faceMask);
 	#endif
 
 	#if defined(OUTLINE_02_ENABLED) && defined(_OUTLINE02POSITION_INSIDE)
-	res = Outline02(res, outline02Data.characterMask);
+	res = Outline02(res, outline02Data.characterMask, faceMask);
 	#endif
 
 	#if defined(OUTLINE_03_ENABLED) && defined(_OUTLINE03POSITION_INSIDE)
-	res = Outline03(res, outline03Data.characterMask);
+	res = Outline03(res, outline03Data.characterMask, faceMask);
 	#endif
 #else
-	//LEDs and an early Color Ramp leave a straight colour on the face, which a plain lerp blends correctly
+	//LEDs and an early Color Ramp replace the face colour, so the rings go over it one by one
 	#if defined(OUTLINE_01_ENABLED)
-	res = Outline(res, outline01Data.characterMask);
+	res = Outline(res, outline01Data.characterMask, mainCharacterData.characterMask);
 	#endif
 
 	#if defined(OUTLINE_02_ENABLED)
-	res = Outline02(res, outline02Data.characterMask);
+	res = Outline02(res, outline02Data.characterMask, mainCharacterData.characterMask);
 	#endif
 
 	#if defined(OUTLINE_03_ENABLED)
-	res = Outline03(res, outline03Data.characterMask);
+	res = Outline03(res, outline03Data.characterMask, mainCharacterData.characterMask);
 	#endif
 #endif
 
@@ -279,6 +272,12 @@ float4 ApplyColorEffectsAfterLighting(float4 inputColor, EffectsData effectsData
 
 	//Colour adjustments filter everything drawn so far: lit face, outlines and glows. The drop shadow is
 	//composited afterwards, so it keeps its colour
+#if defined(_COLOR_GRADING_ON) || defined(_HUE_SHIFT_ON) || defined(_CONTRAST_BRIGHTNESS_ON) || defined(_POSTERIZE_ON) || defined(_GREYSCALE_ON)
+	//They work on the straight colour
+	float adjustCoverage = saturate(res.a);
+	res.rgb /= max(adjustCoverage, 0.0001);
+#endif
+
 #if defined(_COLOR_GRADING_ON)
 	res = ColorGrading(res, effectsData);
 #endif
@@ -297,6 +296,10 @@ float4 ApplyColorEffectsAfterLighting(float4 inputColor, EffectsData effectsData
 
 #if defined(_GREYSCALE_ON)
 	res.rgb = Greyscale(res.rgb);
+#endif
+
+#if defined(_COLOR_GRADING_ON) || defined(_HUE_SHIFT_ON) || defined(_CONTRAST_BRIGHTNESS_ON) || defined(_POSTERIZE_ON) || defined(_GREYSCALE_ON)
+	res.rgb *= adjustCoverage;
 #endif
 
 #if defined(_COLOR_RAMP_ON) && !defined(_COLORRAMPSTAGE_BEFOREEFFECTS)

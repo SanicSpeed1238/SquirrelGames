@@ -175,8 +175,8 @@ Material:
     - _ContrastBrightnessOn: 0
     - _CullMode: 0
     - _CullingMode: 0
-    - _CustomFaceDilate: 0.45
-    - _CustomOutlineSoftness: 0.61
+    - _CustomFaceDilate: 0.17855
+    - _CustomOutlineSoftness: 0.35685
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
     - _DistortAmount: 0.68
@@ -193,7 +193,7 @@ Material:
     - _DropShadowOn: 1
     - _DropShadowsOffsetX: 0
     - _DropShadowsOffsetY: -22.373598
-    - _DropShadowsSize: 0.77967
+    - _DropShadowsSize: 0.915395
     - _DropShadowsSmoothness: 0.8
     - _DstBlend: 0
     - _ExtrudeAngle: 270
@@ -447,4 +447,3 @@ Material:
     - bottomLeftRect: {r: -290.005, g: -85.52, b: 0, a: 1}
     - rectSize: {r: 580.01, g: 171.04, b: 0, a: 0}
   m_BuildTextureStacks: []
-  m_AllowLocking: 1

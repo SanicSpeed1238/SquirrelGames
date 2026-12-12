@@ -269,6 +269,219 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 61475311}
   m_CullTransparentMesh: 1
+--- !u!114 &99603611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 836e20b5b5895544d8aa0ccc305eec71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.MeshEffectGroupConfig
+  displayName: 
+  groupDelay: 0.06666667
+  startWithRandomOffset: 0
+  isLooped: 0
+  groupType: 0
+  traversalOrder: 1
+  easingFunctions: {fileID: 11400000, guid: 885a0fe3ad7cdd54a96fa84d38853b92, type: 2}
+  effectConfigs:
+  - id: fade
+    enabled: 0
+    effectInfo: {fileID: 11400000, guid: 7ee134a07429cc64fbba9290903953e7, type: 2}
+    easeFunctionID: linear_once
+    orderedProperties:
+    - propertyName: srcAlpha
+      tagBinding: from
+      displayName: From
+      propertyType: 0
+      floatValue: 1
+      vec2Value: {x: 0, y: 0}
+      vec3Value: {x: 0, y: 0, z: 0}
+      colValue: {r: 0, g: 0, b: 0, a: 0}
+      stringValue: 
+      floatValueDefault: 0
+      vec2ValueDefault: {x: 0, y: 0}
+      vec3ValueDefault: {x: 0, y: 0, z: 0}
+      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
+      stringValueDefault: 
+    - propertyName: dstAlpha
+      tagBinding: to
+      displayName: To
+      propertyType: 0
+      floatValue: 0
+      vec2Value: {x: 0, y: 0}
+      vec3Value: {x: 0, y: 0, z: 0}
+      colValue: {r: 0, g: 0, b: 0, a: 0}
+      stringValue: 
+      floatValueDefault: 0
+      vec2ValueDefault: {x: 0, y: 0}
+      vec3ValueDefault: {x: 0, y: 0, z: 0}
+      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
+      stringValueDefault: 
+    - propertyName: speed
+      tagBinding: speed
+      displayName: Speed
+      propertyType: 0
+      floatValue: 2
+      vec2Value: {x: 0, y: 0}
+      vec3Value: {x: 0, y: 0, z: 0}
+      colValue: {r: 0, g: 0, b: 0, a: 0}
+      stringValue: 
+      floatValueDefault: 0
+      vec2ValueDefault: {x: 0, y: 0}
+      vec3ValueDefault: {x: 0, y: 0, z: 0}
+      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
+      stringValueDefault: 
+    unfolded: 0
+  - id: scale
+    enabled: 0
+    effectInfo: {fileID: 11400000, guid: c3c4ee67c81d93847b8816758404fe45, type: 2}
+    easeFunctionID: linear_once
+    orderedProperties:
+    - propertyName: srcScale
+      tagBinding: from
+      displayName: From
+      propertyType: 1
+      floatValue: 0
+      vec2Value: {x: 1, y: 1}
+      vec3Value: {x: 0, y: 0, z: 0}
+      colValue: {r: 0, g: 0, b: 0, a: 0}
+      stringValue: 
+      floatValueDefault: 0
+      vec2ValueDefault: {x: 0, y: 0}
+      vec3ValueDefault: {x: 0, y: 0, z: 0}
+      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
+      stringValueDefault: 
+    - propertyName: dstScale
+      tagBinding: to
+      displayName: To
+      propertyType: 1
+      floatValue: 0
+      vec2Value: {x: 0, y: 0}
+      vec3Value: {x: 0, y: 0, z: 0}
+      colValue: {r: 0, g: 0, b: 0, a: 0}
+      stringValue: 
+      floatValueDefault: 0
+      vec2ValueDefault: {x: 0, y: 0}
+      vec3ValueDefault: {x: 0, y: 0, z: 0}
+      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
+      stringValueDefault: 
+    - propertyName: speed
+      tagBinding: speed
+      displayName: Speed
+      propertyType: 0
+      floatValue: 0.5
+      vec2Value: {x: 0, y: 0}
+      vec3Value: {x: 0, y: 0, z: 0}
+      colValue: {r: 0, g: 0, b: 0, a: 0}
+      stringValue: 
+      floatValueDefault: 0
+      vec2ValueDefault: {x: 0, y: 0}
+      vec3ValueDefault: {x: 0, y: 0, z: 0}
+      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
+      stringValueDefault: 
+    unfolded: 0
+  - id: initial_rotation
+    enabled: 0
+    effectInfo: {fileID: 11400000, guid: 3e15f82c769ee3445b960ed96b101646, type: 2}
+    easeFunctionID: linear_once
+    orderedProperties:
+    - propertyName: srcRotation
+      tagBinding: from
+      displayName: From
+      propertyType: 0
+      floatValue: 0
+      vec2Value: {x: 0, y: 0}
+      vec3Value: {x: 0, y: 0, z: 0}
+      colValue: {r: 0, g: 0, b: 0, a: 0}
+      stringValue: 
+      floatValueDefault: 45
+      vec2ValueDefault: {x: 0, y: 0}
+      vec3ValueDefault: {x: 0, y: 0, z: 0}
+      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
+      stringValueDefault: 
+    - propertyName: dstRotation
+      tagBinding: to
+      displayName: To
+      propertyType: 0
+      floatValue: 45
+      vec2Value: {x: 0, y: 0}
+      vec3Value: {x: 0, y: 0, z: 0}
+      colValue: {r: 0, g: 0, b: 0, a: 0}
+      stringValue: 
+      floatValueDefault: 0
+      vec2ValueDefault: {x: 0, y: 0}
+      vec3ValueDefault: {x: 0, y: 0, z: 0}
+      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
+      stringValueDefault: 
+    - propertyName: speed
+      tagBinding: speed
+      displayName: Speed
+      propertyType: 0
+      floatValue: 2
+      vec2Value: {x: 0, y: 0}
+      vec3Value: {x: 0, y: 0, z: 0}
+      colValue: {r: 0, g: 0, b: 0, a: 0}
+      stringValue: 
+      floatValueDefault: 2
+      vec2ValueDefault: {x: 0, y: 0}
+      vec3ValueDefault: {x: 0, y: 0, z: 0}
+      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
+      stringValueDefault: 
+    unfolded: 0
+  - id: offset
+    enabled: 1
+    effectInfo: {fileID: 11400000, guid: 9dcd0caf2e89af44b9b2931b8945d68b, type: 2}
+    easeFunctionID: back_out_once
+    orderedProperties:
+    - propertyName: srcOffset
+      tagBinding: from
+      displayName: From
+      propertyType: 1
+      floatValue: 0
+      vec2Value: {x: 0, y: 0}
+      vec3Value: {x: 0, y: 0, z: 0}
+      colValue: {r: 0, g: 0, b: 0, a: 0}
+      stringValue: 
+      floatValueDefault: 0
+      vec2ValueDefault: {x: 0, y: 15}
+      vec3ValueDefault: {x: 0, y: 0, z: 0}
+      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
+      stringValueDefault: 
+    - propertyName: dstOffset
+      tagBinding: to
+      displayName: To
+      propertyType: 1
+      floatValue: 0
+      vec2Value: {x: 0, y: 250}
+      vec3Value: {x: 0, y: 0, z: 0}
+      colValue: {r: 0, g: 0, b: 0, a: 0}
+      stringValue: 
+      floatValueDefault: 0
+      vec2ValueDefault: {x: 0, y: 0}
+      vec3ValueDefault: {x: 0, y: 0, z: 0}
+      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
+      stringValueDefault: 
+    - propertyName: speed
+      tagBinding: speed
+      displayName: Speed
+      propertyType: 0
+      floatValue: 8
+      vec2Value: {x: 0, y: 0}
+      vec3Value: {x: 0, y: 0, z: 0}
+      colValue: {r: 0, g: 0, b: 0, a: 0}
+      stringValue: 
+      floatValueDefault: 0
+      vec2ValueDefault: {x: 0, y: 0}
+      vec3ValueDefault: {x: 0, y: 0, z: 0}
+      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
+      stringValueDefault: 
+    unfolded: 0
+  unfolded: 0
 --- !u!1 &166096222
 GameObject:
   m_ObjectHideFlags: 0
@@ -916,7 +1129,7 @@ MonoBehaviour:
   easeFunctionCollectionLooped: {fileID: 11400000, guid: 46a516b1c0a26884d945dfbb91567b49, type: 2}
   revealConfig: {fileID: 11400000, guid: a7cfc8bc1bf79ab4b8c2512d4da20202, type: 2}
   loopedConfig: {fileID: 11400000, guid: 08ae8a10f7bd16f48a3f76b28e3bddfa, type: 2}
-  hideConfigRuntime: {fileID: 1286031059}
+  hideConfigRuntime: {fileID: 99603611}
   textComponent: {fileID: 590555680}
   onStart: 1
   useRevealAsHideConfig: 1
@@ -1840,219 +2053,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2000193874}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1286031059
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 836e20b5b5895544d8aa0ccc305eec71, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.MeshEffectGroupConfig
-  displayName: 
-  groupDelay: 0.06666667
-  startWithRandomOffset: 0
-  isLooped: 0
-  groupType: 0
-  traversalOrder: 1
-  easingFunctions: {fileID: 11400000, guid: 885a0fe3ad7cdd54a96fa84d38853b92, type: 2}
-  effectConfigs:
-  - id: fade
-    enabled: 0
-    effectInfo: {fileID: 11400000, guid: 7ee134a07429cc64fbba9290903953e7, type: 2}
-    easeFunctionID: linear_once
-    orderedProperties:
-    - propertyName: srcAlpha
-      tagBinding: from
-      displayName: From
-      propertyType: 0
-      floatValue: 1
-      vec2Value: {x: 0, y: 0}
-      vec3Value: {x: 0, y: 0, z: 0}
-      colValue: {r: 0, g: 0, b: 0, a: 0}
-      stringValue: 
-      floatValueDefault: 0
-      vec2ValueDefault: {x: 0, y: 0}
-      vec3ValueDefault: {x: 0, y: 0, z: 0}
-      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
-      stringValueDefault: 
-    - propertyName: dstAlpha
-      tagBinding: to
-      displayName: To
-      propertyType: 0
-      floatValue: 0
-      vec2Value: {x: 0, y: 0}
-      vec3Value: {x: 0, y: 0, z: 0}
-      colValue: {r: 0, g: 0, b: 0, a: 0}
-      stringValue: 
-      floatValueDefault: 0
-      vec2ValueDefault: {x: 0, y: 0}
-      vec3ValueDefault: {x: 0, y: 0, z: 0}
-      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
-      stringValueDefault: 
-    - propertyName: speed
-      tagBinding: speed
-      displayName: Speed
-      propertyType: 0
-      floatValue: 2
-      vec2Value: {x: 0, y: 0}
-      vec3Value: {x: 0, y: 0, z: 0}
-      colValue: {r: 0, g: 0, b: 0, a: 0}
-      stringValue: 
-      floatValueDefault: 0
-      vec2ValueDefault: {x: 0, y: 0}
-      vec3ValueDefault: {x: 0, y: 0, z: 0}
-      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
-      stringValueDefault: 
-    unfolded: 0
-  - id: scale
-    enabled: 0
-    effectInfo: {fileID: 11400000, guid: c3c4ee67c81d93847b8816758404fe45, type: 2}
-    easeFunctionID: linear_once
-    orderedProperties:
-    - propertyName: srcScale
-      tagBinding: from
-      displayName: From
-      propertyType: 1
-      floatValue: 0
-      vec2Value: {x: 1, y: 1}
-      vec3Value: {x: 0, y: 0, z: 0}
-      colValue: {r: 0, g: 0, b: 0, a: 0}
-      stringValue: 
-      floatValueDefault: 0
-      vec2ValueDefault: {x: 0, y: 0}
-      vec3ValueDefault: {x: 0, y: 0, z: 0}
-      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
-      stringValueDefault: 
-    - propertyName: dstScale
-      tagBinding: to
-      displayName: To
-      propertyType: 1
-      floatValue: 0
-      vec2Value: {x: 0, y: 0}
-      vec3Value: {x: 0, y: 0, z: 0}
-      colValue: {r: 0, g: 0, b: 0, a: 0}
-      stringValue: 
-      floatValueDefault: 0
-      vec2ValueDefault: {x: 0, y: 0}
-      vec3ValueDefault: {x: 0, y: 0, z: 0}
-      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
-      stringValueDefault: 
-    - propertyName: speed
-      tagBinding: speed
-      displayName: Speed
-      propertyType: 0
-      floatValue: 0.5
-      vec2Value: {x: 0, y: 0}
-      vec3Value: {x: 0, y: 0, z: 0}
-      colValue: {r: 0, g: 0, b: 0, a: 0}
-      stringValue: 
-      floatValueDefault: 0
-      vec2ValueDefault: {x: 0, y: 0}
-      vec3ValueDefault: {x: 0, y: 0, z: 0}
-      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
-      stringValueDefault: 
-    unfolded: 0
-  - id: initial_rotation
-    enabled: 0
-    effectInfo: {fileID: 11400000, guid: 3e15f82c769ee3445b960ed96b101646, type: 2}
-    easeFunctionID: linear_once
-    orderedProperties:
-    - propertyName: srcRotation
-      tagBinding: from
-      displayName: From
-      propertyType: 0
-      floatValue: 0
-      vec2Value: {x: 0, y: 0}
-      vec3Value: {x: 0, y: 0, z: 0}
-      colValue: {r: 0, g: 0, b: 0, a: 0}
-      stringValue: 
-      floatValueDefault: 45
-      vec2ValueDefault: {x: 0, y: 0}
-      vec3ValueDefault: {x: 0, y: 0, z: 0}
-      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
-      stringValueDefault: 
-    - propertyName: dstRotation
-      tagBinding: to
-      displayName: To
-      propertyType: 0
-      floatValue: 45
-      vec2Value: {x: 0, y: 0}
-      vec3Value: {x: 0, y: 0, z: 0}
-      colValue: {r: 0, g: 0, b: 0, a: 0}
-      stringValue: 
-      floatValueDefault: 0
-      vec2ValueDefault: {x: 0, y: 0}
-      vec3ValueDefault: {x: 0, y: 0, z: 0}
-      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
-      stringValueDefault: 
-    - propertyName: speed
-      tagBinding: speed
-      displayName: Speed
-      propertyType: 0
-      floatValue: 2
-      vec2Value: {x: 0, y: 0}
-      vec3Value: {x: 0, y: 0, z: 0}
-      colValue: {r: 0, g: 0, b: 0, a: 0}
-      stringValue: 
-      floatValueDefault: 2
-      vec2ValueDefault: {x: 0, y: 0}
-      vec3ValueDefault: {x: 0, y: 0, z: 0}
-      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
-      stringValueDefault: 
-    unfolded: 0
-  - id: offset
-    enabled: 1
-    effectInfo: {fileID: 11400000, guid: 9dcd0caf2e89af44b9b2931b8945d68b, type: 2}
-    easeFunctionID: back_out_once
-    orderedProperties:
-    - propertyName: srcOffset
-      tagBinding: from
-      displayName: From
-      propertyType: 1
-      floatValue: 0
-      vec2Value: {x: 0, y: 0}
-      vec3Value: {x: 0, y: 0, z: 0}
-      colValue: {r: 0, g: 0, b: 0, a: 0}
-      stringValue: 
-      floatValueDefault: 0
-      vec2ValueDefault: {x: 0, y: 15}
-      vec3ValueDefault: {x: 0, y: 0, z: 0}
-      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
-      stringValueDefault: 
-    - propertyName: dstOffset
-      tagBinding: to
-      displayName: To
-      propertyType: 1
-      floatValue: 0
-      vec2Value: {x: 0, y: 250}
-      vec3Value: {x: 0, y: 0, z: 0}
-      colValue: {r: 0, g: 0, b: 0, a: 0}
-      stringValue: 
-      floatValueDefault: 0
-      vec2ValueDefault: {x: 0, y: 0}
-      vec3ValueDefault: {x: 0, y: 0, z: 0}
-      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
-      stringValueDefault: 
-    - propertyName: speed
-      tagBinding: speed
-      displayName: Speed
-      propertyType: 0
-      floatValue: 8
-      vec2Value: {x: 0, y: 0}
-      vec3Value: {x: 0, y: 0, z: 0}
-      colValue: {r: 0, g: 0, b: 0, a: 0}
-      stringValue: 
-      floatValueDefault: 0
-      vec2ValueDefault: {x: 0, y: 0}
-      vec3ValueDefault: {x: 0, y: 0, z: 0}
-      colValueDefault: {r: 0, g: 0, b: 0, a: 0}
-      stringValueDefault: 
-    unfolded: 0
-  unfolded: 0
 --- !u!1 &1317179530
 GameObject:
   m_ObjectHideFlags: 0

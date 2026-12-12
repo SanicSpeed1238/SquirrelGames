@@ -27,18 +27,42 @@ struct VertexData
 	UNITY_VERTEX_INPUT_INSTANCE_ID
 
 	float4 vertex : POSITION;
-	uint vid : SV_VertexID;
 	float3 normal : NORMAL;
+	float4 tangent : TANGENT;
 	float4 color : COLOR;
 	float4 texcoord0 : TEXCOORD0;
 	float4 texcoord1 : TEXCOORD1;
+	float4 texcoord2 : TEXCOORD2;
+	float4 texcoord3 : TEXCOORD3;
 };
 
-//The toolkit stamps each vertex's index into TMP's uv2.x as -(index + 1): SV_VertexID includes the draw's base vertex on Vulkan, OpenGL and WebGPU
-uint GetVertexIndex(VertexData v)
+//What each vertex carries for the effects, written by TextMaterialConfiguratorMaster.WriteVertexData. On the mesh, not the material, so texts
+//sharing a material batch and nothing is written per frame. uGUI's batching moves the tangent and normal with the text, so they arrive as the rect's axes:
+//	uv1.x	bits: corner (2), kind (3), extra padding (1), timing seed (8), glyph angle (10)
+//	uv2		glyph rect x + width * 8192, y + height * 8192 (atlas texels), rect size
+//	uv3		position from the rect's bottom left, quad width and height (two halves), glyph center x (rect space)
+//	tangent	the rect's x axis, w the font size in rect units
+//	normal	the rect's y axis
+struct QuadData
 {
-	uint res = v.texcoord1.x < -0.5 ? (uint)(-v.texcoord1.x - 0.5) : v.vid;
-	return res;
+	float2 cornerUV;			//0 or 1 per axis, bottom left to top right
+	float kind;					//1 glyph, 2 underline or strikethrough slice, 3 mark slice, plus 3 for Extrude's back copies
+	float timingSeed;
+	float2 glyphRight;			//The glyph's right axis in rect space, unit length
+	float4 uvCorners;			//The quad's atlas rect: the glyph rect plus TMP's padding
+	float4 uvCornersInAtlas;	//The clamp rect: the glyph rect plus (atlas padding - 1)
+	float characterAspectRatio;	//Glyph rect height over width
+};
+
+//Per text values that used to be material properties, set at the top of each stage from the mesh data
+static float4 g_RectSize;		//xy: the text's rect size in rect units
+static float g_EmSize;			//The font size in rect units, as TMP scales glyphs
+static float3 g_RectAxisX;		//Vertex stage: the rect's axes in the space the mesh arrives in (the root canvas's for uGUI)
+static float3 g_RectAxisY;
+
+float3 RectToMeshDirection(float2 directionRS)
+{
+	return g_RectAxisX * directionRS.x + g_RectAxisY * directionRS.y;
 }
 
 #define INITIALIZE_FRAGMENT_DATA(input) \
@@ -49,13 +73,17 @@ uint GetVertexIndex(VertexData v)
 	input.interpolator_03 = 0; \
 	input.interpolator_04 = 0; \
 	input.interpolator_05 = 0; \
-	input.interpolator_06 = 0;
-	
+	input.interpolator_06 = 0; \
+	input.interpolator_07 = 0; \
+	input.interpolator_08 = 0; \
+	input.interpolator_09 = 0; \
+	input.interpolator_10 = 0;
+
 struct FragmentData
 {
 	UNITY_VERTEX_INPUT_INSTANCE_ID
 	UNITY_VERTEX_OUTPUT_STEREO
-	
+
 	float4 pos : SV_POSITION;
 	float4 interpolator_00 : TEXCOORD0;
 	float4 interpolator_01 : TEXCOORD1;
@@ -64,20 +92,12 @@ struct FragmentData
 	float4 interpolator_04 : TEXCOORD4;
 	float4 interpolator_05 : TEXCOORD5;
 	float4 interpolator_06 : TEXCOORD6;
+	//The quad data, the same on every corner of a quad
+	nointerpolation float4 interpolator_07 : TEXCOORD7;
+	nointerpolation float4 interpolator_08 : TEXCOORD8;
+	nointerpolation float4 interpolator_09 : TEXCOORD9;
+	nointerpolation float4 interpolator_10 : TEXCOORD10;
 };
-
-struct ExtraInfo
-{
-	float4 uvCorners;
-	float4 uvCornersInAtlas;
-	float4 characterCenter;
-	float characterAspectRatio;
-	float4 diagonalVector; //xy: quad edge lengths in rect space, zw: the glyph's right axis
-	float2 uvNormalized;
-};
-
-StructuredBuffer<ExtraInfo> extraInfoBuffer;
-StructuredBuffer<float> timingSeedsBuffer;
 
 struct EffectsData
 {
@@ -117,7 +137,7 @@ struct CharacterData
 };
 
 
-#define CREATE_CHARACTER_DATA_WITH_BIAS(param_variable_name, param_uv_normalized, param_bias, param_vertexID) \
+#define CREATE_CHARACTER_DATA_WITH_BIAS(param_variable_name, param_uv_normalized, param_bias, param_quad) \
 	CharacterData param_variable_name; \
 	param_variable_name.uvNormalized = param_uv_normalized; \
 	param_variable_name.unclampedUV = 0; \
@@ -127,14 +147,14 @@ struct CharacterData
 	param_variable_name.sdfBlurred = 0; \
 	param_variable_name.bias = param_bias; \
 	param_variable_name.faceDilate = GET_FACE_DILATE(i); \
-	param_variable_name.timingSeed = timingSeedsBuffer[param_vertexID]; \
+	param_variable_name.timingSeed = param_quad.timingSeed; \
 	param_variable_name.shaderTime = GET_SHADER_TIME(i); \
-	param_variable_name.characterAspectRatio = extraInfoBuffer[param_vertexID].characterAspectRatio; \
+	param_variable_name.characterAspectRatio = param_quad.characterAspectRatio; \
 	param_variable_name.rectUV = GET_RECT_UV(i); \
-	param_variable_name.rectAspectRatio = ACCESS_PROP_FLOAT4(rectSize).y / max(ACCESS_PROP_FLOAT4(rectSize).x, 0.00001); \
+	param_variable_name.rectAspectRatio = g_RectSize.y / max(g_RectSize.x, 0.00001); \
 	param_variable_name.pixelSDF = 0;
-	
-#define CREATE_CHARACTER_DATA(param_variable_name, param_uv_normalized, param_vertexID) CREATE_CHARACTER_DATA_WITH_BIAS(param_variable_name, param_uv_normalized, 0, param_vertexID)
+
+#define CREATE_CHARACTER_DATA(param_variable_name, param_uv_normalized, param_quad) CREATE_CHARACTER_DATA_WITH_BIAS(param_variable_name, param_uv_normalized, 0, param_quad)
 
 
 #endif //ALLIN1TEXTSHADER_COMMON_STRUCTS

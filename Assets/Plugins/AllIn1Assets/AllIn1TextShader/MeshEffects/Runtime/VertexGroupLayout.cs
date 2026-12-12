@@ -5,6 +5,8 @@ namespace AllIn1Assets.AllIn1TextShader
 	public struct VertexGroupLayout
 	{
 		public int groupIndex;
+		// The TMP mesh the vertex range indexes (materialReferenceIndex): 0 the font's own glyphs, the others sprites, fallback font glyphs and inline material spans
+		public int subMeshIndex;
 		public int startVertexIndex;
 		public int endVertexIndex;
 

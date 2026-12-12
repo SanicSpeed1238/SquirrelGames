@@ -46,7 +46,7 @@ float3 Wind(float3 vertexPos, float3 shaderTime, float timingSeed, float3 charac
 	float2 glyphUp = float2(-glyphRight.y, glyphRight.x);
 	float2 offsetRS = glyphRight * (s * heightRS) + glyphUp * ((c - 1.0) * heightRS);
 
-	return vertexPos + mul(matrix_rectToCanvas, float4(offsetRS, 0.0, 0.0)).xyz;
+	return vertexPos + RectToMeshDirection(offsetRS);
 }
 #endif
 

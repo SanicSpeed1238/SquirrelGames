@@ -20,30 +20,34 @@ FragmentData AllIn1TextShaderVertex(VertexData v)
 #endif
 	float faceDilate = _CustomFaceDilate + bold * 0.2;
 
-	uint vid = GetVertexIndex(v);
+	//The per quad and per text data the toolkit wrote into the mesh (QuadData)
+	QuadData quad = DecodeQuadData(v.texcoord1.x, v.texcoord2.x, v.texcoord2.y);
+	g_RectSize = float4(v.texcoord2.zw, 0.0, 0.0);
+	g_EmSize = v.tangent.w;
+	g_RectAxisX = v.tangent.xyz;
+	g_RectAxisY = v.normal;
+	float2 positionRS = v.texcoord3.xy;
+	float3 characterCenter = float3(v.texcoord3.w, 0.0, 0.0);
 
 	/* Expanding mesh */
-	ExtraInfo extraInfo = extraInfoBuffer[vid];
-	float2 charUVnormalized = extraInfo.uvNormalized;
+	float2 charUVnormalized = quad.cornerUV;
 
 	//Margin per axis in rect space, so narrow glyphs get the same horizontal room as wide ones.
-	//Pushed along the glyph's own axes (diagonalVector.zw = its right side, refreshed with the buffer) so rotated glyphs keep their shape,
-	//and transformed as a direction so the text's rotation and scale carry over
-	float2 quadSizeRS = max(abs(extraInfo.diagonalVector.xy), 0.00001);
-	float2 quadSizeTexels = float2(extraInfo.uvCorners.y - extraInfo.uvCorners.x, extraInfo.uvCorners.w - extraInfo.uvCorners.z) * float2(_TextureWidth, _TextureHeight);
-	//characterCenter.w: 1 glyph, 2 underline or strikethrough slice, 3 mark slice, plus 3 for Extrude's back copies. Line slices sit edge to edge along their run,
+	//Pushed along the glyph's own axes so rotated glyphs keep their shape, and through the rect's axes so the text's rotation and scale carry over
+	float2 quadSizeRS = max(UnpackHalf2(v.texcoord3.z), 0.00001);
+	float2 quadSizeTexels = float2(quad.uvCorners.y - quad.uvCorners.x, quad.uvCorners.w - quad.uvCorners.z) * float2(_TextureWidth, _TextureHeight);
+	//1 glyph, 2 underline or strikethrough slice, 3 mark slice, plus 3 for Extrude's back copies. Line slices sit edge to edge along their run,
 	//so they only grow across it; marks keep TMP's box; a back copy grows like its source
-	float quadKind = extraInfo.characterCenter.w;
+	float quadKind = quad.kind;
 	float shapeKind = GetBaseQuadKind(quadKind);
 	float2 kindMask = shapeKind > 2.5 ? float2(0.0, 0.0) : (shapeKind > 1.5 ? float2(0.0, 1.0) : float2(1.0, 1.0));
 	bool drawsFace;
 	bool drawsBehind;
 	GetQuadLayers(quadKind, drawsFace, drawsBehind);
-	float2 meshMargin = CalculateMeshMargin(quadSizeRS, quadSizeTexels, extraInfo.characterAspectRatio, faceDilate, drawsFace, drawsBehind);
+	float2 meshMargin = CalculateMeshMargin(quadSizeRS, quadSizeTexels, quad.characterAspectRatio, faceDilate, drawsFace, drawsBehind);
 	meshMargin *= kindMask;
 	float2 cornerSign = sign(charUVnormalized - 0.5);
-	float2 glyphRight = extraInfo.diagonalVector.zw;
-	glyphRight = dot(glyphRight, glyphRight) > 0.0001 ? glyphRight : float2(1.0, 0.0);
+	float2 glyphRight = quad.glyphRight;
 	float2 glyphUp = float2(-glyphRight.y, glyphRight.x);
 
 	float2 cornerMargin = meshMargin;
@@ -55,31 +59,20 @@ FragmentData AllIn1TextShaderVertex(VertexData v)
 #endif
 
 	float2 marginOffsetRS = glyphRight * (cornerSign.x * cornerMargin.x) + glyphUp * (cornerSign.y * cornerMargin.y);
-	v.vertex.xyz += mul(matrix_rectToCanvas, float4(marginOffsetRS, 0.0, 0.0)).xyz;
+	v.vertex.xyz += RectToMeshDirection(marginOffsetRS);
 
 	//Corners sit at 0 or 1, so this moves each one out by its own margin and keeps the atlas mapping for one sided growth
 	charUVnormalized += cornerSign * cornerMargin / quadSizeRS;
 	SET_CHAR_UV_NORMALIZED(o, charUVnormalized);
-	
-	
-	float2 charUVNormalized = extraInfoBuffer[vid].uvNormalized;
-	SET_UV_NORMALIZED_RAW(o, charUVNormalized);
-	
-	
-	float3 originalVertex = v.vertex.xyz;
-	
-	float timingSeed = timingSeedsBuffer[vid];
+
+	SET_UV_NORMALIZED_RAW(o, quad.cornerUV);
+
+	float timingSeed = quad.timingSeed;
 	float3 shaderTime = GET_SHADER_TIME(o) + timingSeed;
-	v.vertex = ApplyVertexEffects(v.vertex, shaderTime, timingSeed, extraInfo.characterCenter.xyz, charUVnormalized, glyphRight, quadSizeRS);
-	
-	
-	float3 vertexDiff = v.vertex.xyz - originalVertex;
-	
-	
-	
-	/* Important: The vertex displacement must be uniform across all vertices to ensure
-		that the rectOrigin recalculation is correct */
-	float2 rectOrigin = bottomLeftRect.xy + vertexDiff.xy;
+	v.vertex = ApplyVertexEffects(v.vertex, shaderTime, timingSeed, characterCenter, charUVnormalized, glyphRight, quadSizeRS);
+
+	//Where the grown corner sits in the rect, 0 to 1. Vertex effects move the letters, not what they show
+	float2 rectUV = (positionRS + marginOffsetRS) / max(g_RectSize.xy, 0.00001);
 
 	float4 clipPos = OBJECT_TO_CLIP_SPACE(v);
 #if !defined(_EXTRUDE_ON)
@@ -100,8 +93,6 @@ FragmentData AllIn1TextShaderVertex(VertexData v)
 	
 	float2 faceUV = faceUVRaw;
 
-	float2 rectUV = GetRectUV(v.vertex.xyz, rectOrigin);
-	
 	float pixelWorldSize = (unity_OrthoParams.y * 2.0) / _ScreenParams.y;
 	float pixelSizeMask = smoothstep(0.05, 0.2, pixelWorldSize);
 	
@@ -120,8 +111,8 @@ FragmentData AllIn1TextShaderVertex(VertexData v)
 
 	SET_POSITION_OS(o, v.vertex.xyz)
 	
-	SET_VERTEX_ID(o, vid);
-	
+	SET_QUAD_DATA(o, quad)
+
 	SET_PIXEL_SIZE_MASK(o, pixelSizeMask)
 	
 	
@@ -138,13 +129,14 @@ float4 AllIn1TextShaderFragment(
 	FragmentData i) : SV_Target
 {
 	UNITY_SETUP_INSTANCE_ID(i);
-	EffectsData data = CalculateEffectsData(i); 
-	
-	
-	
-	uint vid = (uint) GET_VERTEX_ID(i);
+
+	GET_QUAD_DATA(i, quad)
+
+	EffectsData data = CalculateEffectsData(i);
+
 	float4 faceColor = GET_FACE_COLOR(i);
 	float bias = GET_BIAS(i);
+	//The text's colour alpha (fades, CanvasGroup) times the look's Face Color alpha, applied once at the end as TMP's shader does
 	float vertexAlpha = faceColor.a;
 	float3 positionOS = GET_POSITION_OS(i);
 
@@ -152,14 +144,14 @@ float4 AllIn1TextShaderFragment(
 	float2 originalRectUV = GET_RECT_UV(i);
 	
 	float2 characterUVNormalized = GET_CHAR_UV_NORMALIZED(i);
-	CREATE_CHARACTER_DATA_WITH_BIAS(mainCharacterData, characterUVNormalized, bias, vid)
+	CREATE_CHARACTER_DATA_WITH_BIAS(mainCharacterData, characterUVNormalized, bias, quad)
 	mainCharacterData.pixelSDF = data.pixelTexels / GetAtlasSpreadTexels();
-	
-	CREATE_CHARACTER_DATA(outline01Data, characterUVNormalized, vid)
 
-	CREATE_CHARACTER_DATA(outline02Data, characterUVNormalized, vid)
+	CREATE_CHARACTER_DATA(outline01Data, characterUVNormalized, quad)
 
-	CREATE_CHARACTER_DATA(outline03Data, characterUVNormalized, vid)
+	CREATE_CHARACTER_DATA(outline02Data, characterUVNormalized, quad)
+
+	CREATE_CHARACTER_DATA(outline03Data, characterUVNormalized, quad)
 	
 	mainCharacterData = ApplyUVEffects_FragmentStage(mainCharacterData);
 	
@@ -168,7 +160,7 @@ float4 AllIn1TextShaderFragment(
 	float2 rectUVDiff = mainCharacterData.rectUV - originalRectUV;
 	mainCharacterData.uvNormalized += rectUVDiff;
 	
-	float4 uvCornersInAtlas = extraInfoBuffer[vid].uvCornersInAtlas;
+	float4 uvCornersInAtlas = quad.uvCornersInAtlas;
 	
 	ConfigureCharacterData(
 		data.characterUVCorners,
@@ -181,7 +173,8 @@ float4 AllIn1TextShaderFragment(
 	
 	mainCharacterData.uvNormalized += rectUVDiff;
 	
-	float4 objectColor = faceColor;
+	//The vertex stage premultiplied the face by the alpha, which comes back once at the end
+	float4 objectColor = float4(faceColor.rgb / max(vertexAlpha, 0.0001), 1.0);
 	
 #if defined(OUTLINE_01_ENABLED)
 	ConfigureOutline01(data.characterUVCorners, uvCornersInAtlas, data.texelSize, mainCharacterData, outline01Data);
@@ -226,9 +219,10 @@ float4 AllIn1TextShaderFragment(
 	col = ApplyAlphaEffects(col, mainCharacterData.rectUV, mainCharacterData);
 	
 	
-	float3 finalRGB = col.rgb * _ColorIntensity;
-	float finalAlpha = saturate(col.a * vertexAlpha);
-	finalAlpha = Pow_4(finalAlpha);
+	//col is premultiplied by its coverage
+	float coverage = saturate(col.a);
+	float3 finalRGB = col.rgb / max(coverage, 0.0001) * _ColorIntensity;
+	float finalAlpha = coverage * vertexAlpha;
 
 	//On the alpha, so every blending mode fades out at the mask's edge
 #if defined(UNITY_UI_CLIP_RECT)

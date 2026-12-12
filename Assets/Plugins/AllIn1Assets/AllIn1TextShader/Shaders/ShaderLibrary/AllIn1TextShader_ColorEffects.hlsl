@@ -69,9 +69,9 @@ float4 Hologram(float4 inputColor, CharacterData characterData)
 	float glow = lineMask * ACCESS_PROP_FLOAT(_HologramLineGlow) + accentMask * ACCESS_PROP_FLOAT(_HologramAccentGlow);
 	hologram.rgb += hologramColor.rgb * glow * res.a;
 
-	//The pass ends with Pow_4 on the alpha, so the fourth root makes Base Alpha the opacity actually seen between lines
+	//Base Alpha is the opacity between lines. hologram is premultiplied, so its colour scales with it
 	float opacity = lerp(ACCESS_PROP_FLOAT(_HologramBaseAlpha), 1.0, saturate(lineMask + accentMask));
-	hologram.a *= sqrt(sqrt(opacity));
+	hologram *= opacity;
 
 	//hologram is built from the premultiplied face, so weighting it by the mask again would leave the plain face on antialiased edges
 	res = lerp(res, hologram, hologramColor.a);
@@ -84,7 +84,10 @@ float4 Hologram(float4 inputColor, CharacterData characterData)
 #ifdef _COLOR_RAMP_ON
 float4 ColorRamp(float4 inputColor, CharacterData characterData)
 {
-	float luminance = GetLuminance(inputColor);
+	//Reads and writes the straight colour; inputColor is premultiplied by its coverage
+	float coverage = saturate(inputColor.a);
+	float3 straightRGB = inputColor.rgb / max(coverage, 0.0001);
+	float luminance = GetLuminance(straightRGB);
 	luminance = saturate(luminance + ACCESS_PROP_FLOAT(_ColorRampLuminosity));
 
 	float2 rampUV = float2(luminance, 0);
@@ -92,7 +95,7 @@ float4 ColorRamp(float4 inputColor, CharacterData characterData)
 	rampUV.x += frac(characterData.shaderTime.x * ACCESS_PROP_FLOAT(_ColorRampScrollSpeed));
 
 	float3 colorRamp = SAMPLE_TEX2D(_ColorRampTex, rampUV).rgb;
-	float3 resRGB = lerp(inputColor.rgb, colorRamp, ACCESS_PROP_FLOAT(_ColorRampBlend));
+	float3 resRGB = lerp(straightRGB, colorRamp, ACCESS_PROP_FLOAT(_ColorRampBlend)) * coverage;
 
 	float4 res = float4(resRGB, inputColor.a);
 
@@ -218,24 +221,48 @@ float4 OverlayTexture(float4 inputColor, CharacterData characterData, EffectsDat
 		return res;
 	}
 
-#ifdef _OUTLINE_ON
-	float4 Outline(float4 inputColor, float outlineMask)
+	//An inside ring takes its share of the face's coverage instead of adding to it, so the face edge keeps its antialiasing
+	float4 OutlineInsideImpl(float4 inputColor, float4 outlineColor, float outlineMask, float faceMask)
 	{
+		float4 res = inputColor;
+		float ringShare = saturate(outlineMask / max(faceMask, 0.0001));
+
+		res.rgb = res.rgb * (1.0 - ringShare) + outlineColor.rgb * outlineMask;
+		res.a = res.a * (1.0 - ringShare) + outlineMask;
+
+		return res;
+	}
+
+#ifdef _OUTLINE_ON
+	float4 Outline(float4 inputColor, float outlineMask, float faceMask)
+	{
+	#if defined(_OUTLINE01POSITION_INSIDE)
+		return OutlineInsideImpl(inputColor, _Outline01Color, outlineMask, faceMask);
+	#else
 		return OutlineImpl(inputColor, _Outline01Color, outlineMask);
+	#endif
 	}
 #endif
 
 	#ifdef _OUTLINE_02_ON
-	float4 Outline02(float4 inputColor, float outlineMask)
+	float4 Outline02(float4 inputColor, float outlineMask, float faceMask)
 	{
+	#if defined(_OUTLINE02POSITION_INSIDE)
+		return OutlineInsideImpl(inputColor, _Outline02Color, outlineMask, faceMask);
+	#else
 		return OutlineImpl(inputColor, _Outline02Color, outlineMask);
+	#endif
 	}
 #endif
 
 #ifdef _OUTLINE_03_ON
-	float4 Outline03(float4 inputColor, float outlineMask)
+	float4 Outline03(float4 inputColor, float outlineMask, float faceMask)
 	{
+	#if defined(_OUTLINE03POSITION_INSIDE)
+		return OutlineInsideImpl(inputColor, _Outline03Color, outlineMask, faceMask);
+	#else
 		return OutlineImpl(inputColor, _Outline03Color, outlineMask);
+	#endif
 	}
 #endif
 
@@ -289,12 +316,12 @@ float4 OuterGlow(float4 inputColor, CharacterData data, float coveredMask)
 	float outerGlowRamp = max(_OuterGlowSize * _OuterGlowSmoothness, 0.001);
 
 	float outerGlowRaw = CalculateCharacterMask(data.sdf, outerGlowBias, outerGlowRamp, data.pixelSDF);
-	float outerGlowMask = saturate(outerGlowRaw - coveredMask) * _OuterGlowAttenuation;
 
-	//The cover comes off once and linearly: through the 8th power it would starve the glow along an antialiased outline edge
-	float outerGlowPow4 = Pow_4(saturate(outerGlowRaw) * _OuterGlowAttenuation);
-	res.rgb += _OuterGlowColor.rgb * outerGlowPow4 * outerGlowPow4 * saturate(1.0 - coveredMask);
-	res.a += outerGlowMask;
+	//One quadratic fade for colour and coverage: soft to transparent at the reach, no gap at the text. Size 0 is off, even over a soft face edge
+	float outerGlowFade = saturate(outerGlowRaw) * _OuterGlowAttenuation;
+	float glowCoverage = saturate(outerGlowRaw - coveredMask) * _OuterGlowAttenuation * outerGlowFade * (_OuterGlowSize > 0.0 ? 1.0 : 0.0);
+	res.rgb += _OuterGlowColor.rgb * glowCoverage;
+	res.a += glowCoverage;
 	
 	
 	return res;
@@ -367,8 +394,8 @@ float4 Led(float4 inputColor, CharacterData characterData, EffectsData effectsDa
 	//Only lit dots are drawn: unlit ones come from a panel, since the glyph quads alone would show them as boxes around each letter
 	res.rgb = ledsColor.rgb;
 
-	//The pass raises the final alpha to the 4th power, so the 4th root keeps the dot coverage and its antialiasing intact
-	res.a = pow(saturate(dotMask * lit * ledsColor.a), 0.25);
+	res.a = saturate(dotMask * lit * ledsColor.a);
+	res.rgb *= res.a;
 
 	return res;
 }

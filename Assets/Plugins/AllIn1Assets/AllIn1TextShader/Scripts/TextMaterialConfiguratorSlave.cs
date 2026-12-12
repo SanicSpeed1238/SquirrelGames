@@ -10,9 +10,6 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		public int index;
 
-		private float[] timingSeeds;
-		public ComputeBuffer timingSeedsBuffer;
-
 		public override Material TextMaterial => layerGraphic != null ? layerGraphic.LayerMaterial : null;
 
 		protected override void SetTextMaterial(Material material)
@@ -23,17 +20,11 @@ namespace AllIn1Assets.AllIn1TextShader
 			}
 		}
 
-		protected override CanvasRenderer GetCanvasRenderer()
-		{
-			CanvasRenderer res = layerGraphic != null ? layerGraphic.canvasRenderer : null;
-			return res;
-		}
-
 		public override void InitMeshHandler()
 		{
 			if (master == null || layerGraphic == null) { return; }
 
-			int instanceID = master.gameObject.GetInstanceID();
+			int instanceID = TextObjectKey.Of(master.gameObject);
 			textMeshHandler = TextMeshHandlerRegistry.GetTextMeshHandler(instanceID);
 			if (textMeshHandler != null)
 			{
@@ -61,12 +52,6 @@ namespace AllIn1Assets.AllIn1TextShader
 			if (mat == null || master == null) { return; }
 
 			master.ApplyChangesToMaterial(mat);
-
-			Material maskCopy = GetMaskCopyMaterial();
-			if (maskCopy != null)
-			{
-				master.ApplyChangesToMaterial(maskCopy);
-			}
 		}
 
 		public void RefreshLayerGraphic()
@@ -94,65 +79,12 @@ namespace AllIn1Assets.AllIn1TextShader
 			base.SetBlurredAtlas(blurredAtlasTex);
 		}
 
-		public override void ApplyTimingSeedsBuffer()
+		// The layer draws the main text's quad data, seeds included, unless it has a timing seed of its own; reroll gives it new ones
+		public void RefreshTimingSeeds(bool reroll)
 		{
-			if (TextMaterial == null) { return; }
+			if (layerGraphic == null) { return; }
 
-			SetTimingSeedsBuffer(timingSeedsBuffer);
-		}
-
-		private void OnDestroy()
-		{
-			ReleaseBuffers();
-			ReleaseMaterialClaim();
-			DestroyOwnedMaterialInstance();
-		}
-
-		public void RefreshBuffers(int numBufferElements)
-		{
-			ReleaseBuffers();
-
-			timingSeeds = new float[numBufferElements];
-			timingSeedsBuffer = new ComputeBuffer(numBufferElements, sizeof(float));
-		}
-
-		public void ReleaseBuffers()
-		{
-			if(timingSeedsBuffer != null)
-			{
-				timingSeedsBuffer.Release();
-				timingSeedsBuffer = null;
-			}
-		}
-
-		public void RefreshBuffersData(bool updateTimingSeed)
-		{
-			if (timingSeedsBuffer == null || !timingSeedsBuffer.IsValid() || master == null) { return; }
-
-			bool isCustomTimingSeed = IsCustomTimingSeed();
-			if (isCustomTimingSeed)
-			{
-				if (!updateTimingSeed) { return; }
-
-				for (int i = 0; i < timingSeeds.Length; i += 4)
-				{
-					float timingSeed = UnityEngine.Random.Range(0f, 100f);
-					timingSeeds[i] = timingSeed;
-					timingSeeds[i + 1] = timingSeed;
-					timingSeeds[i + 2] = timingSeed;
-					timingSeeds[i + 3] = timingSeed;
-				}
-			}
-			else
-			{
-				// The master rolls seeds for new slices and reused slots on any refresh, not only when it reallocates
-				for (int i = 0; i < timingSeeds.Length; i++)
-				{
-					timingSeeds[i] = master.GetTimingSeedByVertexIndex(i);
-				}
-			}
-
-			timingSeedsBuffer.SetData(timingSeeds);
+			layerGraphic.SetCustomTimingSeeds(IsCustomTimingSeed(), reroll);
 		}
 
 		private bool IsCustomTimingSeed()

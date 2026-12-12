@@ -6,7 +6,8 @@ float4 Flicker(float4 inputColor, CharacterData characterData)
 {
 	float4 res = inputColor;
 
-	res.a *= saturate(res.a * step(frac(0.05 + (_Time.w + characterData.timingSeed) * ACCESS_PROP_FLOAT(_FlickerFreq)), 1 - ACCESS_PROP_FLOAT(_FlickerPercent)) + ACCESS_PROP_FLOAT(_FlickerAlpha));
+	//Premultiplied, so the colour goes with the alpha
+	res *= saturate(res.a * step(frac(0.05 + (_Time.w + characterData.timingSeed) * ACCESS_PROP_FLOAT(_FlickerFreq)), 1 - ACCESS_PROP_FLOAT(_FlickerPercent)) + ACCESS_PROP_FLOAT(_FlickerAlpha));
 
 	return res;
 }
@@ -30,14 +31,14 @@ float4 Fade(float4 inputColor, float2 uv, CharacterData characterData)
 
 		float fadePlusBurn = SafeSmoothstep(fadeAmount + ACCESS_PROP_FLOAT(_FadeBurnWidth), fadeAmount + ACCESS_PROP_FLOAT(_FadeBurnWidth) + ACCESS_PROP_FLOAT(_FadeTransition), fadeSample);
 	
-		res.rgb = lerp(ACCESS_PROP_FLOAT4(_FadeBurnColor).rgb, res.rgb,fadePlusBurn);
+		res.rgb = lerp(ACCESS_PROP_FLOAT4(_FadeBurnColor).rgb * saturate(res.a), res.rgb, fadePlusBurn);
 	
 	#else
 		float fadeAmount = lerp(ACCESS_PROP_FLOAT(_FadeAmount) - ACCESS_PROP_FLOAT(_FadeTransition), 1.0, ACCESS_PROP_FLOAT(_FadeAmount));
 		float fade = SafeSmoothstep(fadeAmount, fadeAmount + ACCESS_PROP_FLOAT(_FadeTransition), fadeSample);
 	#endif
 	
-	res.a *= fade;
+	res *= fade;
 
 	return res;
 }

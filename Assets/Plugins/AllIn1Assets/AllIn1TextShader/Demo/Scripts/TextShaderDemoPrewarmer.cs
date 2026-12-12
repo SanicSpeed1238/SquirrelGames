@@ -239,7 +239,7 @@ namespace AllIn1Assets.AllIn1TextShader
 			if (material == null || material.shader == null || !material.shader.isSupported) { return; }
 			string[] keywords = material.shaderKeywords;
 			System.Array.Sort(keywords, System.StringComparer.Ordinal);
-			if (!variants.Add(material.shader.GetInstanceID() + "|" + string.Join(" ", keywords))) { return; }
+			if (!variants.Add(TextObjectKey.Of(material.shader) + "|" + string.Join(" ", keywords))) { return; }
 			for (int pass = 0; pass < material.passCount; pass++)
 			{
 				if (!UnityEditor.ShaderUtil.IsPassCompiled(material, pass))

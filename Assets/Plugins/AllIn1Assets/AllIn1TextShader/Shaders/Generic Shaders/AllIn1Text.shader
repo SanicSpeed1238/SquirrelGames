@@ -20,7 +20,7 @@ Shader "AllIn1Text/AllIn1Text"
 
 		[FontProperty]_FontPropertiesEnabled("Show Font Properties", Float) = 0
 		[NoScaleOffset][FontProperty]_MainTex ("Font Atlas", 2D) = "white" {}
-		[NoScaleOffset][FontProperty]_BlurredAtlas ("Blurred Atlas", 2D) = "white" {}
+		[NoScaleOffset][FontProperty]_BlurredAtlas ("Blurred Atlas", 2D) = "black" {}
 
 		[SingleProperty][HDR]_FaceColor			("Face Color", Color) = (1,1,1,1)
 		[SingleProperty]_CustomFaceDilate				("Face Dilate", Range(-1,1)) = 0
@@ -54,12 +54,12 @@ Shader "AllIn1Text/AllIn1Text"
 		[EffectProperty(ParentEffect# BEVEL, Keywords(_BEVEL_ON), AllowReset# False)][KeywordEnum(Material, Global)]_BevelLightSource("Light Source", Float) = 0.0
 		[EffectProperty(BEVEL)]_LightAngle("Light Angle", Range(0.0, 360.0)) = 300.0
 		[EffectProperty(BEVEL)]_LightElevation("Light Elevation", Range(0, 90)) = 0.0
-		[EffectProperty(ParentEffect# BEVEL, Keywords(_BEVEL_ON), AllowReset# False)][KeywordEnum(Multiply, Additive, Relplace)]_LightBlending("Light Blending", Float) = 1.0
+		[EffectProperty(ParentEffect# BEVEL, Keywords(_BEVEL_ON), AllowReset# False)][KeywordEnum(Multiply, Additive, Replace)]_LightBlending("Light Blending", Float) = 1.0
 		[EffectProperty(BEVEL)]_LightColor("Light Color", Color) = (0.576, 0.576, 0.576, 1.0)
 		[EffectProperty(BEVEL)]_LightCutoff("Light Cutoff", Range(0, 1)) = 0.5
 		[EffectProperty(BEVEL)]_LightSmoothness("Light Smoothness", Range(0, 1)) = 0.75
 		[EffectProperty(BEVEL)]_LightIntensity("Light Intensity", Range(0.0, 4.0)) = 1.5
-		[EffectProperty(ParentEffect# BEVEL, Keywords(_BEVEL_ON), AllowReset# False)][KeywordEnum(Multiply, Additive, Relplace)]_ShadowBlending("Shadow Blending", Float) = 0.0
+		[EffectProperty(ParentEffect# BEVEL, Keywords(_BEVEL_ON), AllowReset# False)][KeywordEnum(Multiply, Additive, Replace)]_ShadowBlending("Shadow Blending", Float) = 0.0
 		[EffectProperty(BEVEL)]_ShadowColor("Shadow Color", Color) = (0.25, 0.25, 0.25, 1.0)
 		[EffectProperty(BEVEL)]_ShadowCutoff("Shadow Cutoff", Range(0, 1)) = 0.0
 		[EffectProperty(BEVEL)]_ShadowSmoothness("Shadow Smoothness", Range(0, 1)) = 0.6
@@ -195,8 +195,8 @@ Shader "AllIn1Text/AllIn1Text"
 		//Outer Glow
 		[Effect(EffectID# OUTER_GLOW, GroupID# ColorEffects, CustomDrawer# OUTER_GLOW_EFFECT_DRAWER)][Toggle(_OUTER_GLOW_ON)]_OuterGlowOn("Outer Glow", Float) = 0
 		[EffectProperty(OUTER_GLOW)][HDR]_OuterGlowColor("Glow Color", Color) = (0, 1, 0, 0.5)
-		[EffectProperty(OUTER_GLOW)]_OuterGlowSize("Glow Size", Range(0, 1)) = 0.7
-		[EffectProperty(OUTER_GLOW)]_OuterGlowSmoothness("Smoothness", Range(0, 1)) = 0.5
+		[EffectProperty(OUTER_GLOW)]_OuterGlowSize("Glow Size", Range(0, 1)) = 0.5
+		[EffectProperty(OUTER_GLOW)]_OuterGlowSmoothness("Smoothness", Range(0, 1)) = 1
 		[EffectProperty(OUTER_GLOW)]_OuterGlowAttenuation("Attenuation", Range(0, 1)) = 1.0
 
 		//******** Outlines ********
@@ -345,7 +345,7 @@ Shader "AllIn1Text/AllIn1Text"
 		[FontProperty]_TextureHeight		("Texture Height", Float) = 512
 		[FontProperty]_AtlasPadding			("Atlas Padding", Float) = 9
 
-		//To avoid warnings related with srp compatiblity
+		//Unused since the per text data moved to the mesh, kept so the property indices the inspector and the effects profiles store stay put
 		rectSize("rectSize", Vector) = (0.0, 0.0, 0.0, 0.0)
 		bottomLeftRect("bottomLeftRect", Vector) = (0.0, 0.0, 0.0, 0.0)
 		//
@@ -396,8 +396,8 @@ Shader "AllIn1Text/AllIn1Text"
 
             HLSLPROGRAM
 
-			//The per character data comes from StructuredBuffers, which need 4.5 (compute); where it is missing the plain SubShader at the end draws the text
-			#pragma target 4.5
+			//The per character data comes from the mesh (QuadData): integer and bit operations need 3.5 (GLES 3.0, WebGL 2); below it the plain SubShader at the end draws the text
+			#pragma target 3.5
 
 			//#pragma shader_feature __ OUTLINE_ON
 
@@ -469,7 +469,7 @@ Shader "AllIn1Text/AllIn1Text"
 			}
 
 			HLSLPROGRAM
-			#pragma target 4.5
+			#pragma target 3.5
 
 			#pragma multi_compile __ UNITY_UI_CLIP_RECT
 			#pragma multi_compile __ UNITY_UI_ALPHACLIP
@@ -504,7 +504,7 @@ Shader "AllIn1Text/AllIn1Text"
 		}
 	}
 
-	//Plain face, no effects, for GPUs without StructuredBuffers in the vertex stage (WebGL, GLES 3.0, some GLES 3.1 devices).
+	//Plain face, no effects, for GPUs below shader model 3.5 (GLES 2, WebGL 1).
 	//No LightMode tag, so every pipeline draws it. The face math matches CalculateCharacterMask and the end of AllIn1TextShaderFragment
 	SubShader
 	{
@@ -602,16 +602,14 @@ Shader "AllIn1Text/AllIn1Text"
 			{
 				float sdfRemapped = (tex2D(_MainTex, i.uv).a - 0.5) * 2.0;
 				//Never zero: smoothstep with equal edges divides by zero on GLSL and SPIR-V, and fwidth is 0 inside a glyph
-				float edgeWidth = max(max(_CustomOutlineSoftness, 2.0 * fwidth(sdfRemapped)), 0.0001);
+				float edgeWidth = max(max(_CustomOutlineSoftness, fwidth(sdfRemapped)), 0.0001);
 				//Never below the atlas floor, where the field is a flat -1 over the glyph's block, unless the threshold already is
-				float edgeStart = i.bias - 0.75 * max(edgeWidth - _CustomOutlineSoftness, 0.0);
+				float edgeStart = i.bias - 0.5 * max(edgeWidth - _CustomOutlineSoftness, 0.0);
 				edgeStart = max(edgeStart, min(i.bias, 3.0 / 255.0 - 1.0));
 				float characterBodyAlpha = smoothstep(edgeStart, edgeStart + edgeWidth, sdfRemapped) * _InnerAlpha;
 
-				float3 finalRGB = i.faceColor.rgb * characterBodyAlpha * _ColorIntensity;
-				float finalAlpha = saturate(characterBodyAlpha * i.faceColor.a);
-				finalAlpha *= finalAlpha;
-				finalAlpha *= finalAlpha;
+				float3 finalRGB = i.faceColor.rgb / max(i.faceColor.a, 0.0001) * _ColorIntensity;
+				float finalAlpha = saturate(characterBodyAlpha) * i.faceColor.a;
 
 			#if defined(UNITY_UI_CLIP_RECT)
 				//Same as UIRectClip in the library

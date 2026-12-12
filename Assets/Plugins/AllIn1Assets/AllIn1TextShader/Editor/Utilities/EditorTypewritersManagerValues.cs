@@ -83,6 +83,14 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		private void RefreshFontValues(TextMaterialConfiguratorMaster materialConfiguratorMaster)
 		{
+			// A look with no effect that reads it keeps no reference, so a plain text's font doesn't load its blurred atlas in a build
+			if (!AllIn1TextUtils.AnyLookUsesBlurredAtlas(materialConfiguratorMaster))
+			{
+				AllIn1TextUtils.AssignBlurredAtlasWhereUsed(materialConfiguratorMaster, null);
+				materialConfiguratorMaster.needsRefreshFontReferences = false;
+				return;
+			}
+
 			AllIn1TextShaderConfig allIn1TextShaderConfig = PluginRegistry.GetPluginByID<AllIn1TextShaderConfig>(PluginID.ALLIN1_TEXT_SHADER);
 			TMP_FontAsset fontAsset = materialConfiguratorMaster.GetFontAsset();
 			Texture blurredAtlasTex = allIn1TextShaderConfig.FindBlurredTextureByFilename(fontAsset.atlasTexture.name);
@@ -93,7 +101,7 @@ namespace AllIn1Assets.AllIn1TextShader
 				blurredAtlasTex = AllIn1TextUtils.CreateBlurredAtlas(allIn1TextShaderConfig.FontTexturesFolderPath, fontAsset.atlasTexture.name, blurredAtlasName, fontAsset.atlasTexture);
 			}
 
-			materialConfiguratorMaster.SetBlurredAtlas(blurredAtlasTex);
+			AllIn1TextUtils.AssignBlurredAtlasWhereUsed(materialConfiguratorMaster, blurredAtlasTex);
 
 			materialConfiguratorMaster.needsRefreshFontReferences = false;
 		}
@@ -139,26 +147,23 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		public void RefreshCoordinatorsReferences()
 		{
+			//Obsolete from Unity 6.6 on, where the new call is the only one without a warning
+#if UNITY_6000_6_OR_NEWER
+			typewritersInScene = GameObject.FindObjectsByType<AllIn1TextTypewriter>(FindObjectsInactive.Include);
+#else
 			typewritersInScene = GameObject.FindObjectsByType<AllIn1TextTypewriter>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+#endif
+			//Obsolete from Unity 6.6 on, where the new call is the only one without a warning
+#if UNITY_6000_6_OR_NEWER
+			materialConfiguratorsInScene = GameObject.FindObjectsByType<TextMaterialConfiguratorMaster>(FindObjectsInactive.Include);
+#else
 			materialConfiguratorsInScene = GameObject.FindObjectsByType<TextMaterialConfiguratorMaster>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+#endif
 
 			if (IsInPrefabStage())
 			{
 				typewritersInPrefabStage = goPrefabRoot.GetComponentsInChildren<AllIn1TextTypewriter>();
 				materialConfiguratorsInPrefabStage = goPrefabRoot.GetComponentsInChildren<TextMaterialConfiguratorMaster>();
-			}
-		}
-
-		public void ReleaseBuffers()
-		{
-			if (materialConfiguratorsInScene == null) { return; }
-
-			for (int i = 0; i < materialConfiguratorsInScene.Length; i++)
-			{
-				if (materialConfiguratorsInScene[i] != null)
-				{
-					materialConfiguratorsInScene[i].ReleaseBuffers();
-				}
 			}
 		}
 

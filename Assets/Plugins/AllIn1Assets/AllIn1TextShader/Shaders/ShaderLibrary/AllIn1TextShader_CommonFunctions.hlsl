@@ -27,6 +27,70 @@
 
 #define DEFAULT_NORMAL_MAP_VALUE float4(1, 0.5, 0.5, 0.5)
 
+//Must match TextMaterialConfiguratorMaster's packing
+#define QUAD_GLYPH_SIZE_STRIDE			8192.0
+#define QUAD_SEED_STEPS					256.0
+#define QUAD_SEED_RANGE					100.0
+#define QUAD_ANGLE_STEPS				1024.0
+#define QUAD_ANGLE_ZERO					512u
+
+//A positive half from its bits, built as a float's bits so it is exact; the packed quad sizes are never denormal
+float HalfBitsToFloat(uint halfBits)
+{
+	uint exponent = (halfBits >> 10) & 31u;
+	return exponent == 0u ? 0.0 : asfloat(((exponent + 112u) << 23) | ((halfBits & 1023u) << 13));
+}
+
+float2 UnpackHalf2(float packedValue)
+{
+	uint bits = asuint(packedValue);
+	return float2(HalfBitsToFloat(bits & 0xFFFFu), HalfBitsToFloat(bits >> 16));
+}
+
+//packedBits is the vertex's uv1.x, glyphXW and glyphYH its uv2.xy (see QuadData)
+QuadData DecodeQuadData(float packedBits, float glyphXW, float glyphYH)
+{
+	QuadData res;
+
+	//Already an exact integer: adding 0.5 first would round odd values up past 2^23, where floats are 1 apart
+	uint bits = (uint)packedBits;
+	uint corner = bits & 3u;
+	res.cornerUV = float2(corner >= 2u ? 1.0 : 0.0, (corner == 1u || corner == 2u) ? 1.0 : 0.0);
+	res.kind = (float)((bits >> 2) & 7u);
+	//TMP's padding for a material without a gradient scale: 1, plus 4 with the text's Extra Padding (ShaderUtilities.GetPadding)
+	float securityMargin = ((bits >> 5) & 1u) != 0u ? 5.0 : 1.0;
+	res.timingSeed = ((float)((bits >> 6) & 255u) + 0.5) * (QUAD_SEED_RANGE / QUAD_SEED_STEPS);
+
+	//A straight glyph exactly, not through sin and cos
+	uint angleStep = (bits >> 14) & 1023u;
+	float angle = (float)angleStep * (ALLIN13DSHADER_TWO_PI / QUAD_ANGLE_STEPS) - ALLIN13DSHADER_PI;
+	res.glyphRight = angleStep == QUAD_ANGLE_ZERO ? float2(1.0, 0.0) : float2(cos(angle), sin(angle));
+
+	float glyphWidth = floor(glyphXW / QUAD_GLYPH_SIZE_STRIDE);
+	float glyphX = glyphXW - glyphWidth * QUAD_GLYPH_SIZE_STRIDE;
+	float glyphHeight = floor(glyphYH / QUAD_GLYPH_SIZE_STRIDE);
+	float glyphY = glyphYH - glyphHeight * QUAD_GLYPH_SIZE_STRIDE;
+
+	//Clamp rect inside the glyph's own SDF block (glyph rect + atlas padding), 1 texel guard for bilinear
+	float clampPadding = _AtlasPadding - 1.0;
+	res.uvCornersInAtlas = float4(glyphX - clampPadding, glyphX + glyphWidth + clampPadding, glyphY - clampPadding, glyphY + glyphHeight + clampPadding)
+		/ float4(_TextureWidth, _TextureWidth, _TextureHeight, _TextureHeight);
+
+	//Slices sample the '_' glyph: lines its middle column along the whole cell, marks one point inside it
+	float baseKind = res.kind > 3.5 ? res.kind - 3.0 : res.kind;
+	float centerU = (glyphX + glyphWidth * 0.5) / _TextureWidth;
+	float centerV = (glyphY + glyphHeight * 0.5) / _TextureHeight;
+	float minV = (glyphY - securityMargin) / _TextureHeight;
+	float maxV = (glyphY + glyphHeight + securityMargin) / _TextureHeight;
+	res.uvCorners = baseKind > 2.5 ? float4(centerU, centerU, centerV, centerV) :
+		(baseKind > 1.5 ? float4(centerU, centerU, minV, maxV) :
+		float4((glyphX - securityMargin) / _TextureWidth, (glyphX + glyphWidth + securityMargin) / _TextureWidth, minV, maxV));
+
+	res.characterAspectRatio = glyphHeight / max(glyphWidth, 1.0);
+
+	return res;
+}
+
 //Textures read at the letter's own UV: Pixelate snaps it, so implicit derivatives jump at every block border and would pick a blurry mip there
 #if defined(_PIXELATE_ON)
 	#define SAMPLE_GLYPH_TEX(texName, uv) SAMPLE_TEX2D_LOD(texName, float4(uv, 0.0, 0.0))
@@ -78,20 +142,7 @@ float ClampToAtlasFloor(float rampStart, float bias)
 	return max(rampStart, min(bias, atlasFloor));
 }
 
-//The text is drawn at this mask to the 4th power, so the narrowest ramp is two pixels starting 3/4 of it outside the edge, where that power crosses half
-float CalculateCharacterMask(float sdf, float bias, float smoothness, float pixelSDF)
-{
-	float sdfRemaped = (sdf - 0.5) * 2.0;
-	float width = max(smoothness, 2.0 * pixelSDF);
-	float start = ClampToAtlasFloor(bias - 0.75 * (width - smoothness), bias);
-
-	float res = SafeSmoothstep(start, start + width, sdfRemaped);
-	res = saturate(res);
-
-	return res;
-}
-
-//Drop shadows are composited at their own coverage, so the narrowest ramp is one pixel centred on the edge
+//Coverage of an SDF edge: the narrowest ramp is one pixel centred on the edge, a wider smoothness ramps inward from it
 float CalculateCoverageMask(float sdf, float bias, float smoothness, float pixelSDF)
 {
 	float sdfRemaped = (sdf - 0.5) * 2.0;
@@ -102,6 +153,12 @@ float CalculateCoverageMask(float sdf, float bias, float smoothness, float pixel
 	res = saturate(res);
 
 	return res;
+}
+
+//The face, outline and glow edges, drawn at their coverage like the shadows
+float CalculateCharacterMask(float sdf, float bias, float smoothness, float pixelSDF)
+{
+	return CalculateCoverageMask(sdf, bias, smoothness, pixelSDF);
 }
 
 //RectMask2D as uGUI and TMP do it: a one pixel antialiased edge, widened by the mask's Softness. Fragment stage only
@@ -301,19 +358,6 @@ float rand2(float2 seed, float offset, float speed) {
 
 float rand2CustomTime(float2 seed, float offset, float customTime, float speed) {
 	return (frac(sin(dot(seed * floor(50 + (customTime % 1.0) * 12. * speed), float2(127.1, 311.7))) * 43758.5453123) + offset) % 1.0;
-}
-
-float2 GetRectUV(float3 localPos, float2 rectOrigin)
-{
-	float4 _rectSize = ACCESS_PROP_FLOAT4(rectSize); 
-	float2 initRectPos = rectOrigin;
-
-	//RS = Rect Space
-	float3 localPosRS = mul(matrix_canvasToRect, float4(localPos.xyz, 1.0)).xyz; 
-	float2 rectUV = localPosRS.xy - initRectPos;
-	rectUV /= max(_rectSize.xy, 0.00001);
-
-	return rectUV;
 }
 
 float2 CalculateClampedUV(float2 characterUVNormalized, float2 uv, float4 uvCornersInAtlas, float texelSize)
@@ -802,7 +846,7 @@ float2 CalculateMeshMarginUVBudget(float characterAspectRatio)
 
 #ifdef _TWIST_ON
 	//Rect-space swirl: a point inside the radius can end up anywhere on the far side of it
-	float4 rect = ACCESS_PROP_FLOAT4(rectSize);
+	float4 rect = g_RectSize;
 	float rectAspectRatio = rect.y / max(rect.x, 0.00001);
 	res += 2.0 * ACCESS_PROP_FLOAT(_TwistUvRadius) * abs(float2(_TwistStretchX, _TwistStretchY / max(rectAspectRatio, 0.00001)));
 #endif
@@ -823,7 +867,7 @@ float2 CalculateMeshMarginUVBudget(float characterAspectRatio)
 //Square blocks in rect units, _PixelateSize per em, on one grid for the whole text
 float GetPixelateCellSize()
 {
-	return max(ACCESS_PROP_FLOAT(u_emSize), 0.0001) / max(ACCESS_PROP_FLOAT(_PixelateSize), 1.0);
+	return max(g_EmSize, 0.0001) / max(ACCESS_PROP_FLOAT(_PixelateSize), 1.0);
 }
 #endif
 
@@ -831,12 +875,14 @@ float GetPixelateCellSize()
 //A lit dot is centered inside the glyph but its disc reaches past the edge. The extra half cell covers the edge dimming band
 float CalculateLedMeshMargin()
 {
-	float cellRS = ACCESS_PROP_FLOAT4(rectSize).x / max(ACCESS_PROP_FLOAT(_NumLeds), 1.0);
+	float cellRS = g_RectSize.x / max(ACCESS_PROP_FLOAT(_NumLeds), 1.0);
 	float dotSize = ACCESS_PROP_FLOAT(_LedSize);
 
 #if defined(_LEDSGRID_PANEL)
+	//A panel cell in this text's rect units, from the panel's grid matrix and the rect's axis as the canvas batched it, so texts at any scale share a material
 	float4 panelGrid = ACCESS_PROP_FLOAT4(_LedPanelGrid);
-	cellRS = panelGrid.w > 0.5 ? panelGrid.z : cellRS;
+	float gridPerRectUnit = length(mul(_LedPanelMatrix, float4(g_RectAxisX, 0.0)).xy);
+	cellRS = panelGrid.w > 0.5 ? 1.0 / max(gridPerRectUnit, 0.00001) : cellRS;
 	dotSize = panelGrid.w > 0.5 ? ACCESS_PROP_FLOAT4(_LedPanelDot).x : dotSize;
 #endif
 

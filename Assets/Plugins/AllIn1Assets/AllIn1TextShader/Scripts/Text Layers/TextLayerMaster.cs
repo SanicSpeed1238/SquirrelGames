@@ -30,9 +30,10 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		}
 
-		public override void RefreshBuffersData(bool updateTimingSeeds)
+		// The main text's seeds are its quad data's own, rolled per letter as it is laid out
+		public override void RefreshTimingSeeds(bool reroll)
 		{
-			materialConfiguratorMaster.RefreshBuffersData(updateTimingSeeds);
+			materialConfiguratorMaster.RefreshQuadData();
 		}
 	}
 }

@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Reveal_CountSlam
   m_EditorClassIdentifier: 
   displayName: Reveal_CountSlam
-  groupDelay: 1
+  groupDelay: 0
   startWithRandomOffset: 0
   isLooped: 0
-  groupType: 1
-  traversalOrder: 3
+  groupType: 0
+  traversalOrder: 0
   easingFunctions: {fileID: 11400000, guid: 885a0fe3ad7cdd54a96fa84d38853b92, type: 2}
   effectConfigs:
   - id: fade
@@ -57,7 +57,7 @@ MonoBehaviour:
       tagBinding: speed
       displayName: Speed
       propertyType: 0
-      floatValue: 3
+      floatValue: 4.5
       vec2Value: {x: 0, y: 0}
       vec3Value: {x: 0, y: 0, z: 0}
       colValue: {r: 0, g: 0, b: 0, a: 0}
@@ -105,7 +105,7 @@ MonoBehaviour:
       tagBinding: speed
       displayName: Speed
       propertyType: 0
-      floatValue: 3
+      floatValue: 4
       vec2Value: {x: 0, y: 0}
       vec3Value: {x: 0, y: 0, z: 0}
       colValue: {r: 0, g: 0, b: 0, a: 0}

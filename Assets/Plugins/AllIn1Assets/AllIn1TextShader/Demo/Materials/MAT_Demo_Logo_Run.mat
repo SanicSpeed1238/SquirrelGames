@@ -133,7 +133,7 @@ Material:
     - _AdvancedConfigurationEnabled: 0
     - _AlphaCutoffOn: 0
     - _AlphaCutoffValue: 0.25
-    - _AtlasPadding: 9
+    - _AtlasPadding: 20
     - _Bevel: 0.5
     - _BevelAffectOutlines: 0
     - _BevelEnabled: 0
@@ -210,7 +210,7 @@ Material:
     - _FadePower: 1
     - _FadeTransition: 0.2
     - _Flicker: 1
-    - _FlickerAlpha: 0.25
+    - _FlickerAlpha: 0.00390625
     - _FlickerFreq: 0.3
     - _FlickerPercent: 0.08
     - _FontPropertiesEnabled: 0

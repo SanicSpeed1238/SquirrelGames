@@ -149,7 +149,6 @@ namespace AllIn1Assets.AllIn1TextShader
 			//Panel local space to grid space, one unit per cell with integers on the cell corners
 			Matrix4x4 localToGrid = Matrix4x4.Scale(new Vector3(1f / cellSize, 1f / cellSize, 1f)) * Matrix4x4.Translate(new Vector3(-gridOrigin.x, -gridOrigin.y, 0f));
 			Matrix4x4 worldToGrid = localToGrid * transform.worldToLocalMatrix;
-			Vector3 cellWorld = transform.localToWorldMatrix.MultiplyVector(new Vector3(cellSize, 0f, 0f));
 			Vector4 dotParams = GetDotParams();
 
 			currentMaterials.Clear();
@@ -161,12 +160,12 @@ namespace AllIn1Assets.AllIn1TextShader
 				Material mat = text.fontSharedMaterial;
 				if (mat == null) { continue; }
 
-				//Text vertices arrive in their root canvas's space (nested canvases included), the same space matrix_canvasToRect starts from
+				//Text vertices arrive in their root canvas's space (nested canvases included). Only per panel values: the shader works out a cell
+				//in each text's own units from this matrix and the rect axes on the text's mesh, so texts at any scale share the material
 				Matrix4x4 canvasToGrid = worldToGrid * text.canvas.rootCanvas.transform.localToWorldMatrix;
-				float cellSizeInTextRect = text.rectTransform.worldToLocalMatrix.MultiplyVector(cellWorld).magnitude;
 
 				mat.SetMatrix(PROP_ID_LED_PANEL_MATRIX, canvasToGrid);
-				mat.SetVector(PROP_ID_LED_PANEL_GRID, new Vector4(columns, rows, cellSizeInTextRect, 1f));
+				mat.SetVector(PROP_ID_LED_PANEL_GRID, new Vector4(columns, rows, 0f, 1f));
 				mat.SetVector(PROP_ID_LED_PANEL_DOT, dotParams);
 
 				currentMaterials.Add(mat);

@@ -55,8 +55,7 @@ namespace AllIn1Assets.AllIn1TextShader
 			textLayer.customTimingSeed = EditorGUILayout.Toggle("Custom timing seed", textLayer.customTimingSeed);
 			if (EditorGUI.EndChangeCheck())
 			{
-				textLayer.RefreshBuffersData(true);
-				textLayer.ApplyTimingSeedsBuffer();
+				textLayer.RefreshTimingSeeds(true);
 
 				EditorUtility.SetDirty(textLayer.materialConfigurator.gameObject);
 			}

@@ -32,11 +32,16 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		private static void ProcessCreateGameObjectHierarchy(CreateGameObjectHierarchyEventArgs args)
 		{
-#if UNITY_6000_0_OR_NEWER
+			//EntityIdToObject arrived after 6.0 and instanceId is an error from 6.6 on
+#if UNITY_6000_6_OR_NEWER
+			GameObject go = EditorUtility.EntityIdToObject(args.entityId) as GameObject;
+#elif UNITY_6000_3_OR_NEWER
 			GameObject go = EditorUtility.EntityIdToObject(args.instanceId) as GameObject;
 #else
 			GameObject go = EditorUtility.InstanceIDToObject(args.instanceId) as GameObject;
 #endif
+			//Destroyed before the event was published, by a script that creates objects and changes scene in the same frame
+			if (go == null) { return; }
 
 			AllIn1TextShaderComponent textShaderComponent = go.GetComponentInChildren<AllIn1TextShaderComponent>(true);
 			AllIn1TextTypewriter typewriter = go.GetComponentInChildren<AllIn1TextTypewriter>(true);

@@ -102,6 +102,14 @@ namespace AllIn1Assets.AllIn1TextShader
 			AllIn1TextShaderConfig textConfig = (AllIn1TextShaderConfig)pluginConfigGeneric;
 			if (!textConfig.IsMaterialFromThisPlugin(mat)) { return; }
 
+			// A saved look is shared by every text that draws with it, so this would strip their effects too
+			if (AssetDatabase.Contains(mat) && !EditorUtility.DisplayDialog("Deactivate All Effects",
+				$"{mat.name} is a saved look: every text that uses it loses its effects too.\n\nTo change only this text, give it a look of its own first (New Clean Material, then Save Material To Folder).",
+				"Deactivate for all", "Cancel"))
+			{
+				return;
+			}
+
 			textConfig.EnsureCollections();
 			if (textConfig.propertiesConfigCollection == null) { return; }
 
@@ -124,11 +132,17 @@ namespace AllIn1Assets.AllIn1TextShader
 					matInfo.EnableKeyword(effectConfig.keywords[0].keyword);
 				}
 
+				//Enum effects stay on at their first value, so their options are restored rather than cleared
+				AllIn13DEffectConfig.SetOptionKeywords(effectConfig, matInfo, effectConfig.keywords.Count > 1);
+
 				if (mat.HasProperty(effectConfig.keywordPropertyName))
 				{
 					mat.SetFloat(effectConfig.keywordPropertyName, 0f);
 				}
 			}
+
+			// No effect left reads the blurred atlas, and the reference alone would load it in a build
+			mat.SetTexture(AllIn1TextConstants.MAT_PROP_BLURRED_ATLAS, null);
 		}
 
 		protected override void PlayModeStateChanged(PlayModeStateChange playModeStateChange)
@@ -141,9 +155,15 @@ namespace AllIn1Assets.AllIn1TextShader
 			}
 		}
 
+		// Every text on a saved look draws with that one material, so the buttons above and any edit to its effects reach them all
 		protected override void DrawExtraButtons()
 		{
-			
+			Material mat = textShaderComponent != null ? textShaderComponent.GetCurrentMaterial() : null;
+			if (mat != null && AssetDatabase.Contains(mat))
+			{
+				EditorGUILayout.HelpBox($"Shared look: {mat.name}. Its effects change on every text that uses it. For this text alone, " +
+					"New Clean Material gives it a look of its own, which a prefab only keeps once Save Material To Folder has saved it.", MessageType.Info);
+			}
 		}
 
 		protected override void DrawExtraSections()
@@ -196,7 +216,7 @@ namespace AllIn1Assets.AllIn1TextShader
 					DestroyImmediate(typewriter);
 					EditorUtility.SetDirty(target);
 
-					textShaderComponent.materialConfigurator.SetPendingBufferRefreshing(true);
+					textShaderComponent.materialConfigurator.SetPendingQuadDataRefresh(true);
 				}
 			}
 
@@ -222,7 +242,7 @@ namespace AllIn1Assets.AllIn1TextShader
 					DestroyImmediate(textLayered);
 					EditorUtility.SetDirty(target);
 
-					textShaderComponent.materialConfigurator.SetPendingBufferRefreshing(true);
+					textShaderComponent.materialConfigurator.SetPendingQuadDataRefresh(true);
 				}
 			}
 
@@ -307,29 +327,50 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		private void CreateFontAtlas()
 		{
-			TMP_FontAsset newFontAsset = AllIn1TextUtils.CreateFontAsset(textShaderComponent.textComponent);
+			TMP_Text text = textShaderComponent.textComponent;
+			TextMaterialConfiguratorMaster configurator = textShaderComponent.materialConfigurator;
+
+			// An earlier press (on this text or another) already made one from this font file: use it instead of adding another copy
+			TMP_FontAsset newFontAsset = AllIn1TextUtils.FindFontAssetMadeFrom(AllIn1TextUtils.GetSourceFontGUID(text.font), optimalOnly: true);
+			bool reused = newFontAsset != null;
+			if (!reused)
+			{
+				newFontAsset = AllIn1TextUtils.CreateFontAsset(text);
+			}
 			if (newFontAsset == null) { return; }
 
+			// Field edits only, recorded, so Undo, prefab instances and Prefab Mode all keep or revert the change together
+			Undo.RecordObjects(new UnityEngine.Object[] { text, configurator }, "Create Font Atlas");
+
 			Material oldMaterial = textShaderComponent.GetCurrentMaterial();
-			textShaderComponent.textComponent.font = newFontAsset;
+			text.font = newFontAsset;
 
 			textShaderComponent.NewCleanMaterial(pluginConfigGeneric.GetDefaultMaterial());
 
 			Material currMaterial = textShaderComponent.GetCurrentMaterial();
 			TextMaterialConfiguratorMaster.CopyMatchingPropertiesKeepingLightAngle(currMaterial, oldMaterial);
 
-			string blurredAtlasName = config.GetBlurredAtlasName(newFontAsset.atlasTexture.name);
-			Texture blurredAtlasTex = AllIn1TextUtils.CreateBlurredAtlas(config.FontTexturesFolderPath, newFontAsset.atlasTexture.name, blurredAtlasName, newFontAsset.atlasTexture);
-
 			textShaderComponent.SetCurrentMaterial(currMaterial);
+			configurator.SetFontAtlas(newFontAsset.atlasTexture);
 
-			textShaderComponent.materialConfigurator.SetFontAtlas(newFontAsset.atlasTexture);
-			textShaderComponent.materialConfigurator.SetBlurredAtlas(blurredAtlasTex);
+			// Only Bevel, Outline and Drop Shadow read it (the text's or a layer's look), and the one already made for this atlas is reused
+			Texture blurredAtlasTex = AllIn1TextUtils.AnyLookUsesBlurredAtlas(configurator) ? AllIn1TextUtils.GetCurrentBlurredAtlas(config, newFontAsset.atlasTexture, null) : null;
+			AllIn1TextUtils.AssignBlurredAtlasWhereUsed(configurator, blurredAtlasTex);
 
-			textShaderComponent.materialConfigurator.RefreshBuffers();
+			SaveMaterialIfInPrefabMode(textShaderComponent);
+			configurator.RefreshQuadData();
+
+			PrefabUtility.RecordPrefabInstancePropertyModifications(text);
+			PrefabUtility.RecordPrefabInstancePropertyModifications(configurator);
+			UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(text.gameObject.scene);
+
+			if (reused)
+			{
+				Debug.Log($"[AllIn1] {text.name} now uses {newFontAsset.name}, the font asset already made from this font, so no new copy was created.", newFontAsset);
+			}
 		}
 
-		// TMP draws them in its sub meshes with their own material, which the configurator, the reveal groups and the loops all skip
+		// TMP draws them in its sub meshes with their own material, which the configurator skips
 		private static int CountOtherAssetCharacters(TMP_Text text)
 		{
 			int res = 0;
@@ -347,9 +388,7 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		private static bool UsesBlurredAtlas(Material material)
 		{
-			bool res = material != null
-				&& (material.IsKeywordEnabled("_BEVEL_ON") || material.IsKeywordEnabled("_OUTLINE_ON") || material.IsKeywordEnabled("_DROP_SHADOW_ON"));
-			return res;
+			return AllIn1TextUtils.UsesBlurredAtlas(material);
 		}
 
 		private void AddTypewriter()

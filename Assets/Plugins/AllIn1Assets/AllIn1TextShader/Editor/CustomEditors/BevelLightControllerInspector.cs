@@ -13,7 +13,12 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		private void OnEnable()
 		{
+			//Obsolete from Unity 6.6 on, where the new call is the only one without a warning
+#if UNITY_6000_6_OR_NEWER
+			controllersInScene = FindObjectsByType<BevelLightController>(FindObjectsInactive.Exclude).Length;
+#else
 			controllersInScene = FindObjectsByType<BevelLightController>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Length;
+#endif
 		}
 
 		public override void OnInspectorGUI()

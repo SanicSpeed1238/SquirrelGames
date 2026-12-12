@@ -137,7 +137,7 @@ Material:
     - _AdvancedConfigurationEnabled: 0
     - _AlphaCutoffOn: 0
     - _AlphaCutoffValue: 0.25
-    - _AtlasPadding: 9
+    - _AtlasPadding: 20
     - _Bevel: 0.5
     - _BevelAffectOutlines: 0
     - _BevelEnabled: 1

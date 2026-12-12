@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Hide_CountImplode
   m_EditorClassIdentifier: 
   displayName: Hide_CountImplode
-  groupDelay: 1
+  groupDelay: 0
   startWithRandomOffset: 0
   isLooped: 0
   groupType: 0

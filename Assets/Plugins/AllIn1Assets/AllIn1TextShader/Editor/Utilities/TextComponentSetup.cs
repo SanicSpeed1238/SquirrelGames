@@ -43,7 +43,7 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		public static string GetMissingTextReason(GameObject go)
 		{
-			int id = go.GetInstanceID();
+			int id = TextObjectKey.Of(go);
 			if (!failures.TryGetValue(id, out string res))
 			{
 				res = GetBlocker(go) ?? STR_NO_TEXT;
@@ -104,7 +104,7 @@ namespace AllIn1Assets.AllIn1TextShader
 				res = text != null;
 				if (!res)
 				{
-					failures[go.GetInstanceID()] = "a TextMeshPro text could not be added to it (the Console says why).";
+					failures[TextObjectKey.Of(go)] = "a TextMeshPro text could not be added to it (the Console says why).";
 				}
 			}
 			return res;
@@ -113,7 +113,7 @@ namespace AllIn1Assets.AllIn1TextShader
 		private static bool ConvertLegacyText(LegacyText legacyText)
 		{
 			GameObject go = legacyText.gameObject;
-			int id = go.GetInstanceID();
+			int id = TextObjectKey.Of(go);
 
 			// A legacy only project may never have imported them; asking for the settings opens TMP's importer
 			if (TMP_Settings.instance == null)
@@ -227,24 +227,10 @@ namespace AllIn1Assets.AllIn1TextShader
 			return res;
 		}
 
-		// A font asset's Source Font File is one of its dependencies, so nothing is loaded until one matches
+		// By the font's GUID: in Unity 6 a static font asset no longer lists its font file as a dependency, so every converted Text made another copy
 		private static TMP_FontAsset FindFontAssetMadeFrom(string fontPath)
 		{
-			TMP_FontAsset res = null;
-
-			string[] guids = AssetDatabase.FindAssets("t:TMP_FontAsset");
-			for (int i = 0; i < guids.Length; i++)
-			{
-				string path = AssetDatabase.GUIDToAssetPath(guids[i]);
-				if (System.Array.IndexOf(AssetDatabase.GetDependencies(path, false), fontPath) < 0) { continue; }
-
-				TMP_FontAsset candidate = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(path);
-				bool isBetter = candidate != null && (res == null ||
-					(!AllIn1TextUtils.IsFontAssetOptimallyConfigured(res) && AllIn1TextUtils.IsFontAssetOptimallyConfigured(candidate)));
-				if (isBetter) { res = candidate; }
-			}
-
-			return res;
+			return AllIn1TextUtils.FindFontAssetMadeFrom(AssetDatabase.AssetPathToGUID(fontPath), optimalOnly: false);
 		}
 
 		private static TMP_FontAsset CreateFontAssetFrom(Font font, string text)

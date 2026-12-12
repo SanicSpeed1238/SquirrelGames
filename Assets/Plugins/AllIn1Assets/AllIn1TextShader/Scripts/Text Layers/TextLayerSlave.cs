@@ -70,19 +70,9 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		}
 
-		public void RefreshBuffers(int numBufferElements)
+		public override void RefreshTimingSeeds(bool reroll)
 		{
-			materialConfiguratorSlave.RefreshBuffers(numBufferElements);
-		}
-
-		public void ReleaseBuffers()
-		{
-			materialConfiguratorSlave.ReleaseBuffers();
-		}
-
-		public override void RefreshBuffersData(bool updateTimingSeed)
-		{
-			materialConfiguratorSlave.RefreshBuffersData(updateTimingSeed);
+			materialConfiguratorSlave.RefreshTimingSeeds(reroll);
 		}
 
 		public void SetBlurredAtlas(Texture blurredAtlasTex)

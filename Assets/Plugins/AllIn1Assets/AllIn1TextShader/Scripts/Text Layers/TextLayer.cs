@@ -47,11 +47,6 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		public abstract void Apply();
 
-		public abstract void RefreshBuffersData(bool updateTimingSeeds);
-
-		public void ApplyTimingSeedsBuffer()
-		{
-			materialConfigurator.ApplyTimingSeedsBuffer();
-		}
+		public abstract void RefreshTimingSeeds(bool reroll);
 	}
 }

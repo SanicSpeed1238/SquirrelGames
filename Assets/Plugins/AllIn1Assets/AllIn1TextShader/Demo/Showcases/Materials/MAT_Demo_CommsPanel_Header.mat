@@ -47,7 +47,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BlurredAtlas:
-        m_Texture: {fileID: 2800000, guid: 906d37f9271276b4fb8d764ca372238d, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -208,7 +208,7 @@ Material:
     - _FadePower: 1
     - _FadeTransition: 0.2
     - _Flicker: 1
-    - _FlickerAlpha: 0.8
+    - _FlickerAlpha: 0.4096
     - _FlickerFreq: 0.15
     - _FlickerPercent: 0.03
     - _FontPropertiesEnabled: 0

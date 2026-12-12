@@ -80,7 +80,7 @@ namespace AllIn1Assets.AllIn1TextShader
 		{
 			RenumberLayers();
 
-			TextMeshHandler textMeshHandler = TextMeshHandlerRegistry.GetTextMeshHandler(gameObject.GetInstanceID());
+			TextMeshHandler textMeshHandler = TextMeshHandlerRegistry.GetTextMeshHandler(TextObjectKey.Of(gameObject));
 			if (textMeshHandler != null)
 			{
 				textMeshHandler.ClearLayers();
@@ -108,58 +108,13 @@ namespace AllIn1Assets.AllIn1TextShader
 			}
 		}
 
-		public void ApplyTimingSeedsBuffers()
+		public void RefreshTimingSeedsInLayers(bool reroll)
 		{
 			for (int i = 0; i < slaveLayers.Count; i++)
 			{
 				if (slaveLayers[i].IsValid)
 				{
-					slaveLayers[i].ApplyTimingSeedsBuffer();
-				}
-			}
-		}
-
-		/*Only called from TextConfigurationMaster*/
-		public void ClaimMaterials()
-		{
-			for (int i = 0; i < slaveLayers.Count; i++)
-			{
-				if (slaveLayers[i].IsValid)
-				{
-					slaveLayers[i].materialConfigurator.ClaimMaterial();
-				}
-			}
-		}
-
-		public void RefreshBuffers(int numBufferElements)
-		{
-			for (int i = 0; i < slaveLayers.Count; i++)
-			{
-				if (slaveLayers[i].IsValid)
-				{
-					slaveLayers[i].RefreshBuffers(numBufferElements);
-				}
-			}
-		}
-
-		public void ReleaseBuffers()
-		{
-			for (int i = 0; i < slaveLayers.Count; i++)
-			{
-				if (slaveLayers[i].IsValid)
-				{
-					slaveLayers[i].ReleaseBuffers();
-				}
-			}
-		}
-
-		public void RefreshBuffersDataInLayers(bool updateTimingSeed)
-		{
-			for (int i = 0; i < slaveLayers.Count; i++)
-			{
-				if (slaveLayers[i].IsValid)
-				{
-					slaveLayers[i].RefreshBuffersData(updateTimingSeed);
+					slaveLayers[i].RefreshTimingSeeds(reroll);
 				}
 			}
 		}

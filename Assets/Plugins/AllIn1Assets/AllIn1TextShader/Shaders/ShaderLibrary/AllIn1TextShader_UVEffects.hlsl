@@ -45,7 +45,7 @@ CharacterData Pixelate(CharacterData characterData)
 {
 	CharacterData res = characterData;
 
-	float2 gridPos = characterData.rectUV * ACCESS_PROP_FLOAT4(rectSize).xy / GetPixelateCellSize();
+	float2 gridPos = characterData.rectUV * g_RectSize.xy / GetPixelateCellSize();
 	float2 toCenter = (floor(gridPos) + 0.5) - gridPos;
 
 	float2 gridDx = ddx(gridPos);

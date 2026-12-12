@@ -8,61 +8,11 @@ using UnityEditor.SceneManagement;
 
 namespace AllIn1Assets.AllIn1TextShader
 {
+	// Writes what the text shader needs per letter into the text's own mesh (TextQuadData), so the material holds only the look:
+	// texts that share a material batch like TMP's, and a still or moving text costs nothing per frame
 	[ExecuteInEditMode]
-	public class TextMaterialConfiguratorMaster : TextMaterialConfigurator
+	public class TextMaterialConfiguratorMaster : TextMaterialConfigurator, IQuadDataWriter
 	{
-		private const string TAG = "TextMaterialConfigurator";
-
-		public struct ExtraInfo
-		{
-			public Vector4 uvCorners; 
-			public Vector4 uvCornersInAtlas;
-			public Vector4 characterCenter;
-			public float aspectRatio;
-			public Vector4 diagonalVector;
-			public Vector2 uvNormalized;
-			
-			public static int GetSize()
-			{
-				int res = 0;
-
-				res += sizeof(float) * 4;   //uvCorners
-				res += sizeof(float) * 4;   //uvCornersInAtlas
-				res += sizeof(float) * 4;	//characterCenter
-				res += sizeof(float);		//aspectRatio
-				res += sizeof(float) * 4;	//diagonalVector
-				res += sizeof(float) * 2;   //uvNormalized
-
-				return res; 
-			}
-
-			public override string ToString()
-			{
-				string res = string.Empty;
-
-				res += uvCorners.ToString();
-				res += "\n";
-				res += uvCornersInAtlas.ToString();
-				res += "\n";
-				res += characterCenter.ToString();
-				res += "\n";
-				res += aspectRatio.ToString();
-				res += "\n";
-				res += diagonalVector.ToString();
-				res += "\n";
-				res += uvNormalized.ToString();
-
-				return res;
-			}
-		}
-
-		
-		private static readonly int PROP_ID_MATRIX_CANVAS_TO_RECT	= Shader.PropertyToID("matrix_canvasToRect");
-		private static readonly int PROP_ID_MATRIX_RECT_TO_CANVAS	= Shader.PropertyToID("matrix_rectToCanvas");
-		private static readonly int PROP_ID_RECT_SIZE				= Shader.PropertyToID("rectSize");
-		private static readonly int PROP_ID_BOTTOM_LEFT_RECT		= Shader.PropertyToID("bottomLeftRect");
-		private static readonly int PROP_ID_EXTRA_INFO_BUFFER		= Shader.PropertyToID("extraInfoBuffer");
-		private static readonly int PROP_ID_EM_SIZE					= Shader.PropertyToID("u_emSize");
 		private static readonly int PROP_ID_SCALE_X					= Shader.PropertyToID("_ScaleX");
 		private static readonly int PROP_ID_SCALE_Y					= Shader.PropertyToID("_ScaleY");
 		private static readonly int PROP_ID_TEXTURE_WIDTH			= Shader.PropertyToID("_TextureWidth");
@@ -71,44 +21,49 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		private const string DEFAULT_TEXT = "ALLIN1 TEXT";
 
-		// ExtraInfo.characterCenter.w, read by the vertex shader: glyphs grow on every side, underline and strikethrough slices only across the line, marks not at all
-		private const float EXTRA_INFO_KIND_GLYPH = 1f;
-		private const float EXTRA_INFO_KIND_LINE = 2f;
-		private const float EXTRA_INFO_KIND_MARK = 3f;
-		// Extrude's back copy of a quad is its kind plus this (4 glyph, 5 line, 6 mark)
-		private const float EXTRA_INFO_KIND_BACK_OFFSET = 3f;
+		// The quad data a canvas has to hand to the shader: TMP itself asks for uv1, the normal and the tangent
+		private const AdditionalCanvasShaderChannels QUAD_DATA_CHANNELS = AdditionalCanvasShaderChannels.TexCoord1 | AdditionalCanvasShaderChannels.TexCoord2 |
+			AdditionalCanvasShaderChannels.TexCoord3 | AdditionalCanvasShaderChannels.Normal | AdditionalCanvasShaderChannels.Tangent;
 
-		// TMP's quad order: bottom left, top left, top right, bottom right
-		private static readonly Vector2[] QUAD_CORNERS_UV = { new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f) };
+		private float[] timingSeeds = new float[0];
+		private byte[] ownedVertices = new byte[0];
+		// The quads of the last write, gathered before TextQuadData.WriteQuads packs them
+		private QuadInput[] quadInputs = new QuadInput[0];
 
-		private ExtraInfo[] extraInfoList;
-		private float[] timingSeeds;
-		// Seeds carried over from the previous allocation, so growing the text does not restart time based effects on the letters already there
-		private int preservedSeedCount;
-		private bool[] ownedVertices = new bool[0];
+		private bool pendingQuadDataRefresh;
 
-		private Vector4 rectSizeVec4;
-		private Matrix4x4 canvasToRect;
-		private Matrix4x4 rectToCanvas;
-		private Vector4 bottomLeftRectVec4;
+		// The rect the quad data was written for: a text that reads its parent's rect is not relaid out when that rect changes
+		private Rect writtenRect;
+		private Vector2 writtenRectSize;
 
-		private ComputeBuffer bufferChacterData;
-		private ComputeBuffer timingSeedsBuffer;
-
-		private bool pendingBufferRefreshing;
-		private int refreshedOutputVersion = -1;
 		private readonly TextQuadDrawOrder drawOrder = new TextQuadDrawOrder();
-		
+
 		public bool debugEnabled;
 
 
+		// TMP relays a text out when it enables, and that relayout writes the quad data; outside Play a reload can leave a mesh without it
 		private void OnEnable()
 		{
 			SubscribeToTMPRegeneration();
+			if (textMeshHandler != null)
+			{
+				textMeshHandler.quadDataWriter = this;
+			}
+			if (!Application.isPlaying)
+			{
+				pendingQuadDataRefresh = true;
+			}
+			UpdatePerFrameRegistration();
+		}
 
-#if UNITY_EDITOR
-			OnEnableEditor();
-#endif
+		private void OnTransformParentChanged()
+		{
+			EnsureCanvasChannels();
+		}
+
+		private void OnCanvasHierarchyChanged()
+		{
+			EnsureCanvasChannels();
 		}
 
 		private void SubscribeToTMPRegeneration()
@@ -126,56 +81,37 @@ namespace AllIn1Assets.AllIn1TextShader
 				textComponent.OnPreRenderText -= OnTMPPreRenderText;
 			}
 
-			ReleaseBuffers();
-			ReleaseMaterialClaim();
+			// The text may go back to a TMP material, whose face texture mapping TMP writes into uv1 again on its next layout
+			StopWritingQuadData();
+			TextToolkitUpdater.Unregister(this);
 		}
 
 		private void OnDestroy()
 		{
-			ReleaseBuffers();
-			ReleaseMaterialClaim();
-			DestroyOwnedMaterialInstance();
+			StopWritingQuadData();
+			TextToolkitUpdater.Unregister(this);
+		}
 
-			// The text may go back to a TMP material, whose face texture mapping TMP writes into uv2.x again on its next layout
-			if (textMeshHandler != null)
+		private void StopWritingQuadData()
+		{
+			if (textMeshHandler != null && ReferenceEquals(textMeshHandler.quadDataWriter, this))
 			{
-				textMeshHandler.stampVertexIndices = false;
+				textMeshHandler.quadDataWriter = null;
 			}
 		}
 
-		// TMP relaid the text out (spacing, size, alignment...): re-snapshot the rest pose and push fresh per-character data
+		// TMP relaid the text out (spacing, size, alignment, its rect, a new material or font): the handler snapshots it, writes the quad data
+		// into the finished mesh and TMP uploads it. Never relays out from here, so a swap is only taken over, not refreshed
 		private void OnTMPPreRenderText(TMP_TextInfo textInfo)
 		{
 			if (textMeshHandler == null) { return; }
 
+			TakeOverMaterialChange();
 			textMeshHandler.OnTMPLayoutRegenerated(textInfo);
-
-			if (!AreBuffersSupported()) { return; }
-
-			// Same vertex count: only the data changed, so refresh in place. Reallocating would also re-roll the timing seeds
-			bool sameSize = bufferChacterData != null && bufferChacterData.IsValid() &&
-				extraInfoList != null && extraInfoList.Length == GetNumBufferElements();
-			if (!sameSize)
-			{
-				// Reallocate now, so the mesh TMP is about to upload never renders against the previous layout's buffer
-				RefreshBuffers();
-				if (TextMaterial != null)
-				{
-					CalculateData();
-					UpdateMaterial();
-				}
-			}
-
-			RefreshBuffersData(!sameSize);
-			RefreshBuffersDataInLayers(!sameSize);
+			RefreshTimingSeedsInLayers();
+			drawOrder.Refresh(textMeshHandler.tmpText, TextMaterial, textMeshHandler.PeekMeshCache(), true);
+			UpdatePerFrameRegistration();
 		}
-
-#if UNITY_EDITOR
-		private void OnEnableEditor()
-		{
-			SetPendingBufferRefreshing(true);
-		}
-#endif
 
 		private void Awake()
 		{
@@ -185,12 +121,30 @@ namespace AllIn1Assets.AllIn1TextShader
 			}
 		}
 
-		private void LateUpdate()
+		// In Play a text is only updated each frame while it needs a look TMP's relayouts can't give: a pending refresh, layers,
+		// Extrude (its angle can be animated, and the quads re-sort), or a rect it reads from its parent. Outside Play the editor updates every text
+		private void UpdatePerFrameRegistration()
 		{
-			if (Application.isPlaying)
+			if (!Application.isPlaying) { return; }
+
+			if (isActiveAndEnabled && NeedsPerFrameUpdate())
 			{
-				UpdateConfiguration();
+				TextToolkitUpdater.Register(this);
 			}
+			else
+			{
+				TextToolkitUpdater.Unregister(this);
+			}
+		}
+
+		private bool NeedsPerFrameUpdate()
+		{
+			if (pendingQuadDataRefresh || textLayeredComponent != null) { return true; }
+			if (textMeshHandler == null || textMeshHandler.tmpText == null) { return false; }
+
+			Rect rect = textMeshHandler.tmpText.rectTransform.rect;
+			bool res = rect.width <= 0f || rect.height <= 0f || textMeshHandler.NeedsBackQuads();
+			return res;
 		}
 
 #if UNITY_EDITOR
@@ -201,6 +155,12 @@ namespace AllIn1Assets.AllIn1TextShader
 
 			Init();
 
+			// Only when the component is added in the editor: Init also runs on every Awake and editor refresh, where an empty text is one a script fills later
+			if (textMeshHandler != null && textMeshHandler.GetNumCharacters() == 0)
+			{
+				textMeshHandler.SetText(DEFAULT_TEXT);
+			}
+
 			// The object's own scene, not the active one: preview scene objects (the material inspector preview) must not dirty the user's scene
 			if (!EditorSceneManager.IsPreviewScene(gameObject.scene))
 			{
@@ -209,16 +169,17 @@ namespace AllIn1Assets.AllIn1TextShader
 		}
 #endif
 
-		public void SetPendingBufferRefreshing(bool value)
+		public void SetPendingQuadDataRefresh(bool value)
 		{
-			this.pendingBufferRefreshing = value;
+			this.pendingQuadDataRefresh = value;
+			UpdatePerFrameRegistration();
 		}
 
 		public override void InitMeshHandler()
 		{
-			int instanceID = gameObject.GetInstanceID();
+			int instanceID = TextObjectKey.Of(gameObject);
 			textMeshHandler = TextMeshHandlerRegistry.GetOrCreateTextMeshHandler(instanceID, textComponent);
-			textMeshHandler.stampVertexIndices = true;
+			textMeshHandler.quadDataWriter = this;
 
 			// Layers register first so the write below reaches them too
 			if(textLayeredComponent != null)
@@ -253,170 +214,144 @@ namespace AllIn1Assets.AllIn1TextShader
 			InitMeshHandler();
 			SubscribeToTMPRegeneration();
 
-			if (!AreBuffersSupported())
+			if (!AreEffectsSupported())
 			{
 				UsePlainSubShader();
 			}
 
-			RefreshBuffers();
+			EnsureCanvasChannels();
 
-			if(textMeshHandler.GetNumCharacters() == 0)
+			// TMP marks every text it wakes for a layout before it draws, and that layout's callback writes the quad data, so a new text
+			// is not relaid out here. Only one already laid out (the component added to a drawn text) or with layers is, once, on its first
+			// update. Outside Play the editor always refreshes
+			bool layoutComing = Application.isPlaying && textComponent.havePropertiesChanged && textLayeredComponent == null;
+			if (layoutComing)
 			{
-				textMeshHandler.SetText(DEFAULT_TEXT);
+				ApplyChangesToMaterial(TextMaterial);
+			}
+			else
+			{
+				SetPendingQuadDataRefresh(true);
+			}
+		}
+
+		// Relays the text out now, which writes and uploads its quad data through TMP's callback
+		public void RefreshQuadData()
+		{
+			if (textMeshHandler == null || textMeshHandler.tmpText == null) { return; }
+
+			EnsureCanvasChannels();
+			ApplyChangesToMaterial(TextMaterial);
+			if (textLayeredComponent != null)
+			{
+				textLayeredComponent.UpdateMaterials();
 			}
 
-			this.pendingBufferRefreshing = true; 
+			// TMP's relayout callback writes and uploads the data; a snapshot taken without it still has to be sent
+			if (!textMeshHandler.RebuildCache())
+			{
+				textMeshHandler.WriteChanges();
+			}
+			pendingQuadDataRefresh = false;
 		}
 
-		// Indexed by vertex ID in the shader, so it spans TMP's whole vertex array, unused capacity included
-		private int GetNumBufferElements()
-		{
-			TMP_TextInfo textInfo = textMeshHandler.tmpText.textInfo;
-			if (textInfo == null || textInfo.meshInfo == null || textInfo.meshInfo.Length == 0) { return 0; }
-
-			Vector3[] vertices = textInfo.meshInfo[0].vertices;
-			int res = vertices != null ? vertices.Length : 0;
-			return res;
-		}
-
+		[System.Obsolete("The per letter data moved from compute buffers to the mesh. Use RefreshQuadData.")]
 		public void RefreshBuffers()
 		{
-			AllIn1Logger.Log(TAG, "RefreshBuffer()"); 
-
-			ReleaseBuffers();
-
-			int numBufferElements = GetNumBufferElements();
-			if (IsValidText() && numBufferElements > 0 && AreBuffersSupported())
-			{
-				float[] previousSeeds = this.timingSeeds;
-
-				this.extraInfoList = new ExtraInfo[numBufferElements];
-				this.timingSeeds = new float[numBufferElements];
-
-				preservedSeedCount = 0;
-				if (previousSeeds != null)
-				{
-					preservedSeedCount = Mathf.Min(previousSeeds.Length, numBufferElements);
-					System.Array.Copy(previousSeeds, this.timingSeeds, preservedSeedCount);
-				}
-
-				bufferChacterData = new ComputeBuffer(numBufferElements, ExtraInfo.GetSize());
-				timingSeedsBuffer = new ComputeBuffer(numBufferElements, sizeof(float));
-
-				RefreshLayersBuffers(numBufferElements);
-			}
+			RefreshQuadData();
 		}
 
-		private void RefreshLayersBuffers(int numBufferElements)
+		[System.Obsolete("The per letter data moved from compute buffers to the mesh. Use RefreshQuadData.")]
+		public void RefreshBuffersData(bool updateTimingSeed)
 		{
-			if(textLayeredComponent != null)
-			{
-				textLayeredComponent.RefreshBuffers(numBufferElements);
-			}
+			RefreshQuadData();
 		}
 
-		private void ReleaseLayersBuffers()
+		[System.Obsolete("The per letter data moved from compute buffers to the mesh. Use RefreshQuadData.")]
+		public void UpdateMaterial()
 		{
-			if (textLayeredComponent != null)
-			{
-				textLayeredComponent.ReleaseBuffers();
-			}
+			RefreshQuadData();
 		}
 
+		[System.Obsolete("Use SetPendingQuadDataRefresh.")]
+		public void SetPendingBufferRefreshing(bool value)
+		{
+			SetPendingQuadDataRefresh(value);
+		}
+
+		[System.Obsolete("There are no compute buffers to release any more.")]
 		public void ReleaseBuffers()
 		{
-			if(bufferChacterData != null)
-			{
-				bufferChacterData.Release();
-				bufferChacterData = null;
-			}
-
-			if(timingSeedsBuffer != null)
-			{
-				timingSeedsBuffer.Release();
-				timingSeedsBuffer = null;
-			}
-
-			ReleaseLayersBuffers();
 		}
 
-		public void UpdateConfiguration(bool forceRefreshBuffer = false)
+		// Nothing here runs per letter: a relayout already wrote the quad data. Only a swap TMP did not relay out for, a rect it did not see change,
+		// and Extrude toggled or turned are caught. In Play only texts that need it are called (UpdatePerFrameRegistration)
+		public void UpdateConfiguration(bool forceRefresh = false)
 		{
-			if (textMeshHandler == null)			{ return; }
-			if (textMeshHandler.tmpText == null)	{ return; }
-			if (!IsValidText())						{ return; }
-			if (TextMaterial == null)				{ return; }
-
-			// Before this frame writes any per text data, so it lands on this text's own material
-			ClaimMaterial();
-			if (textLayeredComponent != null)
+			if (textMeshHandler == null || textMeshHandler.tmpText == null || !IsValidText() || TextMaterial == null)
 			{
-				textLayeredComponent.ClaimMaterials();
+				// Nothing drawn yet: the relayout that gives the text its letters writes their quad data
+				pendingQuadDataRefresh = false;
+				UpdatePerFrameRegistration();
+				return;
 			}
 
-			/*This code handles the font change*/
-			if (lastMaterial == null)
-			{
-				lastMaterial = TextMaterial;
-			}
-
-			//TODO: Fix the string comparison
-			if (lastMaterial != TextMaterial && TextMaterial.shader.name == "AllIn1Text/AllIn1Text")
-			{
-				CopyMatchingPropertiesKeepingLightAngle(TextMaterial, lastMaterial);
-				lastMaterial = TextMaterial;
-				CheckAtlasFontReference();
-				RefreshFontAtlas();
-				forceRefreshBuffer = true;
-				needsRefreshFontReferences = true;
-			}
-			/**/
-
-			bool needsRefreshBuffer = forceRefreshBuffer || NeedsRefreshBuffers();
-			if (NeedsRebuildMeshCache() || pendingBufferRefreshing || textMeshHandler.BackQuadsOutOfDate())
-			{
-				textMeshHandler.RebuildCache();
-			}
+			forceRefresh |= TakeOverMaterialChange();
 
 			if (textLayeredComponent != null)
 			{
 				textLayeredComponent.RefreshLayerGraphics();
 			}
 
-			// The plain SubShader reads no per character data, so there is nothing to build or upload
-			if (!AreBuffersSupported())
+			if (forceRefresh || pendingQuadDataRefresh || textMeshHandler.BackQuadsOutOfDate() || RectChangedUnseen())
 			{
-				pendingBufferRefreshing = false;
-				return;
+				RefreshQuadData();
 			}
-
-			CalculateData();
-			bool updateTimingSeed = false;
-			if (needsRefreshBuffer || pendingBufferRefreshing)
-			{
-				RefreshBuffers();
-				updateTimingSeed = true;
-			}
-
-			// The per-character data only changes with the mesh, so a still text skips the rebuild and the upload
-			bool outputChanged = textMeshHandler.OutputVersion != refreshedOutputVersion;
-			if (updateTimingSeed || pendingBufferRefreshing || outputChanged)
-			{
-				RefreshBuffersData(updateTimingSeed);
-				RefreshBuffersDataInLayers(updateTimingSeed);
-			}
-
-			UpdateMaterial();
 
 			// Catches Extrude being toggled or turned on a still text
-			drawOrder.Refresh(textMeshHandler.tmpText, TextMaterial, textMeshHandler.GetMeshCache(), false);
+			drawOrder.Refresh(textMeshHandler.tmpText, TextMaterial, textMeshHandler.PeekMeshCache(), false);
 
-			pendingBufferRefreshing = false;
+			UpdatePerFrameRegistration();
 		}
 
+		// True when the text was given another material since the last look: only a font change carries the previous look over, since the text
+		// was given its new font's material. A material picked on purpose (a preset, a swap from code) keeps its own values, and a saved one is never written
+		private bool TakeOverMaterialChange()
+		{
+			Material mat = TextMaterial;
+			if (mat == null) { return false; }
+
+			if (lastMaterial == null)
+			{
+				lastMaterial = mat;
+			}
+
+			//TODO: Fix the string comparison
+			if (lastMaterial == mat || mat.shader.name != "AllIn1Text/AllIn1Text") { return false; }
+
+			if (WasMadeForAnotherFont(lastMaterial) && !IsSavedMaterial(mat))
+			{
+				CopyMatchingPropertiesKeepingLightAngle(mat, lastMaterial);
+			}
+			lastMaterial = mat;
+			CheckAtlasFontReference();
+			RefreshFontAtlas();
+			ApplyChangesToMaterial(mat);
+			needsRefreshFontReferences = true;
+			return true;
+		}
+
+		// TMP relays a text out when its own rect changes, but not when the parent rect it falls back to does, nor (every Unity version) on a pivot change alone
+		private bool RectChangedUnseen()
+		{
+			Rect rect = textMeshHandler.tmpText.rectTransform.rect;
+			bool res = rect != writtenRect || ((rect.width <= 0f || rect.height <= 0f) && GetRectSize() != writtenRectSize);
+			return res;
+		}
+
+		// rect.size, not sizeDelta: with stretched anchors sizeDelta is only the offset from the parent. A text with no size of its own reads its parent's
 		private Vector2 GetRectSize()
 		{
-			//rect.size, not sizeDelta: with stretched anchors sizeDelta is only the offset from the parent
 			Vector2 res = textMeshHandler.tmpText.rectTransform.rect.size;
 			if (res.x <= 0f || res.y <= 0f)
 			{
@@ -430,66 +365,25 @@ namespace AllIn1Assets.AllIn1TextShader
 			return res;
 		}
 
-		private void CalculateData()
+		// The quad data rides on uv2, uv3, the normal and the tangent, which a canvas only hands to the shader when asked
+		private void EnsureCanvasChannels()
 		{
-			Vector2 rectSize = GetRectSize();
-			this.rectSizeVec4 = new Vector4(rectSize.x, rectSize.y, 0f, 0f);
+			if (!(textComponent is TextMeshProUGUI)) { return; }
 
-			// UGUI batches every canvas, nested ones too, in its root canvas's space. Without one (3D TMP, the material preview) the mesh is already in rect space
-			Canvas canvas = textMeshHandler.tmpText.canvas;
-			if (canvas != null) { canvas = canvas.rootCanvas; }
-			if (canvas != null)
-			{
-				this.canvasToRect = textMeshHandler.tmpText.rectTransform.worldToLocalMatrix * canvas.transform.localToWorldMatrix;
-				this.rectToCanvas = canvas.transform.worldToLocalMatrix * textMeshHandler.tmpText.rectTransform.localToWorldMatrix;
-			}
-			else
-			{
-				this.canvasToRect = Matrix4x4.identity;
-				this.rectToCanvas = Matrix4x4.identity;
-			}
+			Canvas canvas = textComponent.canvas;
+			if (canvas == null) { return; }
 
-			//The pivot sets where the rect sits in its own local space, so the corner is only -size/2 for a centered pivot
-			Vector2 pivot = textMeshHandler.tmpText.rectTransform.pivot;
-			this.bottomLeftRectVec4 = new Vector4(-rectSize.x * pivot.x, -rectSize.y * pivot.y, 0f, 1f);
+			AddCanvasChannels(canvas);
+			AddCanvasChannels(canvas.rootCanvas);
 		}
 
-		private bool NeedsRebuildMeshCache()
+		private static void AddCanvasChannels(Canvas canvas)
 		{
-			bool res = extraInfoList == null || extraInfoList.Length != GetNumBufferElements();
-
-			return res;
-		}
-
-		private bool NeedsRefreshBuffers()
-		{
-			bool res = NeedsRefreshBuffer(bufferChacterData) || NeedsRefreshBuffer(timingSeedsBuffer);
-			return res;
-		}
-
-		private bool NeedsRefreshBuffer(ComputeBuffer computeBufferToCheck)
-		{
-			bool res = false;
-
-			if (computeBufferToCheck == null ||
-				!computeBufferToCheck.IsValid())
+			if ((canvas.additionalShaderChannels & QUAD_DATA_CHANNELS) != QUAD_DATA_CHANNELS)
 			{
-				res = true;
+				canvas.additionalShaderChannels |= QUAD_DATA_CHANNELS;
 			}
-			else
-			{
-				bool bufferSizeMissmatch = false;
-				if (computeBufferToCheck != null)
-				{
-					bufferSizeMissmatch = computeBufferToCheck.count != GetNumBufferElements();
-				}
-
-				res = res || bufferSizeMissmatch;
-				res = res || extraInfoList == null;
-			}
-
-			return res;
-		} 
+		}
 
 		private bool IsValidText()
 		{
@@ -497,134 +391,119 @@ namespace AllIn1Assets.AllIn1TextShader
 			return res;
 		}
 
-		private Vector4 CalculateUVCornersInAtlas(float margin, float atlasWidth, float atlasHeight, GlyphRect glyphRect)
+		// TMP's own glyph scale: a 3D text that is not orthographic is laid out at a tenth of its font size
+		private float GetEmSize()
 		{
-			Vector4 res = Vector4.zero;
-
-			float minUVx = (float)(glyphRect.x - margin) / atlasWidth;
-			float maxUVx = (float)(glyphRect.x + glyphRect.width + margin) / atlasWidth;
-			float minUVy = (float)(glyphRect.y - margin) / atlasHeight;
-			float maxUVy = (float)(glyphRect.y + glyphRect.height + margin) / atlasHeight;
-
-			res = new Vector4(minUVx, maxUVx, minUVy, maxUVy);
-
+			TMP_Text tmpText = textMeshHandler.tmpText;
+			float res = tmpText.fontSize * textMeshHandler.GetFontAsset().faceInfo.scale * (tmpText.isOrthographic ? 1f : 0.1f);
 			return res;
 		}
 
-		private void RefreshBuffersDataInLayers(bool updateTimingSeed)
+		private void EnsureSeedCapacity(int vertexCount)
 		{
-			if(textLayeredComponent != null)
+			if (timingSeeds.Length != vertexCount)
 			{
-				textLayeredComponent.RefreshBuffersDataInLayers(updateTimingSeed);
+				// Seeds carried over, so growing the text does not restart time based effects on the letters already there; a 0 is a slot no glyph has used
+				System.Array.Resize(ref timingSeeds, vertexCount);
+			}
+			if (ownedVertices.Length != vertexCount)
+			{
+				ownedVertices = new byte[vertexCount];
 			}
 		}
 
-		public float GetTimingSeedByVertexIndex(int vertexIndex)
+		// The text shader reads this data; TMP's own shaders read uv1 as face texture mapping and the normals for lighting, so a text given
+		// one of theirs is left as TMP made it. The shader is cached, since its name is a new string on every read
+		private bool UsesTextShader()
 		{
-			return timingSeeds[vertexIndex];
+			Material mat = TextMaterial;
+			if (mat == null) { return false; }
+
+			Shader shader = mat.shader;
+			if (shader != checkedShader)
+			{
+				checkedShader = shader;
+				checkedShaderIsText = shader != null && shader.name.StartsWith("AllIn1Text/");
+			}
+			return checkedShaderIsText;
 		}
 
-		public void RefreshBuffersData(bool updateTimingSeed)
+		private Shader checkedShader;
+		private bool checkedShaderIsText;
+
+		// IQuadDataWriter: called by the handler with every finished mesh, so the data always matches the drawn positions
+		public bool WriteQuadData(QuadDataTarget target, TMP_TextInfo textInfo)
 		{
-			if (bufferChacterData == null || !bufferChacterData.IsValid() || extraInfoList == null) { return; }
+			if (textInfo == null || textInfo.characterInfo == null || !UsesTextShader() || !target.Fits()) { return false; }
 
-			MeshCache meshCache = textMeshHandler.GetMeshCache();
+			// Placed positions, so the shader's quad sizes, axes and centers match what TMP renders
+			Vector3[] vertices = target.vertices;
+			TMP_Text tmpText = textMeshHandler.tmpText;
 
-			if(meshCache.subMeshes == null) { return; }
-			if(meshCache.subMeshes.Length == 0) { return; }
-			if(meshCache.subMeshes[0].outputVerts.Length == 0) { return; }
-
-			TMP_TextInfo textInfo = textMeshHandler.tmpText.textInfo;
-			if (textInfo == null || textInfo.characterInfo == null) { return; }
-
-			// Placed positions, so the shader's per-character centers match what TMP renders
-			Vector3[] vertices = meshCache.subMeshes[0].outputVerts;
-
-			TMP_FontAsset font = textMeshHandler.GetFontAsset();
-			bool hasExtraPadding = textMeshHandler.HasExtraPadding();
-
-			int atlasHeight = font.atlasHeight;
-			int atlasWidth = font.atlasWidth;
-
-			// Must match the padding TMP used to expand the mesh geometry, not font.atlasPadding, or glyphs render thinner than TMP.
-			float securityMargin = ShaderUtilities.GetPadding(TextMaterial, hasExtraPadding, false);
-			// Clamp rect must stay inside the glyph's own SDF block (glyphRect + atlasPadding); texels past it belong to other glyphs. 1 texel guard for bilinear.
-			float atlasPadding = font.atlasPadding - 1.0f;
-
-			// Entries no glyph writes this pass (decoration quads, spare capacity, a longer earlier text) must not keep stale data
-			System.Array.Clear(extraInfoList, 0, extraInfoList.Length);
-			if (ownedVertices.Length < timingSeeds.Length)
+			writtenRect = tmpText.rectTransform.rect;
+			writtenRectSize = GetRectSize();
+			Vector2 pivot = tmpText.rectTransform.pivot;
+			QuadTextValues text = new QuadTextValues
 			{
-				ownedVertices = new bool[timingSeeds.Length];
-			}
-			System.Array.Clear(ownedVertices, 0, ownedVertices.Length);
+				rectSize = writtenRectSize,
+				// The pivot sets where the rect sits in its own local space, so the corner is only -size/2 for a centered pivot
+				bottomLeft = new Vector2(-writtenRectSize.x * pivot.x, -writtenRectSize.y * pivot.y),
+				emSize = GetEmSize(),
+				extraPadding = textMeshHandler.HasExtraPadding() ? 1 : 0,
+			};
 
-			// TMP's own character list: rich text tags never reach it, and vertexIndex says where each visible glyph's quad sits
+			EnsureSeedCapacity(vertices.Length);
+			int quadCount = GatherQuads(target, textInfo);
+			WriteGatheredQuads(target, quadCount, ref text);
+			return true;
+		}
+
+		// TMP's own character list, which only managed code can read: rich text tags never reach it, and vertexIndex says where each visible glyph's quad sits
+		private int GatherQuads(QuadDataTarget target, TMP_TextInfo textInfo)
+		{
+			int vertexCount = target.vertices.Length;
+			TextDecorationBuilder decorations = textMeshHandler.decorations;
+			// A glyph and its back copy each, plus every decoration slice and its copy
+			int capacity = (textInfo.characterCount + decorations.SliceCount) * 2;
+			if (quadInputs.Length < capacity)
+			{
+				quadInputs = new QuadInput[capacity];
+			}
+
+			int count = 0;
 			int numCharacters = textInfo.characterCount;
 			for (int i = 0; i < numCharacters; i++)
 			{
-				TMP_CharacterInfo characterInfo = textInfo.characterInfo[i];
+				ref TMP_CharacterInfo characterInfo = ref textInfo.characterInfo[i];
 				if (!characterInfo.isVisible) { continue; }
 				// Sprites and glyphs from other font assets (fallbacks, bold typefaces) render through TMP sub meshes with their own material
 				if (characterInfo.materialReferenceIndex != 0) { continue; }
 				if (characterInfo.textElement == null) { continue; }
 
-				int bottomLeftIndex		= characterInfo.vertexIndex;
-				int bottomRightIndex	= bottomLeftIndex + 3;
-				if (bottomRightIndex >= vertices.Length || bottomRightIndex >= extraInfoList.Length) { continue; }
+				int bottomLeftIndex = characterInfo.vertexIndex;
+				if (bottomLeftIndex + 3 >= vertexCount) { continue; }
 
 				GlyphRect glyphRect = characterInfo.textElement.glyph.glyphRect;
 
-				float minUVx = (float)(glyphRect.x - securityMargin) / atlasWidth;
-				float maxUVx = (float)(glyphRect.x + glyphRect.width + securityMargin) / atlasWidth;
-				float minUVy = (float)(glyphRect.y - securityMargin) / atlasHeight;
-				float maxUVy = (float)(glyphRect.y + glyphRect.height + securityMargin) / atlasHeight;
-
-				Vector4 uvCorners = new Vector4(minUVx, maxUVx, minUVy, maxUVy);
-
-				Vector4 uvCornersInAtlas = CalculateUVCornersInAtlas(atlasPadding, atlasWidth, atlasHeight, glyphRect);
-
 				// A seed of 0 marks a slot no glyph has used yet
-				bool rollSeed = (updateTimingSeed && bottomRightIndex >= preservedSeedCount) || timingSeeds[bottomLeftIndex] == 0f;
-				float timingSeed = rollSeed ? Random.Range(0f, 100f) : timingSeeds[bottomLeftIndex];
+				float timingSeed = timingSeeds[bottomLeftIndex] == 0f ? Random.Range(0f, 100f) : timingSeeds[bottomLeftIndex];
 
-				float aspectRatio = (float)glyphRect.height / glyphRect.width;
-				WriteQuadExtraInfo(vertices, bottomLeftIndex, uvCorners, uvCornersInAtlas, aspectRatio, EXTRA_INFO_KIND_GLYPH, timingSeed);
-
-				WriteBackQuadExtraInfo(meshCache, vertices, bottomLeftIndex, uvCorners, uvCornersInAtlas, aspectRatio, EXTRA_INFO_KIND_GLYPH, timingSeed);
+				AddQuad(ref count, bottomLeftIndex, glyphRect, TextQuadData.KIND_GLYPH, timingSeed);
+				AddBackQuad(ref count, target, bottomLeftIndex, glyphRect, TextQuadData.KIND_GLYPH, timingSeed);
 			}
 
-			RefreshDecorationBuffersData(vertices, atlasWidth, atlasHeight, securityMargin, atlasPadding);
-
-			for (int i = 0; i < timingSeeds.Length; i++)
-			{
-				if (!ownedVertices[i])
-				{
-					timingSeeds[i] = 0f;
-				}
-			}
-
-			bufferChacterData.SetData(extraInfoList);
-			timingSeedsBuffer.SetData(timingSeeds);
-
-			refreshedOutputVersion = textMeshHandler.OutputVersion;
-
-			drawOrder.Refresh(textMeshHandler.tmpText, TextMaterial, meshCache, true);
+			GatherDecorationQuads(ref count, target);
+			return count;
 		}
 
 		// Slices sample the '_' glyph: lines its middle column along the whole cell, marks one point inside it, so neighbouring slices meet without a seam
-		private void RefreshDecorationBuffersData(Vector3[] vertices, int atlasWidth, int atlasHeight, float securityMargin, float atlasPadding)
+		private void GatherDecorationQuads(ref int count, QuadDataTarget target)
 		{
 			TextDecorationBuilder decorations = textMeshHandler.decorations;
 			if (!decorations.HasUnderscore || decorations.SliceCount == 0) { return; }
 
 			GlyphRect rect = decorations.UnderscoreRect;
-			float centerU = (rect.x + rect.width * 0.5f) / atlasWidth;
-			float centerV = (rect.y + rect.height * 0.5f) / atlasHeight;
-			Vector4 lineUVCorners = new Vector4(centerU, centerU, (rect.y - securityMargin) / atlasHeight, (rect.y + rect.height + securityMargin) / atlasHeight);
-			Vector4 markUVCorners = new Vector4(centerU, centerU, centerV, centerV);
-			Vector4 uvCornersInAtlas = CalculateUVCornersInAtlas(atlasPadding, atlasWidth, atlasHeight, rect);
-			float aspectRatio = (float)rect.height / rect.width;
+			int vertexCount = target.vertices.Length;
 
 			for (int r = 0; r < decorations.RunCount; r++)
 			{
@@ -638,116 +517,111 @@ namespace AllIn1Assets.AllIn1TextShader
 				for (int s = run.firstSlice; s < run.firstSlice + run.sliceCount; s++)
 				{
 					TextDecorationSlice slice = decorations.slices[s];
-					if (slice.firstVertex + 3 >= vertices.Length || slice.firstVertex + 3 >= extraInfoList.Length) { continue; }
+					if (slice.firstVertex + 3 >= vertexCount) { continue; }
 
-					bool isMark = slice.kind == TextDecorationKind.HIGHLIGHT;
-					Vector4 uvCorners = isMark ? markUVCorners : lineUVCorners;
-					float kind = isMark ? EXTRA_INFO_KIND_MARK : EXTRA_INFO_KIND_LINE;
-
-					WriteQuadExtraInfo(vertices, slice.firstVertex, uvCorners, uvCornersInAtlas, aspectRatio, kind, runSeed);
-					WriteBackQuadExtraInfo(textMeshHandler.GetMeshCache(), vertices, slice.firstVertex, uvCorners, uvCornersInAtlas, aspectRatio, kind, runSeed);
+					int kind = slice.kind == TextDecorationKind.HIGHLIGHT ? TextQuadData.KIND_MARK : TextQuadData.KIND_LINE;
+					AddQuad(ref count, slice.firstVertex, rect, kind, runSeed);
+					AddBackQuad(ref count, target, slice.firstVertex, rect, kind, runSeed);
 				}
 			}
 		}
 
 		// The back copy reads the same glyph with the same seed, so time based effects move both as one
-		private void WriteBackQuadExtraInfo(MeshCache meshCache, Vector3[] vertices, int sourceIndex, Vector4 uvCorners, Vector4 uvCornersInAtlas, float aspectRatio, float kind, float timingSeed)
+		private void AddBackQuad(ref int count, QuadDataTarget target, int sourceIndex, GlyphRect glyphRect, int kind, float timingSeed)
 		{
-			if (meshCache.backVertexCount == 0 || sourceIndex >= meshCache.backVertexCount) { return; }
+			if (target.backVertexCount == 0 || sourceIndex >= target.backVertexCount) { return; }
 
-			int backIndex = meshCache.backFirstVertex + sourceIndex;
-			if (backIndex + 3 >= vertices.Length || backIndex + 3 >= extraInfoList.Length) { return; }
+			int backIndex = target.backFirstVertex + sourceIndex;
+			if (backIndex + 3 >= target.vertices.Length) { return; }
 
-			WriteQuadExtraInfo(vertices, backIndex, uvCorners, uvCornersInAtlas, aspectRatio, kind + EXTRA_INFO_KIND_BACK_OFFSET, timingSeed);
+			AddQuad(ref count, backIndex, glyphRect, kind + TextQuadData.KIND_BACK_OFFSET, timingSeed);
 		}
 
-		private void WriteQuadExtraInfo(Vector3[] vertices, int bottomLeftIndex, Vector4 uvCorners, Vector4 uvCornersInAtlas, float aspectRatio, float kind, float timingSeed)
+		private void AddQuad(ref int count, int bottomLeftIndex, GlyphRect glyphRect, int kind, float timingSeed)
 		{
-			Vector3 bottomLeftRS = vertices[bottomLeftIndex];
-			Vector3 topLeftRS = vertices[bottomLeftIndex + 1];
-			Vector3 topRightRS = vertices[bottomLeftIndex + 2];
-			Vector3 bottomRightRS = vertices[bottomLeftIndex + 3];
-
-			// xy: edge lengths so the size survives rotation, zw: the glyph's right axis so the shader grows the quad along its own axes
-			Vector3 rightEdge = bottomRightRS - bottomLeftRS;
-			float quadWidth = rightEdge.magnitude;
-			float quadHeight = (topLeftRS - bottomLeftRS).magnitude;
-			Vector2 glyphRight = quadWidth > 0.00001f ? new Vector2(rightEdge.x / quadWidth, rightEdge.y / quadWidth) : Vector2.right;
-			Vector4 diagonalVector = new Vector4(quadWidth, quadHeight, glyphRight.x, glyphRight.y);
-
-			// w tells the shader what the quad is, see EXTRA_INFO_KIND_*
-			Vector3 characterCenterXYZ = (bottomLeftRS + topRightRS) * 0.5f;
-			Vector4 characterCenter = new Vector4(characterCenterXYZ.x, characterCenterXYZ.y, characterCenterXYZ.z, kind);
-
-			for (int vertexIndex = 0; vertexIndex < 4; vertexIndex++)
+			if (count == quadInputs.Length)
 			{
-				int extraInfoIndex = bottomLeftIndex + vertexIndex;
+				System.Array.Resize(ref quadInputs, count * 2 + 8);
+			}
 
-				ExtraInfo extraInfo = extraInfoList[extraInfoIndex];
-				extraInfo.uvCorners = uvCorners;
-				extraInfo.uvCornersInAtlas = uvCornersInAtlas;
-				extraInfo.characterCenter = characterCenter;
-				extraInfo.aspectRatio = aspectRatio;
-				extraInfo.diagonalVector = diagonalVector;
-				extraInfo.uvNormalized = QUAD_CORNERS_UV[vertexIndex];
+			quadInputs[count++] = new QuadInput
+			{
+				bottomLeftIndex = bottomLeftIndex,
+				kind = kind,
+				timingSeed = timingSeed,
+				glyphX = glyphRect.x,
+				glyphY = glyphRect.y,
+				glyphWidth = glyphRect.width,
+				glyphHeight = glyphRect.height,
+			};
+		}
 
-				timingSeeds[extraInfoIndex] = timingSeed;
-				ownedVertices[extraInfoIndex] = true;
+		// Every index was checked while gathering and every array against the vertex count (QuadDataTarget.Fits, EnsureSeedCapacity)
+		private unsafe void WriteGatheredQuads(QuadDataTarget target, int quadCount, ref QuadTextValues text)
+		{
+			int vertexCount = target.vertices.Length;
 
-				extraInfoList[extraInfoIndex] = extraInfo;
+			fixed (QuadInput* quads = quadInputs)
+			fixed (Vector3* vertices = target.vertices)
+			fixed (Vector2* uvs2 = target.uvs2)
+			fixed (Vector4* uvChannel2 = target.uvChannel2)
+			fixed (Vector4* uvChannel3 = target.uvChannel3)
+			fixed (Vector3* normals = target.normals)
+			fixed (Vector4* tangents = target.tangents)
+			fixed (Color32* colors = target.colors)
+			fixed (float* seeds = timingSeeds)
+			fixed (byte* owned = ownedVertices)
+			{
+				TextQuadData.WriteQuads(quads, quadCount, ref text, vertexCount, vertices, uvs2, uvChannel2, uvChannel3, normals, tangents, colors, seeds, owned);
 			}
 		}
 
-		public ExtraInfo GetExtraInfoByCharacterIndex(int characterIndex)
+		private void RefreshTimingSeedsInLayers()
 		{
-			return extraInfoList[characterIndex];
+			if (textLayeredComponent != null)
+			{
+				textLayeredComponent.RefreshTimingSeedsInLayers(false);
+			}
 		}
 
-		public void UpdateMaterial()
-		{
-			ApplyChangesToMaterial(TextMaterial);
-
-			Material maskCopy = GetMaskCopyMaterial();
-			if (maskCopy != null)
-			{
-				ApplyChangesToMaterial(maskCopy);
-			}
-
-			ApplyTimingSeedsBuffer();
-
-			if(textLayeredComponent != null)
-			{
-				textLayeredComponent.UpdateMaterials();
-				textLayeredComponent.ApplyTimingSeedsBuffers();
-			}
-		} 
-
+		// The look's font values (atlas size and padding) the shader reads; a saved material is only written outside Play, so its file never changes in Play
 		public void ApplyChangesToMaterial(Material mat)
 		{
+			if (mat == null || textMeshHandler == null) { return; }
+#if UNITY_EDITOR
+			if (Application.isPlaying && UnityEditor.EditorUtility.IsPersistent(mat)) { return; }
+#endif
 			TMP_FontAsset font = textMeshHandler.GetFontAsset();
-			// TMP's own glyph scale: a 3D text that is not orthographic is laid out at a tenth of its font size
-			TMP_Text tmpText = textMeshHandler.tmpText;
-			float emSize = tmpText.fontSize * font.faceInfo.scale * (tmpText.isOrthographic ? 1f : 0.1f);
-
-			mat.SetFloat(PROP_ID_TEXTURE_WIDTH, font.atlasWidth);
-			mat.SetFloat(PROP_ID_TEXTURE_HEIGHT, font.atlasHeight);
-			mat.SetFloat(PROP_ID_ATLAS_PADDING, font.atlasPadding);
-
-			mat.SetMatrix(PROP_ID_MATRIX_CANVAS_TO_RECT, canvasToRect);
-			mat.SetMatrix(PROP_ID_MATRIX_RECT_TO_CANVAS, rectToCanvas);
-			mat.SetVector(PROP_ID_RECT_SIZE, rectSizeVec4);
-			mat.SetVector(PROP_ID_BOTTOM_LEFT_RECT, bottomLeftRectVec4);
-			mat.SetFloat(PROP_ID_EM_SIZE, emSize);
-
-			mat.SetFloat(PROP_ID_SCALE_X, 1.0f);
-			mat.SetFloat(PROP_ID_SCALE_Y, 1.0f);
-
-			mat.SetBuffer(PROP_ID_EXTRA_INFO_BUFFER, bufferChacterData);
+			SetFloatIfDifferent(mat, PROP_ID_TEXTURE_WIDTH, font.atlasWidth);
+			SetFloatIfDifferent(mat, PROP_ID_TEXTURE_HEIGHT, font.atlasHeight);
+			SetFloatIfDifferent(mat, PROP_ID_ATLAS_PADDING, font.atlasPadding);
+			SetFloatIfDifferent(mat, PROP_ID_SCALE_X, 1f);
+			SetFloatIfDifferent(mat, PROP_ID_SCALE_Y, 1f);
 		}
 
-		public override void ApplyTimingSeedsBuffer()
+		private static void SetFloatIfDifferent(Material mat, int propertyID, float value)
 		{
-			SetTimingSeedsBuffer(timingSeedsBuffer);
+			if (mat.HasProperty(propertyID) && mat.GetFloat(propertyID) != value)
+			{
+				mat.SetFloat(propertyID, value);
+			}
+		}
+
+		// The previous material was set up for another font's atlas, so the text's font changed since
+		private bool WasMadeForAnotherFont(Material previous)
+		{
+			Texture previousAtlas = previous.HasProperty(PROP_ID_FONT_ATLAS) ? previous.GetTexture(PROP_ID_FONT_ATLAS) : null;
+			bool res = previousAtlas != null && previousAtlas != textMeshHandler.GetFontAsset().atlasTexture;
+			return res;
+		}
+
+		private static bool IsSavedMaterial(Material mat)
+		{
+#if UNITY_EDITOR
+			return UnityEditor.AssetDatabase.Contains(mat);
+#else
+			return false;
+#endif
 		}
 
 		public bool IsFontAtlasSet()
@@ -790,7 +664,7 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		public void Dispose()
 		{
-			ReleaseBuffers();
+			StopWritingQuadData();
 		}
 
 		public void CheckAtlasFontReference()
@@ -802,11 +676,6 @@ namespace AllIn1Assets.AllIn1TextShader
 				TMP_FontAsset font = textMeshHandler.GetFontAsset();
 				SetFontAtlas(font.atlasTexture);
 			}
-		}
-
-		public ComputeBuffer GetTimingSeedsBuffer()
-		{
-			return timingSeedsBuffer;
 		}
 
 		public void InitMaterial(Material mat)

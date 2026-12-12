@@ -113,7 +113,7 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		private string GetSessionKey()
 		{
-			return STR_SESSION_KEY_EDITING + warp.GetInstanceID();
+			return STR_SESSION_KEY_EDITING + TextObjectKey.Of(warp);
 		}
 
 		private void SetEditing(bool value)

@@ -396,12 +396,6 @@ namespace AllIn1Assets.AllIn1TextShader
 
 			res.a = res.a < fontAlpha ? res.a : fontAlpha;
 
-			// The shader raises vertex alpha to the fourth power, while a mark's alpha is an opacity TMP renders linearly
-			if (kind == TextDecorationKind.HIGHLIGHT)
-			{
-				res.a = (byte)Mathf.RoundToInt(Mathf.Pow(res.a / 255f, 0.25f) * 255f);
-			}
-
 			return res;
 		}
 

@@ -355,6 +355,11 @@ namespace AllIn1Assets.AllIn1TextShader
 					matPropertyBlurredAtlas.textureValue = blurredAtlasTex;
 				}
 			}
+			else if (!anyBlurredAtlasEffectEnabled && matPropertyBlurredAtlas.textureValue != null)
+			{
+				// No effect reads it: the reference alone would load the whole texture with the font in a build
+				matPropertyBlurredAtlas.textureValue = null;
+			}
 		}
 
 		private void ApplyMaterialPreset(Material targetMat, BlendingMode previousPresset, BlendingMode newPreset)
@@ -378,6 +383,7 @@ namespace AllIn1Assets.AllIn1TextShader
 					{
 						AbstractMaterialInfo matInfo = inspectorReferences.targetMatInfos[matIdx];
 						AllIn13DEffectConfig.DisableEffectToggle(effectConfig, inspectorReferences, matInfo);
+						AllIn13DEffectConfig.SetOptionKeywords(effectConfig, matInfo, false);
 					}
 				}
 			}
@@ -402,6 +408,7 @@ namespace AllIn1Assets.AllIn1TextShader
 						string effectID = newPreset.defaultEnabledEffects[i];
 						AllIn13DEffectConfig effectConfig = currentPropertiesConfig.FindEffectConfigByID(effectID);
 						AllIn13DEffectConfig.EnableEffectToggle(effectConfig, inspectorReferences, matInfo);
+						AllIn13DEffectConfig.SetOptionKeywords(effectConfig, matInfo, true);
 					}
 				}
 			}

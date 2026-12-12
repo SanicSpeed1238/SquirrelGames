@@ -18,6 +18,9 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		public static Texture CreateBlurredAtlas(string dstFolder, string fontAtlasName, string blurredFontAtlasName, Texture2D atlasFontTexture, bool uniquePath = false)
 		{
+			//A font atlas is 0 by 0 while TMP imports it, and empty dynamic fonts too: nothing to blur yet
+			if (atlasFontTexture == null || atlasFontTexture.width == 0 || atlasFontTexture.height == 0) { return null; }
+
 			Texture2D originalAtlasCopy = new Texture2D(atlasFontTexture.width, atlasFontTexture.height, TextureFormat.Alpha8, 1, false);
 			Graphics.CopyTexture(atlasFontTexture, originalAtlasCopy);
 
@@ -28,7 +31,72 @@ namespace AllIn1Assets.AllIn1TextShader
 				blurredAtlas, FilterMode.Bilinear, TextureImporterType.SingleChannel, TextureWrapMode.Repeat, false, generateUniqueAssetPath: uniquePath,
 				importerUserData: GetBlurredAtlasStamp(atlasFontTexture) ?? string.Empty);
 
+			// No mipmaps, like the font atlas it is read beside (TMP builds those without): its mips only blurred small text's outlines and
+			// shadows a little more than large text's, and cost a third more memory
+			TextureImporter importer = res != null ? AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(res)) as TextureImporter : null;
+			if (importer != null && importer.mipmapEnabled)
+			{
+				importer.mipmapEnabled = false;
+				importer.SaveAndReimport();
+			}
+
 			return res;
+		}
+
+		// Only Bevel, Outline and Drop Shadow read the blurred atlas (AllIn1TextConstants.EFFECTS_BLURRED_ATLAS). A material that references it
+		// without one of them still loads the whole texture with its font, plain text included, in every build
+		public static bool UsesBlurredAtlas(Material material)
+		{
+			bool res = material != null
+				&& (material.IsKeywordEnabled("_BEVEL_ON") || material.IsKeywordEnabled("_OUTLINE_ON") || material.IsKeywordEnabled("_DROP_SHADOW_ON"));
+			return res;
+		}
+
+		// The text's look or any of its layers' looks
+		public static bool AnyLookUsesBlurredAtlas(TextMaterialConfiguratorMaster master)
+		{
+			bool res = UsesBlurredAtlas(master.TextMaterial);
+
+			TextLayeredComponent layered = master.textLayeredComponent;
+			if (layered != null && layered.slaveLayers != null)
+			{
+				for (int i = 0; !res && i < layered.slaveLayers.Count; i++)
+				{
+					TextLayerSlave layer = layered.slaveLayers[i];
+					res = layer != null && layer.IsValid && UsesBlurredAtlas(layer.materialConfiguratorSlave.TextMaterial);
+				}
+			}
+
+			return res;
+		}
+
+		// Each look decides on its own, the text's and every layer's, so a plain layer under an outlined text (or the other way round) stays right
+		public static void AssignBlurredAtlasWhereUsed(TextMaterialConfiguratorMaster master, Texture blurredAtlasTex)
+		{
+			AssignBlurredAtlasIfUsed(master.TextMaterial, blurredAtlasTex);
+
+			TextLayeredComponent layered = master.textLayeredComponent;
+			if (layered == null || layered.slaveLayers == null) { return; }
+
+			for (int i = 0; i < layered.slaveLayers.Count; i++)
+			{
+				TextLayerSlave layer = layered.slaveLayers[i];
+				if (layer != null && layer.IsValid)
+				{
+					AssignBlurredAtlasIfUsed(layer.materialConfiguratorSlave.TextMaterial, blurredAtlasTex);
+				}
+			}
+		}
+
+		private static void AssignBlurredAtlasIfUsed(Material material, Texture blurredAtlasTex)
+		{
+			if (material == null || !material.HasProperty(AllIn1TextConstants.MAT_PROP_BLURRED_ATLAS)) { return; }
+
+			Texture wanted = UsesBlurredAtlas(material) ? blurredAtlasTex : null;
+			if (material.GetTexture(AllIn1TextConstants.MAT_PROP_BLURRED_ATLAS) != wanted)
+			{
+				material.SetTexture(AllIn1TextConstants.MAT_PROP_BLURRED_ATLAS, wanted);
+			}
 		}
 
 		//The blurred atlas fontAtlas needs as it is now: current if it was made from the same font, else the one named after the atlas.
@@ -170,6 +238,11 @@ namespace AllIn1Assets.AllIn1TextShader
 
 			TMP_FontAsset tmpFontAsset = tmpText.font;
 			Font font = field.GetValue(tmpFontAsset) as Font;
+			// uGUI 2.0 (Unity 6) no longer saves that reference, only the font's GUID, so it is empty until TMP's own inspector fills it
+			if (font == null)
+			{
+				font = LoadSourceFont(GetSourceFontGUID(tmpFontAsset));
+			}
 			if (font == null)
 			{
 				EditorUtility.DisplayDialog("Create Font Atlas", $"{tmpFontAsset.name} has no Source Font File, so there is no font to build a new atlas from. Assign one in the font asset's Generation Settings and try again.", "Ok");
@@ -187,6 +260,63 @@ namespace AllIn1Assets.AllIn1TextShader
 			}
 
 			TMP_FontAsset res = CreateStaticFontAsset(font, newFontAssetPath);
+			return res;
+		}
+
+		// The GUID of the font file a font asset was made from, which TMP saves in every version (Font Asset Creator and CreateFontAsset alike)
+		public static string GetSourceFontGUID(TMP_FontAsset fontAsset)
+		{
+			if (fontAsset == null) { return string.Empty; }
+
+			FieldInfo field = typeof(TMP_FontAsset).GetField("m_SourceFontFileGUID", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+			string res = field != null ? field.GetValue(fontAsset) as string : null;
+			return res ?? string.Empty;
+		}
+
+		private static Font LoadSourceFont(string sourceFontGUID)
+		{
+			if (string.IsNullOrEmpty(sourceFontGUID)) { return null; }
+
+			string path = AssetDatabase.GUIDToAssetPath(sourceFontGUID);
+			Font res = string.IsNullOrEmpty(path) ? null : AssetDatabase.LoadAssetAtPath<Font>(path);
+			return res;
+		}
+
+		// A font asset made from that font file, preferring one set up for the toolkit, then one in the toolkit's own folder, then the plainest name
+		// ("LithosPro-Black" before "LithosPro-Black 1"). Every font asset is loaded to read its GUID, so this runs on a click, never per repaint
+		public static TMP_FontAsset FindFontAssetMadeFrom(string sourceFontGUID, bool optimalOnly)
+		{
+			if (string.IsNullOrEmpty(sourceFontGUID)) { return null; }
+
+			AllIn1TextShaderConfig pluginConfig = PluginRegistry.GetPluginByID<AllIn1TextShaderConfig>(PluginID.ALLIN1_TEXT_SHADER);
+			string preferredFolder = pluginConfig != null ? pluginConfig.UserTMPFontAssetsFolderPath + "/" : null;
+			string legacyPreferredFolder = pluginConfig != null ? pluginConfig.LegacyUserTMPFontAssetsFolderPath + "/" : null;
+
+			TMP_FontAsset res = null;
+			int resRank = int.MaxValue;
+			string resPath = null;
+
+			string[] guids = AssetDatabase.FindAssets("t:TMP_FontAsset");
+			for (int i = 0; i < guids.Length; i++)
+			{
+				string path = AssetDatabase.GUIDToAssetPath(guids[i]);
+				TMP_FontAsset candidate = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(path);
+				if (candidate == null || GetSourceFontGUID(candidate) != sourceFontGUID) { continue; }
+
+				bool optimal = IsFontAssetOptimallyConfigured(candidate);
+				if (optimalOnly && !optimal) { continue; }
+
+				bool inPreferredFolder = preferredFolder != null && (path.StartsWith(preferredFolder) || path.StartsWith(legacyPreferredFolder));
+				int rank = (optimal ? 0 : 2) + (inPreferredFolder ? 0 : 1);
+				bool isBetter = rank < resRank || (rank == resRank && (path.Length < resPath.Length || (path.Length == resPath.Length && string.CompareOrdinal(path, resPath) < 0)));
+				if (isBetter)
+				{
+					res = candidate;
+					resRank = rank;
+					resPath = path;
+				}
+			}
+
 			return res;
 		}
 

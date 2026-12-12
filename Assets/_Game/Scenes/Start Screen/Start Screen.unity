@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 6abe918ee1229b34f8557fc2a5a39825, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -119,670 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!21 &121535494
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: AllIn1Text/AllIn1Text
-  m_Shader: {fileID: 4800000, guid: b0ad53c5f3e24db4eab28b6c1e05acbb, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _BEVEL_ON
-  - _COLORRAMPSTAGE_BEFOREEFFECTS
-  - _COLOR_GRADIENT_ON
-  - _DROP_SHADOW_ON
-  - _EXTRUDE_ON
-  - _GRADIENTBLENDINGMODE_MULTIPLY
-  - _INNERGLOWBLENDING_ADDITIVE
-  - _LIGHTBLENDING_ADDITIVE
-  - _OUTER_GLOW_ON
-  - _OUTLINE01POSITION_OUTSIDE
-  - _OUTLINE01SMOOTHNESSMODE_CLASSIC
-  - _OUTLINE02POSITION_OUTSIDE
-  - _OUTLINE02SMOOTHNESSMODE_CLASSIC
-  - _OUTLINE03POSITION_INSIDE
-  - _OUTLINE03SMOOTHNESSMODE_CLASSIC
-  - _OUTLINE_02_ON
-  - _OUTLINE_ON
-  - _SHADOWBLENDING_MULTIPLY
-  - _SHINE_ON
-  - _SPECULAR_ON
-  m_InvalidKeywords:
-  - _BEVELLIGHTSOURCE_MATERIAL
-  - _BEVELSTYLE_CLASSIC
-  - _BLENDINGMODE_NONE
-  - _COLORRAMPLIGHTINGSTAGE_BEFORELIGHTING
-  - _DISTORTIONMOVEMENTTYPE_CONTINUOUS
-  - _EXTRUDELIGHTSOURCE_MATERIAL
-  - _GRADIENTSCOPE_CHARACTER
-  - _LEDSBACKGROUND_ENABLED
-  - _LEDSGRID_TEXT
-  - _OUTLINEPOSITION_INSIDE
-  - _OUTLINESMOOTHNESSMODE_CLASSIC
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _BlurredAtlas:
-        m_Texture: {fileID: 2800000, guid: d11190039b751214fab9c26e3629659c, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorGradientNoiseTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorGradientTex:
-        m_Texture: {fileID: 2800000, guid: e14d1b2fa72a26741a8c724ada91abce, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorRampTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DistortTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: -6545280549801093518, guid: 2019a905f43362a4eaf513b1d4902018, type: 2}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _NormalMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OverlayTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ReflectionsMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ShineMask:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AdvancedConfigurationEnabled: 0
-    - _AlphaCutoffOn: 0
-    - _AlphaCutoffValue: 0.25
-    - _AtlasPadding: 20
-    - _BevelAffectOutlines: 0
-    - _BevelEnabled: 1
-    - _BevelLightSource: 0
-    - _BevelSize: 9
-    - _BevelStyle: 0
-    - _BlendDst: 10
-    - _BlendSrc: 1
-    - _BlendingMode: 0
-    - _Brightness: 0
-    - _CharacterExtraMargin: 0
-    - _ColorGradientNoiseCutoff: 0
-    - _ColorGradientNoiseOn: 0
-    - _ColorGradientNoiseSmoothness: 1
-    - _ColorGradientNoiseXSpeed: 1
-    - _ColorGradientNoiseYSpeed: 1
-    - _ColorGradientOn: 1
-    - _ColorGradingMidPoint: 0.5
-    - _ColorGradingOn: 0
-    - _ColorIntensity: 1.1791751
-    - _ColorMask: 15
-    - _ColorRampBlend: 1
-    - _ColorRampLuminosity: 0
-    - _ColorRampOn: 0
-    - _ColorRampScrollSpeed: 0
-    - _ColorRampStage: 0
-    - _ColorRampTiling: 1
-    - _Contrast: 1
-    - _ContrastBrightnessOn: 0
-    - _CullMode: 0
-    - _CullingMode: 0
-    - _CustomFaceDilate: 0
-    - _CustomOutlineSoftness: 0
-    - _DistortAmount: 0.5
-    - _DistortXSpeed: 0.1
-    - _DistortYSpeed: 0.1
-    - _Distortion: 0
-    - _DistortionFrequency: 4
-    - _DistortionMovementType: 0
-    - _DropShadow02On: 0
-    - _DropShadow02_OffsetX: 3
-    - _DropShadow02_OffsetY: 0
-    - _DropShadow02_Size: 0.5
-    - _DropShadow02_Smoothness: 0
-    - _DropShadowOn: 1
-    - _DropShadowsOffsetX: 0
-    - _DropShadowsOffsetY: -27.060356
-    - _DropShadowsSize: 0.65611744
-    - _DropShadowsSmoothness: 0.6
-    - _ExtrudeAngle: 270
-    - _ExtrudeDepth: 16.652527
-    - _ExtrudeDepthShade: 0.5
-    - _ExtrudeLetterTint: 0
-    - _ExtrudeLightAngle: 300
-    - _ExtrudeLightElevation: 90
-    - _ExtrudeLightSmoothness: 1
-    - _ExtrudeLightSource: 0
-    - _ExtrudeOn: 1
-    - _ExtrudeOutlineWidth: 0
-    - _FadeAmount: 0
-    - _FadeBurnOn: 0
-    - _FadeBurnWidth: 0.01
-    - _FadeOn: 0
-    - _FadePower: 1
-    - _FadeTransition: 0.2
-    - _Flicker: 0
-    - _FlickerAlpha: 0
-    - _FlickerFreq: 0.2
-    - _FlickerPercent: 0.05
-    - _FontPropertiesEnabled: 0
-    - _Glitch: 0
-    - _GlitchAmount: 10
-    - _GlitchSize: 0.5
-    - _GlitchSpeed: 10
-    - _GradientAngle: 90
-    - _GradientBlend: 1
-    - _GradientBlendingMode: 1
-    - _GradientOrigin: 0
-    - _GradientScope: 1
-    - _GradientSize: 1
-    - _GradientSpeed: 0
-    - _Greyscale: 0
-    - _GreyscaleBlend: 1
-    - _GreyscaleLuminosity: 0
-    - _HandDrawn: 0
-    - _HandDrawnAmount: 0.2
-    - _HandDrawnBlend: 1
-    - _HandDrawnNumSteps: 5
-    - _HandDrawnSpeed: 5
-    - _Hologram: 0
-    - _HologramAccentFrequency: 2
-    - _HologramAccentGlow: 0.6
-    - _HologramAccentSpeed: 1
-    - _HologramAccentWidth: 0.3
-    - _HologramBaseAlpha: 0.1
-    - _HologramFrequency: 4
-    - _HologramLineGlow: 0.35
-    - _HologramLineSmoothness: 2
-    - _HologramLineWidth: 0.45
-    - _HologramRotation: 0
-    - _HologramScrollSpeed: 2
-    - _HologramTint: 0.75
-    - _HueBrightness: 1
-    - _HueSaturation: 1
-    - _HueShift: 0
-    - _HueShiftEnabled: 0
-    - _InnerAlpha: 1
-    - _InnerGlowAtten: 1
-    - _InnerGlowBlending: 0
-    - _InnerGlowOn: 0
-    - _InnerGlowSize: 0.2
-    - _InnerGlowSmoothness: 0.8
-    - _LedOn: 0
-    - _LedSize: 0.5
-    - _LedsColorTransition: 0
-    - _LedsEdgeDimming: 0.25
-    - _LedsGrid: 0
-    - _LedsIntensity: 2
-    - _LedsRoundness: 1
-    - _LedsSoftness: 0.1
-    - _LedsVariation: 0.15
-    - _LightAngle: 120
-    - _LightBlending: 1
-    - _LightCutoff: 0.5
-    - _LightElevation: 35
-    - _LightIntensity: 1.4
-    - _LightSmoothness: 0.75
-    - _NormalFaceAtten: 1
-    - _NormalMapOn: 0
-    - _NormalOutlineAtten: 1
-    - _NormalStrength: 1
-    - _NumLeds: 64
-    - _OuterGlowAttenuation: 1
-    - _OuterGlowOn: 1
-    - _OuterGlowSize: 0.9
-    - _OuterGlowSmoothness: 0.8
-    - _Outline01Position: 1
-    - _Outline01Smoothness: 0
-    - _Outline01SmoothnessMode: 0
-    - _Outline01Width: 0.62
-    - _Outline02On: 1
-    - _Outline02Position: 1
-    - _Outline02Smoothness: 0
-    - _Outline02SmoothnessMode: 0
-    - _Outline02Width: 0.36
-    - _Outline03On: 0
-    - _Outline03Position: 0
-    - _Outline03Smoothness: 0
-    - _Outline03SmoothnessMode: 0
-    - _Outline03Width: 0.182
-    - _OutlineOn: 1
-    - _OverlayBlend: 1
-    - _OverlayGlow: 1
-    - _OverlayTextureOn: 0
-    - _OverlayTextureScrollXSpeed: 0.25
-    - _OverlayTextureScrollYSpeed: 0.25
-    - _Pixelate: 0
-    - _PixelateSize: 32
-    - _Posterize: 0
-    - _PosterizeGamma: 0.75
-    - _PosterizeNumColors: 8
-    - _ReflectionsAtten: 0.5
-    - _ReflectionsOn: 0
-    - _RenderPreset: 1
-    - _RoundWave: 0
-    - _RoundWaveSpeed: 2
-    - _RoundWaveStrength: 0.7
-    - _ShadowBlending: 0
-    - _ShadowCutoff: 0
-    - _ShadowSmoothness: 0.6
-    - _ShakeBlend: 1
-    - _ShakeSpeedMult: 1
-    - _Shine: 1
-    - _ShineGlow: 3
-    - _ShineLocation: 51.99949
-    - _ShinePathLength: 4
-    - _ShineRotate: 0
-    - _ShineSpeed: 1.4
-    - _ShineWidth: 0.09
-    - _Shininess: 1.4
-    - _SpecularCutoff: 0.2
-    - _SpecularIntensity: 1.8
-    - _SpecularOn: 1
-    - _SpecularSmoothness: 0.6
-    - _Stencil: 0
-    - _StencilComp: 8
-    - _StencilOp: 0
-    - _StencilReadMask: 255
-    - _StencilWriteMask: 255
-    - _TextureHeight: 2048
-    - _TextureWidth: 2048
-    - _Twist: 0
-    - _TwistStretchX: 1
-    - _TwistStretchY: 1
-    - _TwistUvAmount: 1
-    - _TwistUvPosX: 0.5
-    - _TwistUvPosY: 0.5
-    - _TwistUvRadius: 0.75
-    - _VertexShakeOn: 0
-    - _Warp: 0
-    - _WarpScale: 0.5
-    - _WarpSpeed: 8
-    - _WarpStrength: 0.025
-    - _Wave: 0
-    - _WaveAmount: 7
-    - _WaveSpeed: 10
-    - _WaveStrength: 7.5
-    - _WaveX: 0
-    - _WaveY: 0.5
-    - _WeightBold: 0.75
-    - _WeightNormal: 0
-    - _Wind: 0
-    - _WindAnchor: 0
-    - _WindBendAmount: 15
-    - _WindGustStrength: 0.5
-    - _WindLean: 0
-    - _WindRandomness: 0.15
-    - _WindSpeed: 0.5
-    - _WindWaveFrequency: 0.4
-    - _ZTestMode: 4
-    - _ZWrite: 0
-    m_Colors:
-    - _ColorGradingDark: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorGradingLight: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorGradingMiddle: {r: 1, g: 1, b: 1, a: 1}
-    - _DropShadow02_Color: {r: 0, g: 0, b: 0, a: 1}
-    - _DropShadowColor: {r: 0, g: 0, b: 0, a: 0.55}
-    - _ExtrudeColor: {r: 0.039215688, g: 0.2901961, b: 0.078431375, a: 1}
-    - _ExtrudeLightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ExtrudeOutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ExtrudeShadowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
-    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
-    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
-    - _HologramColor: {r: 1.25, g: 2.8, b: 6.8, a: 1}
-    - _InnerGlowColor: {r: 0, g: 1, b: 0, a: 0.5}
-    - _LedsColor01: {r: 1, g: 1, b: 1, a: 1}
-    - _LedsColor02: {r: 0, g: 1, b: 0, a: 1}
-    - _LightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _OuterGlowColor: {r: 0.49019608, g: 1, b: 0.41568628, a: 0.7}
-    - _Outline01Color: {r: 0.10980392, g: 0.039215688, b: 0.07058824, a: 1}
-    - _Outline02Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Outline03Color: {r: 0, g: 0, b: 0, a: 1}
-    - _OverlayColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0.51960784, g: 0.64509803, b: 0.5392157, a: 1}
-    - _ShakeMaxDisplacement: {r: 0.1, g: 0.1, b: 0.1, a: 0}
-    - _ShakeSpeed: {r: 41, g: 49, b: 45, a: 0}
-    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
-    - bottomLeftRect: {r: -161.25, g: -50.5582, b: 0, a: 1}
-    - rectSize: {r: 322.5, g: 229.81, b: 0, a: 0}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
---- !u!1 &323814907
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 323814908}
-  - component: {fileID: 323814914}
-  - component: {fileID: 323814913}
-  - component: {fileID: 323814912}
-  - component: {fileID: 323814911}
-  - component: {fileID: 323814910}
-  - component: {fileID: 323814915}
-  m_Layer: 0
-  m_Name: Num3
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &323814908
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 323814907}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1197783679}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 87.13, y: 188.6}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &323814910
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 323814907}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: becbdb39cb8d97348b134b843c546df6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  effectCollection: {fileID: 11400000, guid: 910a1d11be841044ca2060b42688b520, type: 2}
-  easeFunctionCollectionLooped: {fileID: 11400000, guid: 46a516b1c0a26884d945dfbb91567b49, type: 2}
-  revealConfig: {fileID: 11400000, guid: f10793ebfb95ed448a52f518175ce9dc, type: 2}
-  loopedConfig: {fileID: 11400000, guid: 39b04219302b67b4793837eb00ca175e, type: 2}
-  hideConfigRuntime: {fileID: 11400000, guid: fe655226c759a58439b2e380f39d01bb, type: 2}
-  textComponent: {fileID: 323814913}
-  onStart: 1
-  useRevealAsHideConfig: 0
-  rawText: 3
-  hideConfigSelected: {fileID: 11400000, guid: fe655226c759a58439b2e380f39d01bb, type: 2}
-  lastShowTags: 0
-  showTags: 1
-  textLayeredComponent: {fileID: 0}
-  onRevealStartedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  onRevealCompletedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  onCharacterRevealStartedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  onHideStartedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  onHideCompletedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  revealConfigUnfolded: 1
-  loopedConfigUnfolded: 0
-  hideConfigUnfolded: 0
-  eventsUnfolded: 1
-  previewTime: 0
-  previewMode: 0
-  previewSliderValue: 0
---- !u!114 &323814911
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 323814907}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2466296a5fb7e414f882c631b2a01579, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  lastMaterial: {fileID: 2128555727}
-  needsRefreshFontReferences: 0
-  textComponent: {fileID: 323814913}
-  textLayeredComponent: {fileID: 0}
-  debugEnabled: 0
---- !u!114 &323814912
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 323814907}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 744ea19c89282b14a8e471e3d7bb7f59, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  textComponent: {fileID: 323814913}
-  materialConfigurator: {fileID: 323814911}
-  typewriter: {fileID: 323814910}
-  textLayered: {fileID: 0}
-  spline: {fileID: 323814915}
-  warp: {fileID: 0}
---- !u!114 &323814913
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 323814907}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: DONT
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
-  m_sharedMaterial: {fileID: 2128555727}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 2100000, guid: 9e4f796f3b30d2b4da990e1bc7baa70f, type: 2}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 220
-  m_fontSizeBase: 220
-  m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &323814914
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 323814907}
-  m_CullTransparentMesh: 1
---- !u!114 &323814915
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 323814907}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 295998fa5866f74428be10dceb0c06f4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.AllIn1TextSpline
-  points:
-  - position: {x: -557.8308, y: -35.442352}
-    tangentIn: {x: -185.38629, y: -61.29605}
-    tangentOut: {x: 185.38629, y: 61.29605}
-    tangentMode: 1
-  - position: {x: 0, y: 94.3}
-    tangentIn: {x: -200.08298, y: 1.0168915}
-    tangentOut: {x: 200.08298, y: -1.0168915}
-    tangentMode: 0
-  - position: {x: 642.667, y: -41.5437}
-    tangentIn: {x: -213.57129, y: 58.5412}
-    tangentOut: {x: 213.57129, y: -58.5412}
-    tangentMode: 1
-  closed: 0
-  curveResolution: 24
-  spacing: 1
-  autoFit: 0
-  baselineOffset: 0
-  clampEnds: 0
-  rotateWithCurve: 1
-  scrollMode: 0
-  scrollSpeed: 50
-  position: 0.5
-  enterExitEnabled: 0
-  visibleStart: 0
-  visibleEnd: 1
-  enterLength: 0.15
-  exitLength: 0.15
-  enterConfig: {fileID: 11400000, guid: bdc006de54e7ef147b69c32360ac737f, type: 2}
-  exitConfigSelected: {fileID: 11400000, guid: c4af4af79b03f7c408956513443d9b5b, type: 2}
-  useEnterAsExitConfig: 1
-  startHidden: 0
-  travelDirection: 0
-  travelDuration: 1
-  individualLetterTravel: 1
-  travelEase:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  driveTypewriter: 1
-  overrideTypewriterTiming: 1
-  onShowCompletedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  onHideCompletedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  selectedPointIndex: 2
-  splineUnfolded: 1
-  layoutUnfolded: 1
-  movementUnfolded: 1
-  enterExitUnfolded: 1
-  eventsUnfolded: 0
 --- !u!1 &377188127
 GameObject:
   m_ObjectHideFlags: 0
@@ -800,7 +136,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &377188128
 RectTransform:
   m_ObjectHideFlags: 0
@@ -858,339 +194,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 377188127}
   m_CullTransparentMesh: 1
---- !u!1 &458722479
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 458722480}
-  - component: {fileID: 458722482}
-  - component: {fileID: 458722481}
-  m_Layer: 0
-  m_Name: Glow
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &458722480
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 458722479}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2013099525}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 640, y: 640}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &458722481
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 458722479}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.49019608, g: 1, b: 0.41568628, a: 0.45}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: c4ffdf900c7da714993a1d77325d37c6, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &458722482
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 458722479}
-  m_CullTransparentMesh: 1
---- !u!1 &731615765
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 731615766}
-  - component: {fileID: 731615768}
-  - component: {fileID: 731615767}
-  m_Layer: 0
-  m_Name: Impact
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &731615766
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 731615765}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1314172627}
-  m_Father: {fileID: 1779296851}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &731615767
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 731615765}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f577086cdf9bf8349b245ce574d3a977, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  main:
-    duration: 0.5
-    looping: 0
-    prewarm: 0
-    startDelay: 0
-    startLifetime:
-      min: 0.6
-      max: 0.75
-    travelDistance:
-      min: 0
-      max: 0
-    startSpeed:
-      min: 750
-      max: 1050
-    startSize:
-      min: 120
-      max: 170
-    startRotation:
-      min: 0
-      max: 0
-    startColor:
-      serializedVersion: 2
-      key0: {r: 0.92, g: 0.93, b: 0.85, a: 0.55}
-      key1: {r: 0.85, g: 0.82, b: 0.75, a: 0.55}
-      key2: {r: 0, g: 0, b: 0, a: 0}
-      key3: {r: 0, g: 0, b: 0, a: 0}
-      key4: {r: 0, g: 0, b: 0, a: 0}
-      key5: {r: 0, g: 0, b: 0, a: 0}
-      key6: {r: 0, g: 0, b: 0, a: 0}
-      key7: {r: 0, g: 0, b: 0, a: 0}
-      ctime0: 0
-      ctime1: 65535
-      ctime2: 0
-      ctime3: 0
-      ctime4: 0
-      ctime5: 0
-      ctime6: 0
-      ctime7: 0
-      atime0: 0
-      atime1: 65535
-      atime2: 0
-      atime3: 0
-      atime4: 0
-      atime5: 0
-      atime6: 0
-      atime7: 0
-      m_Mode: 0
-      m_ColorSpace: -1
-      m_NumColorKeys: 2
-      m_NumAlphaKeys: 2
-    simulationSpace: 0
-    simulationSpeed: 1
-    maxParticles: 40
-    seed: 0
-  textLink:
-    text: {fileID: 1819562706}
-    playOn: 2
-    stopOn: 0
-    clearOnStop: 0
-  emission:
-    enabled: 1
-    rateOverTime: 0
-    bursts:
-    - time: 0
-      count:
-        min: 6
-        max: 8
-      cycles: 1
-      interval: 0.1
-    perLetter: 0
-    perLetterCount:
-      min: 4
-      max: 6
-    perParentParticle: 0
-    perParentCount:
-      min: 1
-      max: 1
-  shape:
-    shape: 6
-    radius: 50
-    boxSize: {x: 200, y: 100}
-    edgeOnly: 0
-    offset: {x: 0, y: 0}
-    revealedLettersOnly: 1
-    direction: 2
-    angle: 10
-    spread: 12
-  forces:
-    enabled: 1
-    gravity: {x: 0, y: 25}
-    drag: 5
-    turbulence: 0
-    turbulenceFrequency: 1
-    sway: 0
-    swayFrequency: 1
-  sizeOverLifetime:
-    enabled: 1
-    size:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0.35
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 137
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 0.4
-        value: 1.05
-        inSlope: 0.9499999
-        outSlope: 0.9499999
-        tangentMode: 137
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 1
-        value: 1.3
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 137
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-  colorOverLifetime:
-    enabled: 1
-    color:
-      serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 1}
-      key1: {r: 1, g: 1, b: 1, a: 0.3}
-      key2: {r: 0, g: 0, b: 0, a: 0}
-      key3: {r: 0, g: 0, b: 0, a: 0}
-      key4: {r: 0, g: 0, b: 0, a: 0}
-      key5: {r: 0, g: 0, b: 0, a: 0}
-      key6: {r: 0, g: 0, b: 0, a: 0}
-      key7: {r: 0, g: 0, b: 0, a: 0}
-      ctime0: 0
-      ctime1: 65535
-      ctime2: 0
-      ctime3: 0
-      ctime4: 0
-      ctime5: 0
-      ctime6: 0
-      ctime7: 0
-      atime0: 0
-      atime1: 32768
-      atime2: 65535
-      atime3: 0
-      atime4: 0
-      atime5: 0
-      atime6: 0
-      atime7: 0
-      m_Mode: 0
-      m_ColorSpace: -1
-      m_NumColorKeys: 2
-      m_NumAlphaKeys: 3
-  rotationOverLifetime:
-    enabled: 1
-    speed:
-      min: -40
-      max: 40
-    flutter: 0
-    flutterSpeed: 0.4
-  flicker:
-    enabled: 0
-    amount: 0.35
-    speed: 20
-  textureSheet:
-    enabled: 0
-    tilesX: 1
-    tilesY: 1
-    mode: 0
-    fps: 20
-    cycles: 1
-  lifePreset:
-    enabled: 0
-    preset: {fileID: 0}
-  rendererModule:
-    drawOrder: 1
-    texture: {fileID: 2800000, guid: 25af3da2fbcb4a78b57555e9a0ab1b0a, type: 3}
-    blend: 1
-    intensity: 1
-    aspect: 0
-    pivot: {x: 0, y: 0}
-    alignToVelocity: 0
-    velocityStretch: 0
-    randomFlipX: 0
-    randomFlipY: 0
-  particleShader: {fileID: 4800000, guid: eb628796f0e1aff44aac48df5fafb622, type: 3}
---- !u!222 &731615768
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 731615765}
-  m_CullTransparentMesh: 1
 --- !u!1 &868083446
 GameObject:
   m_ObjectHideFlags: 0
@@ -1220,6 +223,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 931751568}
   - {fileID: 1197783679}
   - {fileID: 1011540162}
   m_Father: {fileID: 2067205306}
@@ -1241,6 +245,192 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 648e5a389aba888458067035693db875, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mainMenuSceneName: Main Menu
+  transitionEffect: {fileID: 11400000, guid: f02657fe2004b3044b771f60e4e73152, type: 2}
+--- !u!1 &931751567
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 931751568}
+  - component: {fileID: 931751571}
+  - component: {fileID: 931751570}
+  - component: {fileID: 931751569}
+  m_Layer: 5
+  m_Name: White
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &931751568
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 931751567}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 868083447}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &931751569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 931751567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0390bd8b8ffd640b34fe25065ff1df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::DG.Tweening.DOTweenAnimation
+  updateType: 0
+  isSpeedBased: 0
+  hasOnStart: 0
+  hasOnPlay: 0
+  hasOnUpdate: 0
+  hasOnStepComplete: 0
+  hasOnComplete: 0
+  hasOnTweenCreated: 0
+  hasOnRewind: 0
+  onStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onPlay:
+    m_PersistentCalls:
+      m_Calls: []
+  onUpdate:
+    m_PersistentCalls:
+      m_Calls: []
+  onStepComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onTweenCreated:
+    m_PersistentCalls:
+      m_Calls: []
+  onRewind:
+    m_PersistentCalls:
+      m_Calls: []
+  targetIsSelf: 1
+  targetGO: {fileID: 0}
+  tweenTargetIsTargetGO: 1
+  delay: 4.3
+  duration: 0.2
+  easeType: 1
+  easeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  loopType: 0
+  loops: 1
+  id: 
+  isRelative: 0
+  isFrom: 0
+  isIndependentUpdate: 0
+  autoKill: 1
+  autoGenerate: 1
+  isActive: 1
+  isValid: 1
+  target: {fileID: 931751570}
+  animationType: 6
+  targetType: 3
+  forcedTargetType: 0
+  autoPlay: 1
+  useTargetAsV3: 0
+  endValueFloat: 0
+  endValueV3: {x: 0, y: 0, z: 0}
+  endValueV2: {x: 0, y: 0}
+  endValueColor: {r: 1, g: 1, b: 1, a: 0}
+  endValueString: 
+  endValueRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  endValueTransform: {fileID: 0}
+  optionalBool0: 0
+  optionalBool1: 0
+  optionalFloat0: 0
+  optionalInt0: 0
+  optionalRotationMode: 0
+  optionalScrambleMode: 0
+  optionalShakeRandomnessMode: 0
+  optionalString: 
+--- !u!114 &931751570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 931751567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &931751571
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 931751567}
+  m_CullTransparentMesh: 1
 --- !u!1 &1011540161
 GameObject:
   m_ObjectHideFlags: 0
@@ -1252,13 +442,17 @@ GameObject:
   - component: {fileID: 1011540162}
   - component: {fileID: 1011540165}
   - component: {fileID: 1011540163}
+  - component: {fileID: 1011540166}
+  - component: {fileID: 1011540170}
+  - component: {fileID: 1011540169}
+  - component: {fileID: 1011540168}
   m_Layer: 5
   m_Name: Start
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1011540162
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1268,14 +462,14 @@ RectTransform:
   m_GameObject: {fileID: 1011540161}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 868083447}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -300}
+  m_AnchoredPosition: {x: 0, y: -375}
   m_SizeDelta: {x: 650, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1011540163
@@ -1301,7 +495,7 @@ MonoBehaviour:
   m_text: PRESS START
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: c0d42847adf4d7f4283229bb6fb74222, type: 2}
+  m_sharedMaterial: {fileID: 1786328516}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1335,7 +529,7 @@ MonoBehaviour:
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: -5
+  m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 25
   m_lineSpacing: 0
@@ -1378,6 +572,257 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1011540161}
   m_CullTransparentMesh: 1
+--- !u!114 &1011540166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011540161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0390bd8b8ffd640b34fe25065ff1df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::DG.Tweening.DOTweenAnimation
+  updateType: 0
+  isSpeedBased: 0
+  hasOnStart: 0
+  hasOnPlay: 0
+  hasOnUpdate: 0
+  hasOnStepComplete: 0
+  hasOnComplete: 0
+  hasOnTweenCreated: 0
+  hasOnRewind: 0
+  onStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onPlay:
+    m_PersistentCalls:
+      m_Calls: []
+  onUpdate:
+    m_PersistentCalls:
+      m_Calls: []
+  onStepComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onTweenCreated:
+    m_PersistentCalls:
+      m_Calls: []
+  onRewind:
+    m_PersistentCalls:
+      m_Calls: []
+  targetIsSelf: 1
+  targetGO: {fileID: 0}
+  tweenTargetIsTargetGO: 1
+  delay: 6
+  duration: 1
+  easeType: 24
+  easeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  loopType: 0
+  loops: 1
+  id: 
+  isRelative: 0
+  isFrom: 0
+  isIndependentUpdate: 0
+  autoKill: 1
+  autoGenerate: 1
+  isActive: 1
+  isValid: 1
+  target: {fileID: 1011540162}
+  animationType: 5
+  targetType: 11
+  forcedTargetType: 0
+  autoPlay: 1
+  useTargetAsV3: 0
+  endValueFloat: 1
+  endValueV3: {x: 0, y: 0, z: 0}
+  endValueV2: {x: 0, y: 0}
+  endValueColor: {r: 1, g: 1, b: 1, a: 1}
+  endValueString: 
+  endValueRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  endValueTransform: {fileID: 0}
+  optionalBool0: 1
+  optionalBool1: 0
+  optionalFloat0: 0
+  optionalInt0: 0
+  optionalRotationMode: 0
+  optionalScrambleMode: 0
+  optionalShakeRandomnessMode: 0
+  optionalString: 
+--- !u!114 &1011540168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011540161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2466296a5fb7e414f882c631b2a01579, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.TextMaterialConfiguratorMaster
+  lastMaterial: {fileID: 1786328516}
+  needsRefreshFontReferences: 0
+  textComponent: {fileID: 1011540163}
+  textLayeredComponent: {fileID: 0}
+  debugEnabled: 0
+--- !u!114 &1011540169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011540161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 744ea19c89282b14a8e471e3d7bb7f59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.AllIn1TextShaderComponent
+  textComponent: {fileID: 1011540163}
+  materialConfigurator: {fileID: 1011540168}
+  typewriter: {fileID: 0}
+  textLayered: {fileID: 0}
+  spline: {fileID: 0}
+  warp: {fileID: 0}
+--- !u!114 &1011540170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011540161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0390bd8b8ffd640b34fe25065ff1df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::DG.Tweening.DOTweenAnimation
+  updateType: 0
+  isSpeedBased: 0
+  hasOnStart: 0
+  hasOnPlay: 0
+  hasOnUpdate: 0
+  hasOnStepComplete: 0
+  hasOnComplete: 0
+  hasOnTweenCreated: 0
+  hasOnRewind: 0
+  onStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onPlay:
+    m_PersistentCalls:
+      m_Calls: []
+  onUpdate:
+    m_PersistentCalls:
+      m_Calls: []
+  onStepComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onTweenCreated:
+    m_PersistentCalls:
+      m_Calls: []
+  onRewind:
+    m_PersistentCalls:
+      m_Calls: []
+  targetIsSelf: 1
+  targetGO: {fileID: 0}
+  tweenTargetIsTargetGO: 1
+  delay: 7
+  duration: 1
+  easeType: 4
+  easeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  loopType: 1
+  loops: -1
+  id: 
+  isRelative: 0
+  isFrom: 0
+  isIndependentUpdate: 0
+  autoKill: 1
+  autoGenerate: 1
+  isActive: 1
+  isValid: 1
+  target: {fileID: 1011540162}
+  animationType: 5
+  targetType: 11
+  forcedTargetType: 0
+  autoPlay: 1
+  useTargetAsV3: 0
+  endValueFloat: 1.2
+  endValueV3: {x: 0, y: 0, z: 0}
+  endValueV2: {x: 0, y: 0}
+  endValueColor: {r: 1, g: 1, b: 1, a: 1}
+  endValueString: 
+  endValueRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  endValueTransform: {fileID: 0}
+  optionalBool0: 1
+  optionalBool1: 0
+  optionalFloat0: 0
+  optionalInt0: 0
+  optionalRotationMode: 0
+  optionalScrambleMode: 0
+  optionalShakeRandomnessMode: 0
+  optionalString: 
 --- !u!1 &1040499604
 GameObject:
   m_ObjectHideFlags: 0
@@ -1390,7 +835,7 @@ GameObject:
   - component: {fileID: 1040499607}
   - component: {fileID: 1040499606}
   m_Layer: 0
-  m_Name: Sparks Burst
+  m_Name: VFX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1447,18 +892,18 @@ MonoBehaviour:
       min: 0
       max: 0
     startSpeed:
-      min: 400
-      max: 700
+      min: 1000
+      max: 2000
     startSize:
-      min: 30
-      max: 50
+      min: 100
+      max: 100
     startRotation:
       min: 0
       max: 0
     startColor:
       serializedVersion: 2
-      key0: {r: 4.0052357, g: 4.0052357, b: 4.0052357, a: 1}
-      key1: {r: 4.0052357, g: 4.0052357, b: 4.0052357, a: 1}
+      key0: {r: 4.0052357, g: 4.0052357, b: 4.0052357, a: 0.19607843}
+      key1: {r: 4.0052357, g: 4.0052357, b: 4.0052357, a: 0.19607843}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -1481,13 +926,13 @@ MonoBehaviour:
       atime5: 0
       atime6: 0
       atime7: 0
-      m_Mode: 0
+      m_Mode: 1
       m_ColorSpace: 0
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     simulationSpace: 0
     simulationSpeed: 1
-    maxParticles: 120
+    maxParticles: 20
     seed: 0
   textLink:
     text: {fileID: 1819562706}
@@ -1500,8 +945,8 @@ MonoBehaviour:
     bursts:
     - time: 0
       count:
-        min: 30
-        max: 30
+        min: 20
+        max: 20
       cycles: 1
       interval: 0.1
     perLetter: 0
@@ -1513,15 +958,15 @@ MonoBehaviour:
       min: 1
       max: 1
   shape:
-    shape: 6
+    shape: 2
     radius: 50
-    boxSize: {x: 200, y: 100}
+    boxSize: {x: 1300, y: 100}
     edgeOnly: 0
-    offset: {x: 0, y: 0}
-    revealedLettersOnly: 1
+    offset: {x: 0, y: -300}
+    revealedLettersOnly: 0
     direction: 0
     angle: 90
-    spread: 150
+    spread: 180
   forces:
     enabled: 1
     gravity: {x: 0, y: -900}
@@ -1531,19 +976,19 @@ MonoBehaviour:
     sway: 0
     swayFrequency: 1
   sizeOverLifetime:
-    enabled: 0
+    enabled: 1
     size:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
         value: 0
-        inSlope: 0
-        outSlope: 0
+        inSlope: 15.999991
+        outSlope: 15.999991
         tangentMode: 0
         weightedMode: 0
         inWeight: 0
-        outWeight: 0
+        outWeight: 0.08333333
       - serializedVersion: 3
         time: 0.15
         value: 1
@@ -1556,11 +1001,11 @@ MonoBehaviour:
       - serializedVersion: 3
         time: 1
         value: 0
-        inSlope: 0
-        outSlope: 0
+        inSlope: -3.7142847
+        outSlope: -3.7142847
         tangentMode: 0
         weightedMode: 0
-        inWeight: 0
+        inWeight: 0.07843137
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
@@ -1598,12 +1043,12 @@ MonoBehaviour:
       m_NumColorKeys: 2
       m_NumAlphaKeys: 3
   rotationOverLifetime:
-    enabled: 0
+    enabled: 1
     speed:
-      min: -90
-      max: 90
+      min: 360
+      max: 360
     flutter: 0
-    flutterSpeed: 0.4
+    flutterSpeed: 1
   flicker:
     enabled: 0
     amount: 0.35
@@ -1620,7 +1065,7 @@ MonoBehaviour:
     preset: {fileID: 0}
   rendererModule:
     drawOrder: 0
-    texture: {fileID: 2800000, guid: 8f39657daaae4cfbb6ae6306efcc6f02, type: 3}
+    texture: {fileID: 2800000, guid: 40518e225de9c2946ab2162a57f99c00, type: 3}
     blend: 0
     intensity: 1
     aspect: 1
@@ -1667,10 +1112,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 377188128}
-  - {fileID: 1779296851}
-  - {fileID: 323814908}
-  - {fileID: 1632694666}
-  - {fileID: 1442557896}
   - {fileID: 1819562705}
   m_Father: {fileID: 868083447}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1679,1141 +1120,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &1235918364
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1235918367}
-  - component: {fileID: 1235918366}
-  - component: {fileID: 1235918365}
-  m_Layer: 0
-  m_Name: Glow3
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1235918365
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1235918364}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1750f224db9644fc902656fc9c0ac09f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fadeInDuration: 0.12
-  fadeOutDuration: 0.25
-  ease: 0
-  hiddenScale: {x: 0.4, y: 0.4, z: 1}
-  hiddenRotation: 0
---- !u!225 &1235918366
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1235918364}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
---- !u!224 &1235918367
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1235918364}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1321738593}
-  m_Father: {fileID: 1779296851}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &1314172626
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1314172627}
-  - component: {fileID: 1314172629}
-  - component: {fileID: 1314172628}
-  m_Layer: 0
-  m_Name: Shockwave Flash
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1314172627
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1314172626}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 731615766}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1314172628
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1314172626}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f577086cdf9bf8349b245ce574d3a977, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  main:
-    duration: 0.3
-    looping: 0
-    prewarm: 0
-    startDelay: 0
-    startLifetime:
-      min: 0.3
-      max: 0.3
-    travelDistance:
-      min: 0
-      max: 0
-    startSpeed:
-      min: 0
-      max: 0
-    startSize:
-      min: 75
-      max: 75
-    startRotation:
-      min: 0
-      max: 0
-    startColor:
-      serializedVersion: 2
-      key0: {r: 2, g: 2.2, b: 1.4, a: 1}
-      key1: {r: 2, g: 2.2, b: 1.4, a: 1}
-      key2: {r: 0, g: 0, b: 0, a: 0}
-      key3: {r: 0, g: 0, b: 0, a: 0}
-      key4: {r: 0, g: 0, b: 0, a: 0}
-      key5: {r: 0, g: 0, b: 0, a: 0}
-      key6: {r: 0, g: 0, b: 0, a: 0}
-      key7: {r: 0, g: 0, b: 0, a: 0}
-      ctime0: 0
-      ctime1: 65535
-      ctime2: 0
-      ctime3: 0
-      ctime4: 0
-      ctime5: 0
-      ctime6: 0
-      ctime7: 0
-      atime0: 0
-      atime1: 65535
-      atime2: 0
-      atime3: 0
-      atime4: 0
-      atime5: 0
-      atime6: 0
-      atime7: 0
-      m_Mode: 0
-      m_ColorSpace: -1
-      m_NumColorKeys: 2
-      m_NumAlphaKeys: 2
-    simulationSpace: 0
-    simulationSpeed: 1
-    maxParticles: 4
-    seed: 0
-  textLink:
-    text: {fileID: 1819562706}
-    playOn: 5
-    stopOn: 0
-    clearOnStop: 0
-  emission:
-    enabled: 1
-    rateOverTime: 0
-    bursts:
-    - time: 0
-      count:
-        min: 1
-        max: 1
-      cycles: 1
-      interval: 0.1
-    perLetter: 0
-    perLetterCount:
-      min: 4
-      max: 6
-    perParentParticle: 0
-    perParentCount:
-      min: 1
-      max: 1
-  shape:
-    shape: 0
-    radius: 50
-    boxSize: {x: 200, y: 100}
-    edgeOnly: 0
-    offset: {x: -4.5, y: -58.2}
-    revealedLettersOnly: 1
-    direction: 0
-    angle: 90
-    spread: 30
-  forces:
-    enabled: 0
-    gravity: {x: 0, y: -200}
-    drag: 0
-    turbulence: 0
-    turbulenceFrequency: 1
-    sway: 0
-    swayFrequency: 1
-  sizeOverLifetime:
-    enabled: 1
-    size:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0.5
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 137
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 1
-        value: 1.4
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 137
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-  colorOverLifetime:
-    enabled: 1
-    color:
-      serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 1}
-      key1: {r: 1, g: 1, b: 1, a: 0}
-      key2: {r: 0, g: 0, b: 0, a: 0}
-      key3: {r: 0, g: 0, b: 0, a: 0}
-      key4: {r: 0, g: 0, b: 0, a: 0}
-      key5: {r: 0, g: 0, b: 0, a: 0}
-      key6: {r: 0, g: 0, b: 0, a: 0}
-      key7: {r: 0, g: 0, b: 0, a: 0}
-      ctime0: 0
-      ctime1: 65535
-      ctime2: 0
-      ctime3: 0
-      ctime4: 0
-      ctime5: 0
-      ctime6: 0
-      ctime7: 0
-      atime0: 0
-      atime1: 65535
-      atime2: 0
-      atime3: 0
-      atime4: 0
-      atime5: 0
-      atime6: 0
-      atime7: 0
-      m_Mode: 0
-      m_ColorSpace: -1
-      m_NumColorKeys: 2
-      m_NumAlphaKeys: 2
-  rotationOverLifetime:
-    enabled: 0
-    speed:
-      min: -90
-      max: 90
-    flutter: 0
-    flutterSpeed: 0.4
-  flicker:
-    enabled: 0
-    amount: 0.35
-    speed: 20
-  textureSheet:
-    enabled: 0
-    tilesX: 1
-    tilesY: 1
-    mode: 0
-    fps: 20
-    cycles: 1
-  lifePreset:
-    enabled: 0
-    preset: {fileID: 0}
-  rendererModule:
-    drawOrder: 1
-    texture: {fileID: 2800000, guid: c5970c9d737b448aadc82d9e5912290e, type: 3}
-    blend: 0
-    intensity: 1
-    aspect: 6
-    pivot: {x: 0, y: 0}
-    alignToVelocity: 0
-    velocityStretch: 0
-    randomFlipX: 0
-    randomFlipY: 0
-  particleShader: {fileID: 4800000, guid: eb628796f0e1aff44aac48df5fafb622, type: 3}
---- !u!222 &1314172629
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1314172626}
-  m_CullTransparentMesh: 1
---- !u!1 &1321738592
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1321738593}
-  - component: {fileID: 1321738595}
-  - component: {fileID: 1321738594}
-  m_Layer: 0
-  m_Name: Glow
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1321738593
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321738592}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1235918367}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 460, y: 460}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1321738594
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321738592}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.8235294, b: 0.12156863, a: 0.5}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: c4ffdf900c7da714993a1d77325d37c6, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &1321738595
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321738592}
-  m_CullTransparentMesh: 1
---- !u!1 &1364631426
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1364631429}
-  - component: {fileID: 1364631428}
-  - component: {fileID: 1364631427}
-  m_Layer: 0
-  m_Name: Glow1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1364631427
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1364631426}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1750f224db9644fc902656fc9c0ac09f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fadeInDuration: 0.12
-  fadeOutDuration: 0.25
-  ease: 0
-  hiddenScale: {x: 0.4, y: 0.4, z: 1}
-  hiddenRotation: 0
---- !u!225 &1364631428
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1364631426}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
---- !u!224 &1364631429
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1364631426}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2064075279}
-  m_Father: {fileID: 1779296851}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &1373124723
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1373124725}
-  - component: {fileID: 1373124724}
-  m_Layer: 5
-  m_Name: Scene Transition
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1373124724
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1373124723}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61430b0086307cc4da3ccc8d39ae88da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &1373124725
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1373124723}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1442557895
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1442557896}
-  - component: {fileID: 1442557902}
-  - component: {fileID: 1442557901}
-  - component: {fileID: 1442557900}
-  - component: {fileID: 1442557899}
-  - component: {fileID: 1442557898}
-  - component: {fileID: 1442557897}
-  m_Layer: 0
-  m_Name: Num1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &1442557896
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1442557895}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1197783679}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 67, y: 188.6}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1442557897
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1442557895}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 629e20a825486ea41bd3ca3798d9cc87, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxTweenScale: 1.22
-  minTweenScale: 0.5
-  tweenSpeed: 11
---- !u!114 &1442557898
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1442557895}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: becbdb39cb8d97348b134b843c546df6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  effectCollection: {fileID: 11400000, guid: 910a1d11be841044ca2060b42688b520, type: 2}
-  easeFunctionCollectionLooped: {fileID: 11400000, guid: 46a516b1c0a26884d945dfbb91567b49, type: 2}
-  revealConfig: {fileID: 11400000, guid: f10793ebfb95ed448a52f518175ce9dc, type: 2}
-  loopedConfig: {fileID: 11400000, guid: 39b04219302b67b4793837eb00ca175e, type: 2}
-  hideConfigRuntime: {fileID: 11400000, guid: fe655226c759a58439b2e380f39d01bb, type: 2}
-  textComponent: {fileID: 1442557901}
-  onStart: 0
-  useRevealAsHideConfig: 0
-  rawText: 1
-  hideConfigSelected: {fileID: 11400000, guid: fe655226c759a58439b2e380f39d01bb, type: 2}
-  lastShowTags: 0
-  showTags: 1
-  textLayeredComponent: {fileID: 0}
-  onRevealStartedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1235918365}
-        m_TargetAssemblyTypeName: AllIn1Assets.AllIn1TextShader.DemoFrameFader, AllIn1TextShaderAssembly
-        m_MethodName: FadeIn
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onRevealCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1442557897}
-        m_TargetAssemblyTypeName: AllIn1Assets.AllIn1DemoScaleTween, AllIn1SharedAssembly
-        m_MethodName: ScaleUpTween
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onCharacterRevealStartedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  onHideStartedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1235918365}
-        m_TargetAssemblyTypeName: AllIn1Assets.AllIn1TextShader.DemoFrameFader, AllIn1TextShaderAssembly
-        m_MethodName: FadeOut
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onHideCompletedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  revealConfigUnfolded: 0
-  loopedConfigUnfolded: 0
-  hideConfigUnfolded: 0
-  eventsUnfolded: 0
-  previewTime: 0
-  previewMode: 0
-  previewSliderValue: 0
---- !u!114 &1442557899
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1442557895}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2466296a5fb7e414f882c631b2a01579, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  lastMaterial: {fileID: 1776152290}
-  needsRefreshFontReferences: 0
-  textComponent: {fileID: 1442557901}
-  textLayeredComponent: {fileID: 0}
-  debugEnabled: 0
---- !u!114 &1442557900
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1442557895}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 744ea19c89282b14a8e471e3d7bb7f59, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  textComponent: {fileID: 1442557901}
-  materialConfigurator: {fileID: 1442557899}
-  typewriter: {fileID: 1442557898}
-  textLayered: {fileID: 0}
-  spline: {fileID: 0}
-  warp: {fileID: 0}
---- !u!114 &1442557901
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1442557895}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: THE...
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2019a905f43362a4eaf513b1d4902018, type: 2}
-  m_sharedMaterial: {fileID: 1776152290}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 2100000, guid: a48490a5991be9748a268708f0439815, type: 2}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 220
-  m_fontSizeBase: 220
-  m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &1442557902
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1442557895}
-  m_CullTransparentMesh: 1
---- !u!1 &1632694665
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1632694666}
-  - component: {fileID: 1632694672}
-  - component: {fileID: 1632694671}
-  - component: {fileID: 1632694670}
-  - component: {fileID: 1632694669}
-  - component: {fileID: 1632694668}
-  - component: {fileID: 1632694667}
-  - component: {fileID: 1632694673}
-  m_Layer: 0
-  m_Name: Num2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1632694666
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1632694665}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1197783679}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 86.63, y: 188.6}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1632694667
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1632694665}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 629e20a825486ea41bd3ca3798d9cc87, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxTweenScale: 1.22
-  minTweenScale: 0.5
-  tweenSpeed: 11
---- !u!114 &1632694668
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1632694665}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: becbdb39cb8d97348b134b843c546df6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  effectCollection: {fileID: 11400000, guid: 910a1d11be841044ca2060b42688b520, type: 2}
-  easeFunctionCollectionLooped: {fileID: 11400000, guid: 46a516b1c0a26884d945dfbb91567b49, type: 2}
-  revealConfig: {fileID: 11400000, guid: f10793ebfb95ed448a52f518175ce9dc, type: 2}
-  loopedConfig: {fileID: 11400000, guid: 39b04219302b67b4793837eb00ca175e, type: 2}
-  hideConfigRuntime: {fileID: 11400000, guid: fe655226c759a58439b2e380f39d01bb, type: 2}
-  textComponent: {fileID: 1632694671}
-  onStart: 0
-  useRevealAsHideConfig: 0
-  rawText: 2
-  hideConfigSelected: {fileID: 11400000, guid: fe655226c759a58439b2e380f39d01bb, type: 2}
-  lastShowTags: 0
-  showTags: 1
-  textLayeredComponent: {fileID: 0}
-  onRevealStartedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2090326466}
-        m_TargetAssemblyTypeName: AllIn1Assets.AllIn1TextShader.DemoFrameFader, AllIn1TextShaderAssembly
-        m_MethodName: FadeIn
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onRevealCompletedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1632694667}
-        m_TargetAssemblyTypeName: AllIn1Assets.AllIn1DemoScaleTween, AllIn1SharedAssembly
-        m_MethodName: ScaleUpTween
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onCharacterRevealStartedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  onHideStartedEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2090326466}
-        m_TargetAssemblyTypeName: AllIn1Assets.AllIn1TextShader.DemoFrameFader, AllIn1TextShaderAssembly
-        m_MethodName: FadeOut
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onHideCompletedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  revealConfigUnfolded: 0
-  loopedConfigUnfolded: 0
-  hideConfigUnfolded: 0
-  eventsUnfolded: 0
-  previewTime: 0
-  previewMode: 0
-  previewSliderValue: 0
---- !u!114 &1632694669
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1632694665}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2466296a5fb7e414f882c631b2a01579, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  lastMaterial: {fileID: 1970761317}
-  needsRefreshFontReferences: 0
-  textComponent: {fileID: 1632694671}
-  textLayeredComponent: {fileID: 0}
-  debugEnabled: 0
---- !u!114 &1632694670
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1632694665}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 744ea19c89282b14a8e471e3d7bb7f59, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  textComponent: {fileID: 1632694671}
-  materialConfigurator: {fileID: 1632694669}
-  typewriter: {fileID: 1632694668}
-  textLayered: {fileID: 0}
-  spline: {fileID: 1632694673}
-  warp: {fileID: 0}
---- !u!114 &1632694671
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1632694665}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: SQUISH
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
-  m_sharedMaterial: {fileID: 1970761317}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 2100000, guid: 26e16c0fdda2519458511040d815cff7, type: 2}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 220
-  m_fontSizeBase: 220
-  m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &1632694672
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1632694665}
-  m_CullTransparentMesh: 1
---- !u!114 &1632694673
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1632694665}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 295998fa5866f74428be10dceb0c06f4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.AllIn1TextSpline
-  points:
-  - position: {x: -557.8308, y: -35.442352}
-    tangentIn: {x: -185.38629, y: -61.29605}
-    tangentOut: {x: 185.38629, y: 61.29605}
-    tangentMode: 1
-  - position: {x: 0, y: 94.3}
-    tangentIn: {x: -200.08298, y: 1.0168915}
-    tangentOut: {x: 200.08298, y: -1.0168915}
-    tangentMode: 0
-  - position: {x: 642.667, y: -41.5437}
-    tangentIn: {x: -213.57129, y: 58.5412}
-    tangentOut: {x: 213.57129, y: -58.5412}
-    tangentMode: 1
-  closed: 0
-  curveResolution: 24
-  spacing: 1
-  autoFit: 0
-  baselineOffset: 0
-  clampEnds: 0
-  rotateWithCurve: 1
-  scrollMode: 0
-  scrollSpeed: 50
-  position: 0.5
-  enterExitEnabled: 0
-  visibleStart: 0
-  visibleEnd: 1
-  enterLength: 0.15
-  exitLength: 0.15
-  enterConfig: {fileID: 11400000, guid: bdc006de54e7ef147b69c32360ac737f, type: 2}
-  exitConfigSelected: {fileID: 11400000, guid: c4af4af79b03f7c408956513443d9b5b, type: 2}
-  useEnterAsExitConfig: 1
-  startHidden: 0
-  travelDirection: 0
-  travelDuration: 1
-  individualLetterTravel: 1
-  travelEase:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  driveTypewriter: 1
-  overrideTypewriterTiming: 1
-  onShowCompletedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  onHideCompletedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  selectedPointIndex: 2
-  splineUnfolded: 1
-  layoutUnfolded: 1
-  movementUnfolded: 1
-  enterExitUnfolded: 1
-  eventsUnfolded: 0
 --- !u!1 &1700835470
 GameObject:
   m_ObjectHideFlags: 0
@@ -2824,8 +1130,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1700835473}
   - component: {fileID: 1700835472}
-  - component: {fileID: 1700835471}
+  - component: {fileID: 1700835475}
   - component: {fileID: 1700835474}
+  - component: {fileID: 1700835471}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2850,8 +1157,8 @@ Camera:
   m_GameObject: {fileID: 1700835470}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.3679245, g: 0.22997835, b: 0.12322001, a: 1}
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 1, g: 1, b: 1, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -2900,13 +1207,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1700835470}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0.38268343, y: 0, z: 0, w: 0.92387956}
   m_LocalPosition: {x: 0, y: 1, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -45, y: 0, z: 0}
 --- !u!114 &1700835474
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2951,6 +1258,20 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1700835475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1700835470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bc7c37e0bd0aad45ac4b67cbb44a4e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TextureAnimator
+  textureType: 1
+  scrollSpeed: 1
 --- !u!1 &1708231484
 GameObject:
   m_ObjectHideFlags: 0
@@ -3030,19 +1351,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!21 &1776152290
+--- !u!21 &1715351066
 Material:
   serializedVersion: 8
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: AllIn1Text/AllIn1Text
+  m_Name: MAT_MAT_Preset_Basic
   m_Shader: {fileID: 4800000, guid: b0ad53c5f3e24db4eab28b6c1e05acbb, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _BEVEL_ON
   - _COLORRAMPSTAGE_BEFOREEFFECTS
   - _COLOR_GRADIENT_ON
   - _DROP_SHADOW_ON
@@ -3052,15 +1372,14 @@ Material:
   - _LIGHTBLENDING_ADDITIVE
   - _OUTLINE01POSITION_OUTSIDE
   - _OUTLINE01SMOOTHNESSMODE_CLASSIC
-  - _OUTLINE02POSITION_OUTSIDE
+  - _OUTLINE02POSITION_INSIDE
   - _OUTLINE02SMOOTHNESSMODE_CLASSIC
   - _OUTLINE03POSITION_INSIDE
   - _OUTLINE03SMOOTHNESSMODE_CLASSIC
-  - _OUTLINE_02_ON
-  - _OUTLINE_ON
   - _SHADOWBLENDING_MULTIPLY
   - _SPECULAR_ON
   m_InvalidKeywords:
+  - RATIOS_OFF
   - _BEVELLIGHTSOURCE_MATERIAL
   - _BEVELSTYLE_CLASSIC
   - _BLENDINGMODE_NONE
@@ -3083,7 +1402,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BlurredAtlas:
-        m_Texture: {fileID: 2800000, guid: d11190039b751214fab9c26e3629659c, type: 3}
+        m_Texture: {fileID: 2800000, guid: 55e97afe5f3563445a0fcfde605762a1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ColorGradientNoiseTex:
@@ -3091,14 +1414,30 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ColorGradientTex:
-        m_Texture: {fileID: 2800000, guid: 035bb6537cc80654cb219e8c249fab97, type: 3}
+        m_Texture: {fileID: 2800000, guid: 6c39b46d7b0e38643b2d90823670cb24, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ColorRampTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _DistortTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -3107,14 +1446,26 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: -6545280549801093518, guid: 2019a905f43362a4eaf513b1d4902018, type: 2}
+        m_Texture: {fileID: -4534459634706315563, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _OverlayTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -3126,14 +1477,19 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _WindNoise:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _AdvancedConfigurationEnabled: 0
     - _AlphaCutoffOn: 0
     - _AlphaCutoffValue: 0.25
     - _AtlasPadding: 20
+    - _Bevel: 0.5
     - _BevelAffectOutlines: 0
-    - _BevelEnabled: 1
+    - _BevelEnabled: 0
     - _BevelLightSource: 0
     - _BevelSize: 9
     - _BevelStyle: 0
@@ -3141,7 +1497,12 @@ Material:
     - _BlendSrc: 1
     - _BlendingMode: 0
     - _Brightness: 0
+    - _BumpScale: 1
     - _CharacterExtraMargin: 0
+    - _CloseShadowsAttenuation: 1
+    - _CloseShadowsOn: 0
+    - _CloseShadowsSize: 0.7
+    - _CloseShadowsSmoothness: 1
     - _ColorGradientNoiseCutoff: 0
     - _ColorGradientNoiseOn: 0
     - _ColorGradientNoiseSmoothness: 1
@@ -3153,6 +1514,7 @@ Material:
     - _ColorIntensity: 1.2
     - _ColorMask: 15
     - _ColorRampBlend: 1
+    - _ColorRampLightingStage: 0
     - _ColorRampLuminosity: 0
     - _ColorRampOn: 0
     - _ColorRampScrollSpeed: 0
@@ -3164,6 +1526,8 @@ Material:
     - _CullingMode: 0
     - _CustomFaceDilate: 0
     - _CustomOutlineSoftness: 0
+    - _Cutoff: 0.5
+    - _DetailNormalMapScale: 1
     - _DistortAmount: 0.5
     - _DistortXSpeed: 0.1
     - _DistortYSpeed: 0.1
@@ -3177,11 +1541,12 @@ Material:
     - _DropShadow02_Smoothness: 0
     - _DropShadowOn: 1
     - _DropShadowsOffsetX: 0
-    - _DropShadowsOffsetY: -32.97273
-    - _DropShadowsSize: 0.69022727
+    - _DropShadowsOffsetY: -36
+    - _DropShadowsSize: 1
     - _DropShadowsSmoothness: 0.6
+    - _DstBlend: 0
     - _ExtrudeAngle: 270
-    - _ExtrudeDepth: 20.290909
+    - _ExtrudeDepth: 20
     - _ExtrudeDepthShade: 0.5
     - _ExtrudeLetterTint: 0
     - _ExtrudeLightAngle: 300
@@ -3189,7 +1554,8 @@ Material:
     - _ExtrudeLightSmoothness: 1
     - _ExtrudeLightSource: 0
     - _ExtrudeOn: 1
-    - _ExtrudeOutlineWidth: 0
+    - _ExtrudeOutlineWidth: 1
+    - _FaceDilate: 0
     - _FadeAmount: 0
     - _FadeBurnOn: 0
     - _FadeBurnWidth: 0.01
@@ -3205,10 +1571,14 @@ Material:
     - _GlitchAmount: 10
     - _GlitchSize: 0.5
     - _GlitchSpeed: 10
+    - _GlossMapScale: 1
+    - _Glossiness: 0.5
+    - _GlossyReflections: 1
     - _GradientAngle: 90
     - _GradientBlend: 1
     - _GradientBlendingMode: 1
     - _GradientOrigin: 0
+    - _GradientScale: 21
     - _GradientScope: 1
     - _GradientSize: 1
     - _GradientSpeed: 0
@@ -3221,14 +1591,18 @@ Material:
     - _HandDrawnNumSteps: 5
     - _HandDrawnSpeed: 5
     - _Hologram: 0
+    - _HologramAccentAlpha: 0.5
     - _HologramAccentFrequency: 2
     - _HologramAccentGlow: 0.6
     - _HologramAccentSpeed: 1
     - _HologramAccentWidth: 0.3
+    - _HologramAlpha: 1
     - _HologramBaseAlpha: 0.1
     - _HologramFrequency: 4
+    - _HologramLineCenter: 0.5
     - _HologramLineGlow: 0.35
     - _HologramLineSmoothness: 2
+    - _HologramLineSpacing: 2
     - _HologramLineWidth: 0.45
     - _HologramRotation: 0
     - _HologramScrollSpeed: 2
@@ -3245,11 +1619,13 @@ Material:
     - _InnerGlowSmoothness: 0.8
     - _LedOn: 0
     - _LedSize: 0.5
+    - _LedsBackground: 0
     - _LedsColorTransition: 0
     - _LedsEdgeDimming: 0.25
     - _LedsGrid: 0
     - _LedsIntensity: 2
     - _LedsRoundness: 1
+    - _LedsSmooth: 0.5
     - _LedsSoftness: 0.1
     - _LedsVariation: 0.15
     - _LightAngle: 120
@@ -3258,11 +1634,16 @@ Material:
     - _LightElevation: 35
     - _LightIntensity: 1.4
     - _LightSmoothness: 0.75
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _Metallic: 0
+    - _Mode: 0
     - _NormalFaceAtten: 1
     - _NormalMapOn: 0
     - _NormalOutlineAtten: 1
     - _NormalStrength: 1
     - _NumLeds: 64
+    - _OcclusionStrength: 1
     - _OuterGlowAttenuation: 1
     - _OuterGlowOn: 0
     - _OuterGlowSize: 0.2
@@ -3270,23 +1651,30 @@ Material:
     - _Outline01Position: 1
     - _Outline01Smoothness: 0
     - _Outline01SmoothnessMode: 0
-    - _Outline01Width: 0.62
-    - _Outline02On: 1
-    - _Outline02Position: 1
+    - _Outline01Width: 1
+    - _Outline02On: 0
+    - _Outline02Position: 0
     - _Outline02Smoothness: 0
     - _Outline02SmoothnessMode: 0
-    - _Outline02Width: 0.36
+    - _Outline02Width: 1
     - _Outline03On: 0
     - _Outline03Position: 0
     - _Outline03Smoothness: 0
     - _Outline03SmoothnessMode: 0
     - _Outline03Width: 0.182
-    - _OutlineOn: 1
+    - _OutlineOn: 0
+    - _OutlinePosition: 0
+    - _OutlineSmoothnessMode: 0
+    - _OutlineSoftness: 0
+    - _OutlineWidth: 0
+    - _OutlineWidth00000: 0.1
     - _OverlayBlend: 1
     - _OverlayGlow: 1
     - _OverlayTextureOn: 0
     - _OverlayTextureScrollXSpeed: 0.25
     - _OverlayTextureScrollYSpeed: 0.25
+    - _Parallax: 0.02
+    - _PerspectiveFilter: 0.875
     - _Pixelate: 0
     - _PixelateSize: 32
     - _Posterize: 0
@@ -3298,11 +1686,18 @@ Material:
     - _RoundWave: 0
     - _RoundWaveSpeed: 2
     - _RoundWaveStrength: 0.7
+    - _ScaleRatioA: 1
+    - _ScaleRatioB: 1
+    - _ScaleRatioC: 1
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
     - _ShadowBlending: 0
     - _ShadowCutoff: 0
     - _ShadowSmoothness: 0.6
     - _ShakeBlend: 1
     - _ShakeSpeedMult: 1
+    - _Sharpness: 0
     - _Shine: 0
     - _ShineGlow: 1
     - _ShineLocation: 0.5
@@ -3311,10 +1706,13 @@ Material:
     - _ShineSpeed: 0.5
     - _ShineWidth: 0.1
     - _Shininess: 1.4
+    - _SmoothnessTextureChannel: 0
     - _SpecularCutoff: 0.2
+    - _SpecularHighlights: 1
     - _SpecularIntensity: 1.8
     - _SpecularOn: 1
     - _SpecularSmoothness: 0.6
+    - _SrcBlend: 1
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0
@@ -3329,6 +1727,13 @@ Material:
     - _TwistUvPosX: 0.5
     - _TwistUvPosY: 0.5
     - _TwistUvRadius: 0.75
+    - _UVSec: 0
+    - _UnderlayDilate: 0.952
+    - _UnderlayOffsetX: -0.14
+    - _UnderlayOffsetY: 0.24
+    - _UnderlaySoftness: 0.188
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
     - _VertexShakeOn: 0
     - _Warp: 0
     - _WarpScale: 0.5
@@ -3345,6 +1750,8 @@ Material:
     - _Wind: 0
     - _WindAnchor: 0
     - _WindBendAmount: 15
+    - _WindForceX: 16
+    - _WindForceY: 8
     - _WindGustStrength: 0.5
     - _WindLean: 0
     - _WindRandomness: 0.15
@@ -3353,14 +1760,18 @@ Material:
     - _ZTestMode: 4
     - _ZWrite: 0
     m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _CloseShadowsColor: {r: 0, g: 0, b: 0, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _ColorGradingDark: {r: 1, g: 1, b: 1, a: 1}
     - _ColorGradingLight: {r: 1, g: 1, b: 1, a: 1}
     - _ColorGradingMiddle: {r: 1, g: 1, b: 1, a: 1}
     - _DropShadow02_Color: {r: 0, g: 0, b: 0, a: 1}
     - _DropShadowColor: {r: 0, g: 0, b: 0, a: 0.55}
-    - _ExtrudeColor: {r: 0.41568628, g: 0.22745098, b: 0, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ExtrudeColor: {r: 0.3773585, g: 0, b: 0.019725675, a: 1}
     - _ExtrudeLightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ExtrudeOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ExtrudeOutlineColor: {r: 0.21176472, g: 0.058823533, b: 0.007843138, a: 1}
     - _ExtrudeShadowColor: {r: 1, g: 1, b: 1, a: 1}
     - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
     - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
@@ -3371,59 +1782,463 @@ Material:
     - _LedsColor02: {r: 0, g: 1, b: 0, a: 1}
     - _LightColor: {r: 1, g: 1, b: 1, a: 1}
     - _OuterGlowColor: {r: 0, g: 1, b: 0, a: 0.5}
-    - _Outline01Color: {r: 0.10980392, g: 0.039215688, b: 0.07058824, a: 1}
-    - _Outline02Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Outline01Color: {r: 0, g: 0, b: 0, a: 1}
+    - _Outline02Color: {r: 0.036889452, g: 0.0047769533, b: 0.000607054, a: 1}
     - _Outline03Color: {r: 0, g: 0, b: 0, a: 1}
+    - _OutlineColor: {r: 0.00055434654, g: 0, b: 0, a: 1}
     - _OverlayColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0.7078431, g: 0.6137255, b: 0.5, a: 1}
+    - _ShadowColor: {r: 0.6764706, g: 0.5, b: 0.53137255, a: 1}
     - _ShakeMaxDisplacement: {r: 0.1, g: 0.1, b: 0.1, a: 0}
     - _ShakeSpeed: {r: 41, g: 49, b: 45, a: 0}
     - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
-    - bottomLeftRect: {r: -33.5, g: -94.3, b: 0, a: 1}
-    - rectSize: {r: 67, g: 188.6, b: 0, a: 0}
+    - _UnderlayColor: {r: 0.24296403, g: 1, b: 0, a: 0.5}
+    - bottomLeftRect: {r: -960, g: -540, b: 0, a: 1}
+    - rectSize: {r: 1920, g: 1080, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!1 &1779296850
-GameObject:
+--- !u!21 &1786328516
+Material:
+  serializedVersion: 8
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1779296851}
-  m_Layer: 0
-  m_Name: Frame
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &1779296851
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1779296850}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2013099525}
-  - {fileID: 1364631429}
-  - {fileID: 2090326468}
-  - {fileID: 1235918367}
-  - {fileID: 731615766}
-  m_Father: {fileID: 1197783679}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Name: MAT_MAT_Preset_Basic
+  m_Shader: {fileID: 4800000, guid: b0ad53c5f3e24db4eab28b6c1e05acbb, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _COLORRAMPSTAGE_BEFOREEFFECTS
+  - _EXTRUDE_ON
+  - _GRADIENTBLENDINGMODE_MULTIPLY
+  - _GRADIENTSCOPE_RECT
+  - _INNERGLOWBLENDING_MULTIPLY
+  - _LIGHTBLENDING_ADDITIVE
+  - _OUTLINE01POSITION_OUTSIDE
+  - _OUTLINE01SMOOTHNESSMODE_CLASSIC
+  - _OUTLINE02POSITION_OUTSIDE
+  - _OUTLINE02SMOOTHNESSMODE_CLASSIC
+  - _OUTLINE03POSITION_INSIDE
+  - _OUTLINE03SMOOTHNESSMODE_CLASSIC
+  - _SHADOWBLENDING_MULTIPLY
+  m_InvalidKeywords:
+  - _BEVELLIGHTSOURCE_MATERIAL
+  - _BEVELSTYLE_CLASSIC
+  - _BLENDINGMODE_NONE
+  - _COLORRAMPLIGHTINGSTAGE_BEFORELIGHTING
+  - _DISTORTIONMOVEMENTTYPE_CONTINUOUS
+  - _EXTRUDELIGHTSOURCE_MATERIAL
+  - _LEDSBACKGROUND_ENABLED
+  - _LEDSGRID_TEXT
+  - _OUTLINEPOSITION_INSIDE
+  - _OUTLINESMOOTHNESSMODE_CLASSIC
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BlurredAtlas:
+        m_Texture: {fileID: 2800000, guid: 55e97afe5f3563445a0fcfde605762a1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ColorGradientNoiseTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ColorGradientTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ColorRampTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DistortTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FadeTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -4534459634706315563, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OverlayTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ReflectionsMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShineMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WindNoise:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AdvancedConfigurationEnabled: 0
+    - _AlphaCutoffOn: 0
+    - _AlphaCutoffValue: 0.25
+    - _AtlasPadding: 20
+    - _Bevel: 0.5
+    - _BevelAffectOutlines: 0
+    - _BevelEnabled: 0
+    - _BevelLightSource: 0
+    - _BevelSize: 4
+    - _BevelStyle: 0
+    - _BlendDst: 10
+    - _BlendSrc: 1
+    - _BlendingMode: 0
+    - _Brightness: 0
+    - _BumpScale: 1
+    - _CharacterExtraMargin: 0
+    - _CloseShadowsAttenuation: 1
+    - _CloseShadowsOn: 0
+    - _CloseShadowsSize: 0.7
+    - _CloseShadowsSmoothness: 1
+    - _ColorGradientNoiseCutoff: 0
+    - _ColorGradientNoiseOn: 0
+    - _ColorGradientNoiseSmoothness: 1
+    - _ColorGradientNoiseXSpeed: 1
+    - _ColorGradientNoiseYSpeed: 1
+    - _ColorGradientOn: 0
+    - _ColorGradingMidPoint: 0.5
+    - _ColorGradingOn: 0
+    - _ColorIntensity: 1
+    - _ColorMask: 15
+    - _ColorRampBlend: 1
+    - _ColorRampLightingStage: 0
+    - _ColorRampLuminosity: 0
+    - _ColorRampOn: 0
+    - _ColorRampScrollSpeed: 0
+    - _ColorRampStage: 0
+    - _ColorRampTiling: 1
+    - _Contrast: 1
+    - _ContrastBrightnessOn: 0
+    - _CullMode: 0
+    - _CullingMode: 0
+    - _CustomFaceDilate: 0
+    - _CustomOutlineSoftness: 0
+    - _Cutoff: 0.5
+    - _DetailNormalMapScale: 1
+    - _DistortAmount: 0.5
+    - _DistortXSpeed: 0.1
+    - _DistortYSpeed: 0.1
+    - _Distortion: 0
+    - _DistortionFrequency: 4
+    - _DistortionMovementType: 0
+    - _DropShadow02On: 0
+    - _DropShadow02_OffsetX: 3
+    - _DropShadow02_OffsetY: 0
+    - _DropShadow02_Size: 0.5
+    - _DropShadow02_Smoothness: 0
+    - _DropShadowOn: 0
+    - _DropShadowsOffsetX: 1.5
+    - _DropShadowsOffsetY: 0
+    - _DropShadowsSize: 0.5
+    - _DropShadowsSmoothness: 0
+    - _DstBlend: 0
+    - _ExtrudeAngle: 270
+    - _ExtrudeDepth: 0
+    - _ExtrudeDepthShade: 0.3
+    - _ExtrudeLetterTint: 1
+    - _ExtrudeLightAngle: 0
+    - _ExtrudeLightElevation: 0
+    - _ExtrudeLightSmoothness: 1
+    - _ExtrudeLightSource: 0
+    - _ExtrudeOn: 1
+    - _ExtrudeOutlineWidth: 1
+    - _FaceDilate: 0.3
+    - _FadeAmount: 0
+    - _FadeBurnOn: 0
+    - _FadeBurnWidth: 0.01
+    - _FadeOn: 0
+    - _FadePower: 1
+    - _FadeTransition: 0.2
+    - _Flicker: 0
+    - _FlickerAlpha: 0
+    - _FlickerFreq: 0.2
+    - _FlickerPercent: 0.05
+    - _FontPropertiesEnabled: 0
+    - _Glitch: 0
+    - _GlitchAmount: 10
+    - _GlitchSize: 0.5
+    - _GlitchSpeed: 10
+    - _GlossMapScale: 1
+    - _Glossiness: 0.5
+    - _GlossyReflections: 1
+    - _GradientAngle: 0
+    - _GradientBlend: 1
+    - _GradientBlendingMode: 1
+    - _GradientOrigin: 0
+    - _GradientScale: 21
+    - _GradientScope: 0
+    - _GradientSize: 1
+    - _GradientSpeed: 0
+    - _Greyscale: 0
+    - _GreyscaleBlend: 1
+    - _GreyscaleLuminosity: 0
+    - _HandDrawn: 0
+    - _HandDrawnAmount: 0.2
+    - _HandDrawnBlend: 1
+    - _HandDrawnNumSteps: 5
+    - _HandDrawnSpeed: 5
+    - _Hologram: 0
+    - _HologramAccentAlpha: 0.5
+    - _HologramAccentFrequency: 2
+    - _HologramAccentGlow: 0.6
+    - _HologramAccentSpeed: 1
+    - _HologramAccentWidth: 0.3
+    - _HologramAlpha: 1
+    - _HologramBaseAlpha: 0.75
+    - _HologramFrequency: 30
+    - _HologramLineCenter: 0.5
+    - _HologramLineGlow: 0.35
+    - _HologramLineSmoothness: 1
+    - _HologramLineSpacing: 2
+    - _HologramLineWidth: 0.45
+    - _HologramRotation: 0
+    - _HologramScrollSpeed: 1.5
+    - _HologramTint: 0.75
+    - _HueBrightness: 1
+    - _HueSaturation: 1
+    - _HueShift: 0
+    - _HueShiftEnabled: 0
+    - _InnerAlpha: 1
+    - _InnerGlowAtten: 1
+    - _InnerGlowBlending: 1
+    - _InnerGlowOn: 0
+    - _InnerGlowSize: 0.2
+    - _InnerGlowSmoothness: 0.8
+    - _LedOn: 0
+    - _LedSize: 0.8
+    - _LedsBackground: 0
+    - _LedsColorTransition: 0.3
+    - _LedsEdgeDimming: 0.25
+    - _LedsGrid: 0
+    - _LedsIntensity: 2
+    - _LedsRoundness: 1
+    - _LedsSmooth: 0.5
+    - _LedsSoftness: 0.1
+    - _LedsVariation: 0.15
+    - _LightAngle: 300
+    - _LightBlending: 1
+    - _LightCutoff: 0.5
+    - _LightElevation: 0
+    - _LightIntensity: 1.5
+    - _LightSmoothness: 0.75
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _Metallic: 0
+    - _Mode: 0
+    - _NormalFaceAtten: 1
+    - _NormalMapOn: 0
+    - _NormalOutlineAtten: 1
+    - _NormalStrength: 1
+    - _NumLeds: 64
+    - _OcclusionStrength: 1
+    - _OuterGlowAttenuation: 1
+    - _OuterGlowOn: 0
+    - _OuterGlowSize: 0.7
+    - _OuterGlowSmoothness: 0.5
+    - _Outline01Position: 1
+    - _Outline01Smoothness: 0
+    - _Outline01SmoothnessMode: 0
+    - _Outline01Width: 0.38
+    - _Outline02On: 0
+    - _Outline02Position: 1
+    - _Outline02Smoothness: 0
+    - _Outline02SmoothnessMode: 0
+    - _Outline02Width: 0.178
+    - _Outline03On: 0
+    - _Outline03Position: 0
+    - _Outline03Smoothness: 0
+    - _Outline03SmoothnessMode: 0
+    - _Outline03Width: 0.09
+    - _OutlineOn: 0
+    - _OutlinePosition: 0
+    - _OutlineSmoothnessMode: 0
+    - _OutlineSoftness: 0
+    - _OutlineWidth: 0.3
+    - _OutlineWidth00000: 0.1
+    - _OverlayBlend: 1
+    - _OverlayGlow: 1
+    - _OverlayTextureOn: 0
+    - _OverlayTextureScrollXSpeed: 0.25
+    - _OverlayTextureScrollYSpeed: 0.25
+    - _Parallax: 0.02
+    - _PerspectiveFilter: 0.875
+    - _Pixelate: 0
+    - _PixelateSize: 32
+    - _Posterize: 0
+    - _PosterizeGamma: 0.75
+    - _PosterizeNumColors: 8
+    - _ReflectionsAtten: 0.5
+    - _ReflectionsOn: 0
+    - _RenderPreset: 1
+    - _RoundWave: 0
+    - _RoundWaveSpeed: 2
+    - _RoundWaveStrength: 0.7
+    - _ScaleRatioA: 0.95238096
+    - _ScaleRatioB: 0.48809522
+    - _ScaleRatioC: 0.48809522
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _ShadowBlending: 0
+    - _ShadowCutoff: 0
+    - _ShadowSmoothness: 0.6
+    - _ShakeBlend: 1
+    - _ShakeSpeedMult: 1
+    - _Sharpness: 0
+    - _Shine: 0
+    - _ShineGlow: 1
+    - _ShineLocation: 0.5
+    - _ShinePathLength: 1
+    - _ShineRotate: 3.75
+    - _ShineSpeed: 0.5
+    - _ShineWidth: 0.075
+    - _Shininess: 1
+    - _SmoothnessTextureChannel: 0
+    - _SpecularCutoff: 0
+    - _SpecularHighlights: 1
+    - _SpecularIntensity: 1
+    - _SpecularOn: 0
+    - _SpecularSmoothness: 1
+    - _SrcBlend: 1
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 2048
+    - _TextureWidth: 2048
+    - _Twist: 0
+    - _TwistStretchX: 1
+    - _TwistStretchY: 1
+    - _TwistUvAmount: 1
+    - _TwistUvPosX: 0.5
+    - _TwistUvPosY: 0.5
+    - _TwistUvRadius: 0.75
+    - _UVSec: 0
+    - _UnderlayDilate: 0
+    - _UnderlayOffsetX: 0
+    - _UnderlayOffsetY: 0
+    - _UnderlaySoftness: 0
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _VertexShakeOn: 0
+    - _Warp: 0
+    - _WarpScale: 0.5
+    - _WarpSpeed: 8
+    - _WarpStrength: 0.025
+    - _Wave: 0
+    - _WaveAmount: 7
+    - _WaveSpeed: 10
+    - _WaveStrength: 7.5
+    - _WaveX: 0
+    - _WaveY: 0.5
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    - _Wind: 0
+    - _WindAnchor: 0
+    - _WindBendAmount: 15
+    - _WindForceX: 16
+    - _WindForceY: 8
+    - _WindGustStrength: 0.5
+    - _WindLean: 0
+    - _WindRandomness: 0.15
+    - _WindSpeed: 2
+    - _WindWaveFrequency: 0.4
+    - _ZTestMode: 4
+    - _ZWrite: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _CloseShadowsColor: {r: 0, g: 0, b: 0, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorGradingDark: {r: 0, g: 0, b: 1, a: 1}
+    - _ColorGradingLight: {r: 1, g: 0, b: 0, a: 1}
+    - _ColorGradingMiddle: {r: 0, g: 1, b: 0, a: 1}
+    - _DropShadow02_Color: {r: 0, g: 0, b: 0, a: 1}
+    - _DropShadowColor: {r: 0, g: 0, b: 0, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ExtrudeColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ExtrudeLightColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ExtrudeOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ExtrudeShadowColor: {r: 0.4433962, g: 0.4433962, b: 0.4433962, a: 1}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
+    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
+    - _HologramColor: {r: 0.35, g: 0.85, b: 1.5, a: 1}
+    - _InnerGlowColor: {r: 0, g: 1, b: 0, a: 0.5}
+    - _LedsColor01: {r: 1, g: 1, b: 1, a: 1}
+    - _LedsColor02: {r: 0, g: 1, b: 0, a: 1}
+    - _LightColor: {r: 0.5759999, g: 0.5759999, b: 0.5759999, a: 1}
+    - _OuterGlowColor: {r: 0, g: 1, b: 0, a: 0.5}
+    - _Outline01Color: {r: 0, g: 0, b: 0, a: 1}
+    - _Outline02Color: {r: 1, g: 0, b: 0, a: 1}
+    - _Outline03Color: {r: 0, g: 0, b: 0, a: 1}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _OverlayColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShadowColor: {r: 0.24999997, g: 0.24999997, b: 0.24999997, a: 1}
+    - _ShakeMaxDisplacement: {r: 0.1, g: 0.1, b: 0.1, a: 0}
+    - _ShakeSpeed: {r: 41, g: 49, b: 45, a: 0}
+    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0, g: 0, b: 0, a: 0.5}
+    - bottomLeftRect: {r: -325, g: -50, b: 0, a: 1}
+    - rectSize: {r: 650, g: 100, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!1 &1819562704
 GameObject:
   m_ObjectHideFlags: 0
@@ -3438,15 +2253,17 @@ GameObject:
   - component: {fileID: 1819562711}
   - component: {fileID: 1819562710}
   - component: {fileID: 1819562709}
-  - component: {fileID: 1819562708}
+  - component: {fileID: 1819562713}
   - component: {fileID: 1819562707}
+  - component: {fileID: 1819562715}
+  - component: {fileID: 1819562714}
   m_Layer: 0
-  m_Name: Go
+  m_Name: TITLE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1819562705
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3454,7 +2271,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1819562704}
-  m_LocalRotation: {x: -0, y: -0, z: -0.034899496, w: 0.99939084}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3464,9 +2281,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -4.4886055, y: -64.190056}
-  m_SizeDelta: {x: 322.5, y: 229.81}
-  m_Pivot: {x: 0.5, y: 0.22}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1819562706
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3487,10 +2304,16 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SQUIRREL!
+  m_text: '<color="red"><size=80%><pos=4.5%><cspace=-0.1em>DONT</cspace>
+
+    <color="white"><size=130%><pos=-5%>S<size=100%>QUISH
+
+    <color=#FC4614><size=50%><pos=23.5%>the
+
+    <color=#FC4614><size=140%><pos=-15%>S<size=110%>QUIRREL<size=150%>!'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2019a905f43362a4eaf513b1d4902018, type: 2}
-  m_sharedMaterial: {fileID: 121535494}
+  m_fontAsset: {fileID: 11400000, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
+  m_sharedMaterial: {fileID: 1715351066}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 2100000, guid: d2b772b40e1ebb645ad014c830471205, type: 2}
   m_fontMaterials: []
@@ -3499,7 +2322,7 @@ MonoBehaviour:
     rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
-  m_colorMode: 3
+  m_colorMode: 2
   m_fontColorGradient:
     topLeft: {r: 1, g: 1, b: 1, a: 1}
     topRight: {r: 1, g: 1, b: 1, a: 1}
@@ -3514,24 +2337,24 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 250
-  m_fontSizeBase: 250
+  m_fontSize: 255
+  m_fontSizeBase: 255
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 2
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 6
+  m_characterSpacing: 5
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: -38
   m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
+  m_paragraphSpacing: 5
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -3576,22 +2399,9 @@ MonoBehaviour:
   squashDamping: 7
   squashFrequency: 3.6
   shakeTarget: {fileID: 0}
-  shakeAmount: 16
-  shakeDuration: 0.4
+  shakeAmount: 0
+  shakeDuration: 0
   puffs: []
---- !u!114 &1819562708
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1819562704}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fbf3bea163d34f1697a3635d11d6ce05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  delay: 0.1
 --- !u!114 &1819562709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3610,9 +2420,16 @@ MonoBehaviour:
   loopedConfig: {fileID: 11400000, guid: a35d4c99b75c3b147befd5945f8c3567, type: 2}
   hideConfigRuntime: {fileID: 11400000, guid: fe655226c759a58439b2e380f39d01bb, type: 2}
   textComponent: {fileID: 1819562706}
-  onStart: 0
+  onStart: 1
   useRevealAsHideConfig: 0
-  rawText: GO!
+  rawText: '<color="white"><size=80%>     Dont
+
+    <color=#FF9600><size=100%>  Squish
+
+    <color="white"><size=50%>           
+    The
+
+    <color=#FF1900><size=100%>Squirrel!'
   hideConfigSelected: {fileID: 11400000, guid: fe655226c759a58439b2e380f39d01bb, type: 2}
   lastShowTags: 0
   showTags: 1
@@ -3635,55 +2452,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 2013099523}
-        m_TargetAssemblyTypeName: AllIn1Assets.AllIn1TextShader.DemoFrameFader, AllIn1TextShaderAssembly
-        m_MethodName: FadeIn
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1819562708}
-        m_TargetAssemblyTypeName: AllIn1Assets.AllIn1TextShader.DemoShineSync, AllIn1TextShaderAssembly
-        m_MethodName: Restart
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   onCharacterRevealStartedEvent:
     m_PersistentCalls:
       m_Calls: []
   onHideStartedEvent:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2013099523}
-        m_TargetAssemblyTypeName: AllIn1Assets.AllIn1TextShader.DemoFrameFader, AllIn1TextShaderAssembly
-        m_MethodName: FadeOut
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   onHideCompletedEvent:
     m_PersistentCalls:
       m_Calls: []
-  revealConfigUnfolded: 0
-  loopedConfigUnfolded: 0
+  revealConfigUnfolded: 1
+  loopedConfigUnfolded: 1
   hideConfigUnfolded: 0
-  eventsUnfolded: 0
+  eventsUnfolded: 1
   previewTime: 0
   previewMode: 0
   previewSliderValue: 0
@@ -3699,7 +2480,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2466296a5fb7e414f882c631b2a01579, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lastMaterial: {fileID: 121535494}
+  lastMaterial: {fileID: 1715351066}
   needsRefreshFontReferences: 0
   textComponent: {fileID: 1819562706}
   textLayeredComponent: {fileID: 0}
@@ -3720,7 +2501,7 @@ MonoBehaviour:
   materialConfigurator: {fileID: 1819562710}
   typewriter: {fileID: 1819562709}
   textLayered: {fileID: 0}
-  spline: {fileID: 0}
+  spline: {fileID: 1819562713}
   warp: {fileID: 0}
 --- !u!222 &1819562712
 CanvasRenderer:
@@ -3730,164 +2511,307 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1819562704}
   m_CullTransparentMesh: 1
---- !u!1 &1870467850
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1870467851}
-  - component: {fileID: 1870467854}
-  - component: {fileID: 1870467853}
-  - component: {fileID: 1870467852}
-  m_Layer: 0
-  m_Name: Rays
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1870467851
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1870467850}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2013099525}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 820, y: 820}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1870467852
+--- !u!114 &1819562713
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1870467850}
+  m_GameObject: {fileID: 1819562704}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9320b64bb8bdbde47b2486c59371297e, type: 3}
+  m_Script: {fileID: 11500000, guid: 295998fa5866f74428be10dceb0c06f4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  degreesPerSecond: -25
---- !u!114 &1870467853
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1870467850}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.9647059, g: 1, b: 0.6039216, a: 0.85}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
+  m_EditorClassIdentifier: AllIn1TextShaderAssembly::AllIn1Assets.AllIn1TextShader.AllIn1TextSpline
+  points:
+  - position: {x: -732.8557, y: -30.25644}
+    tangentIn: {x: -131.93994, y: 22.984863}
+    tangentOut: {x: 131.93994, y: -22.984863}
+    tangentMode: 1
+  - position: {x: 22.004425, y: 54.168365}
+    tangentIn: {x: -459.8455, y: 0.12922668}
+    tangentOut: {x: 459.8455, y: -0.12922668}
+    tangentMode: 1
+  - position: {x: 807.2263, y: -65.977295}
+    tangentIn: {x: -61.454956, y: 15.372894}
+    tangentOut: {x: 61.454956, y: -15.372894}
+    tangentMode: 1
+  closed: 0
+  curveResolution: 24
+  spacing: 1
+  autoFit: 0
+  baselineOffset: 0
+  clampEnds: 0
+  rotateWithCurve: 1
+  scrollMode: 0
+  scrollSpeed: 50
+  position: 0.5
+  enterExitEnabled: 0
+  visibleStart: 0
+  visibleEnd: 1
+  enterLength: 0.15
+  exitLength: 0.15
+  enterConfig: {fileID: 11400000, guid: bdc006de54e7ef147b69c32360ac737f, type: 2}
+  exitConfigSelected: {fileID: 11400000, guid: c4af4af79b03f7c408956513443d9b5b, type: 2}
+  useEnterAsExitConfig: 1
+  startHidden: 0
+  travelDirection: 0
+  travelDuration: 1
+  individualLetterTravel: 1
+  travelEase:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  driveTypewriter: 1
+  overrideTypewriterTiming: 1
+  onShowCompletedEvent:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 2d1a638899313ac47b6f24039f3196ea, type: 3}
-  m_UVRect:
+  onHideCompletedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  selectedPointIndex: 0
+  splineUnfolded: 1
+  layoutUnfolded: 1
+  movementUnfolded: 0
+  enterExitUnfolded: 0
+  eventsUnfolded: 0
+--- !u!114 &1819562714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819562704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0390bd8b8ffd640b34fe25065ff1df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::DG.Tweening.DOTweenAnimation
+  updateType: 0
+  isSpeedBased: 0
+  hasOnStart: 0
+  hasOnPlay: 0
+  hasOnUpdate: 0
+  hasOnStepComplete: 0
+  hasOnComplete: 0
+  hasOnTweenCreated: 0
+  hasOnRewind: 0
+  onStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onPlay:
+    m_PersistentCalls:
+      m_Calls: []
+  onUpdate:
+    m_PersistentCalls:
+      m_Calls: []
+  onStepComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onTweenCreated:
+    m_PersistentCalls:
+      m_Calls: []
+  onRewind:
+    m_PersistentCalls:
+      m_Calls: []
+  targetIsSelf: 1
+  targetGO: {fileID: 0}
+  tweenTargetIsTargetGO: 1
+  delay: 5
+  duration: 1.5
+  easeType: 28
+  easeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  loopType: 0
+  loops: 1
+  id: 
+  isRelative: 0
+  isFrom: 0
+  isIndependentUpdate: 0
+  autoKill: 1
+  autoGenerate: 1
+  isActive: 1
+  isValid: 1
+  target: {fileID: 1819562705}
+  animationType: 5
+  targetType: 11
+  forcedTargetType: 0
+  autoPlay: 1
+  useTargetAsV3: 0
+  endValueFloat: 0.8
+  endValueV3: {x: 0, y: 0, z: 0}
+  endValueV2: {x: 0, y: 0}
+  endValueColor: {r: 1, g: 1, b: 1, a: 1}
+  endValueString: 
+  endValueRect:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 1
-    height: 1
---- !u!222 &1870467854
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1870467850}
-  m_CullTransparentMesh: 1
---- !u!1 &1935352850
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1935352851}
-  - component: {fileID: 1935352853}
-  - component: {fileID: 1935352852}
-  m_Layer: 0
-  m_Name: Glow
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1935352851
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1935352850}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2090326468}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 460, y: 460}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1935352852
+    width: 0
+    height: 0
+  endValueTransform: {fileID: 0}
+  optionalBool0: 1
+  optionalBool1: 0
+  optionalFloat0: 0
+  optionalInt0: 0
+  optionalRotationMode: 0
+  optionalScrambleMode: 0
+  optionalShakeRandomnessMode: 0
+  optionalString: 
+--- !u!114 &1819562715
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1935352850}
+  m_GameObject: {fileID: 1819562704}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Script: {fileID: 11500000, guid: 4d0390bd8b8ffd640b34fe25065ff1df, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.6039216, b: 0.16470589, a: 0.5}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::DG.Tweening.DOTweenAnimation
+  updateType: 0
+  isSpeedBased: 0
+  hasOnStart: 0
+  hasOnPlay: 0
+  hasOnUpdate: 0
+  hasOnStepComplete: 0
+  hasOnComplete: 0
+  hasOnTweenCreated: 0
+  hasOnRewind: 0
+  onStart:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: c4ffdf900c7da714993a1d77325d37c6, type: 3}
-  m_UVRect:
+  onPlay:
+    m_PersistentCalls:
+      m_Calls: []
+  onUpdate:
+    m_PersistentCalls:
+      m_Calls: []
+  onStepComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  onTweenCreated:
+    m_PersistentCalls:
+      m_Calls: []
+  onRewind:
+    m_PersistentCalls:
+      m_Calls: []
+  targetIsSelf: 1
+  targetGO: {fileID: 0}
+  tweenTargetIsTargetGO: 1
+  delay: 5
+  duration: 1.5
+  easeType: 28
+  easeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  loopType: 0
+  loops: 1
+  id: 
+  isRelative: 0
+  isFrom: 0
+  isIndependentUpdate: 0
+  autoKill: 1
+  autoGenerate: 1
+  isActive: 1
+  isValid: 1
+  target: {fileID: 1819562705}
+  animationType: 2
+  targetType: 11
+  forcedTargetType: 0
+  autoPlay: 1
+  useTargetAsV3: 0
+  endValueFloat: 0
+  endValueV3: {x: 0, y: 120, z: 0}
+  endValueV2: {x: 0, y: 0}
+  endValueColor: {r: 1, g: 1, b: 1, a: 1}
+  endValueString: 
+  endValueRect:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 1
-    height: 1
---- !u!222 &1935352853
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1935352850}
-  m_CullTransparentMesh: 1
+    width: 0
+    height: 0
+  endValueTransform: {fileID: 0}
+  optionalBool0: 0
+  optionalBool1: 0
+  optionalFloat0: 0
+  optionalInt0: 0
+  optionalRotationMode: 0
+  optionalScrambleMode: 0
+  optionalShakeRandomnessMode: 0
+  optionalString: 
 --- !u!1 &1948930071
 GameObject:
   m_ObjectHideFlags: 0
@@ -4015,498 +2939,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!21 &1970761317
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: AllIn1Text/AllIn1Text
-  m_Shader: {fileID: 4800000, guid: b0ad53c5f3e24db4eab28b6c1e05acbb, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _COLORRAMPSTAGE_BEFOREEFFECTS
-  - _DROP_SHADOW_ON
-  - _EXTRUDE_ON
-  - _GRADIENTBLENDINGMODE_MULTIPLY
-  - _INNERGLOWBLENDING_ADDITIVE
-  - _LIGHTBLENDING_ADDITIVE
-  - _OUTLINE01POSITION_OUTSIDE
-  - _OUTLINE01SMOOTHNESSMODE_CLASSIC
-  - _OUTLINE02POSITION_OUTSIDE
-  - _OUTLINE02SMOOTHNESSMODE_CLASSIC
-  - _OUTLINE03POSITION_INSIDE
-  - _OUTLINE03SMOOTHNESSMODE_CLASSIC
-  - _OUTLINE_02_ON
-  - _SHADOWBLENDING_MULTIPLY
-  - _SPECULAR_ON
-  m_InvalidKeywords:
-  - RATIOS_OFF
-  - _BEVELLIGHTSOURCE_MATERIAL
-  - _BEVELSTYLE_CLASSIC
-  - _BLENDINGMODE_NONE
-  - _COLORRAMPLIGHTINGSTAGE_BEFORELIGHTING
-  - _DISTORTIONMOVEMENTTYPE_CONTINUOUS
-  - _EXTRUDELIGHTSOURCE_MATERIAL
-  - _GRADIENTSCOPE_CHARACTER
-  - _LEDSBACKGROUND_ENABLED
-  - _LEDSGRID_TEXT
-  - _OUTLINEPOSITION_INSIDE
-  - _OUTLINESMOOTHNESSMODE_CLASSIC
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _BlurredAtlas:
-        m_Texture: {fileID: 2800000, guid: 55e97afe5f3563445a0fcfde605762a1, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorGradientNoiseTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorGradientTex:
-        m_Texture: {fileID: 2800000, guid: e86b0a2f4d024b84e93a73195faa4194, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorRampTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DistortTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: -4534459634706315563, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _NormalMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OverlayTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ReflectionsMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ShineMask:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AdvancedConfigurationEnabled: 0
-    - _AlphaCutoffOn: 0
-    - _AlphaCutoffValue: 0.25
-    - _AtlasPadding: 20
-    - _BevelAffectOutlines: 0
-    - _BevelEnabled: 0
-    - _BevelLightSource: 0
-    - _BevelSize: 9
-    - _BevelStyle: 0
-    - _BlendDst: 10
-    - _BlendSrc: 1
-    - _BlendingMode: 0
-    - _Brightness: 0
-    - _CharacterExtraMargin: 0
-    - _ColorGradientNoiseCutoff: 0
-    - _ColorGradientNoiseOn: 0
-    - _ColorGradientNoiseSmoothness: 1
-    - _ColorGradientNoiseXSpeed: 1
-    - _ColorGradientNoiseYSpeed: 1
-    - _ColorGradientOn: 0
-    - _ColorGradingMidPoint: 0.5
-    - _ColorGradingOn: 0
-    - _ColorIntensity: 1.2
-    - _ColorMask: 15
-    - _ColorRampBlend: 1
-    - _ColorRampLuminosity: 0
-    - _ColorRampOn: 0
-    - _ColorRampScrollSpeed: 0
-    - _ColorRampStage: 0
-    - _ColorRampTiling: 1
-    - _Contrast: 1
-    - _ContrastBrightnessOn: 0
-    - _CullMode: 0
-    - _CullingMode: 0
-    - _CustomFaceDilate: 0
-    - _CustomOutlineSoftness: 0
-    - _DistortAmount: 0.5
-    - _DistortXSpeed: 0.1
-    - _DistortYSpeed: 0.1
-    - _Distortion: 0
-    - _DistortionFrequency: 4
-    - _DistortionMovementType: 0
-    - _DropShadow02On: 0
-    - _DropShadow02_OffsetX: 3
-    - _DropShadow02_OffsetY: 0
-    - _DropShadow02_Size: 0.5
-    - _DropShadow02_Smoothness: 0
-    - _DropShadowOn: 1
-    - _DropShadowsOffsetX: 0
-    - _DropShadowsOffsetY: -32.97273
-    - _DropShadowsSize: 0.69022727
-    - _DropShadowsSmoothness: 0.6
-    - _ExtrudeAngle: 270
-    - _ExtrudeDepth: 20.290909
-    - _ExtrudeDepthShade: 0.5
-    - _ExtrudeLetterTint: 0
-    - _ExtrudeLightAngle: 300
-    - _ExtrudeLightElevation: 90
-    - _ExtrudeLightSmoothness: 1
-    - _ExtrudeLightSource: 0
-    - _ExtrudeOn: 1
-    - _ExtrudeOutlineWidth: 0
-    - _FadeAmount: 0
-    - _FadeBurnOn: 0
-    - _FadeBurnWidth: 0.01
-    - _FadeOn: 0
-    - _FadePower: 1
-    - _FadeTransition: 0.2
-    - _Flicker: 0
-    - _FlickerAlpha: 0
-    - _FlickerFreq: 0.2
-    - _FlickerPercent: 0.05
-    - _FontPropertiesEnabled: 0
-    - _Glitch: 0
-    - _GlitchAmount: 10
-    - _GlitchSize: 0.5
-    - _GlitchSpeed: 10
-    - _GradientAngle: 90
-    - _GradientBlend: 1
-    - _GradientBlendingMode: 1
-    - _GradientOrigin: 0
-    - _GradientScope: 1
-    - _GradientSize: 1
-    - _GradientSpeed: 0
-    - _Greyscale: 0
-    - _GreyscaleBlend: 1
-    - _GreyscaleLuminosity: 0
-    - _HandDrawn: 0
-    - _HandDrawnAmount: 0.2
-    - _HandDrawnBlend: 1
-    - _HandDrawnNumSteps: 5
-    - _HandDrawnSpeed: 5
-    - _Hologram: 0
-    - _HologramAccentFrequency: 2
-    - _HologramAccentGlow: 0.6
-    - _HologramAccentSpeed: 1
-    - _HologramAccentWidth: 0.3
-    - _HologramBaseAlpha: 0.1
-    - _HologramFrequency: 4
-    - _HologramLineGlow: 0.35
-    - _HologramLineSmoothness: 2
-    - _HologramLineWidth: 0.45
-    - _HologramRotation: 0
-    - _HologramScrollSpeed: 2
-    - _HologramTint: 0.75
-    - _HueBrightness: 1
-    - _HueSaturation: 1
-    - _HueShift: 0
-    - _HueShiftEnabled: 0
-    - _InnerAlpha: 1
-    - _InnerGlowAtten: 1
-    - _InnerGlowBlending: 0
-    - _InnerGlowOn: 0
-    - _InnerGlowSize: 0.2
-    - _InnerGlowSmoothness: 0.8
-    - _LedOn: 0
-    - _LedSize: 0.5
-    - _LedsColorTransition: 0
-    - _LedsEdgeDimming: 0.25
-    - _LedsGrid: 0
-    - _LedsIntensity: 2
-    - _LedsRoundness: 1
-    - _LedsSoftness: 0.1
-    - _LedsVariation: 0.15
-    - _LightAngle: 120
-    - _LightBlending: 1
-    - _LightCutoff: 0.5
-    - _LightElevation: 35
-    - _LightIntensity: 1.4
-    - _LightSmoothness: 0.75
-    - _NormalFaceAtten: 1
-    - _NormalMapOn: 0
-    - _NormalOutlineAtten: 1
-    - _NormalStrength: 1
-    - _NumLeds: 64
-    - _OuterGlowAttenuation: 1
-    - _OuterGlowOn: 0
-    - _OuterGlowSize: 0.2
-    - _OuterGlowSmoothness: 0.5
-    - _Outline01Position: 1
-    - _Outline01Smoothness: 0
-    - _Outline01SmoothnessMode: 0
-    - _Outline01Width: 0.62
-    - _Outline02On: 1
-    - _Outline02Position: 1
-    - _Outline02Smoothness: 0
-    - _Outline02SmoothnessMode: 0
-    - _Outline02Width: 0.36
-    - _Outline03On: 0
-    - _Outline03Position: 0
-    - _Outline03Smoothness: 0
-    - _Outline03SmoothnessMode: 0
-    - _Outline03Width: 0.182
-    - _OutlineOn: 0
-    - _OverlayBlend: 1
-    - _OverlayGlow: 1
-    - _OverlayTextureOn: 0
-    - _OverlayTextureScrollXSpeed: 0.25
-    - _OverlayTextureScrollYSpeed: 0.25
-    - _Pixelate: 0
-    - _PixelateSize: 32
-    - _Posterize: 0
-    - _PosterizeGamma: 0.75
-    - _PosterizeNumColors: 8
-    - _ReflectionsAtten: 0.5
-    - _ReflectionsOn: 0
-    - _RenderPreset: 1
-    - _RoundWave: 0
-    - _RoundWaveSpeed: 2
-    - _RoundWaveStrength: 0.7
-    - _ShadowBlending: 0
-    - _ShadowCutoff: 0
-    - _ShadowSmoothness: 0.6
-    - _ShakeBlend: 1
-    - _ShakeSpeedMult: 1
-    - _Shine: 0
-    - _ShineGlow: 1
-    - _ShineLocation: 0.5
-    - _ShinePathLength: 1
-    - _ShineRotate: 0
-    - _ShineSpeed: 0.5
-    - _ShineWidth: 0.1
-    - _Shininess: 1.4
-    - _SpecularCutoff: 0.2
-    - _SpecularIntensity: 1.8
-    - _SpecularOn: 1
-    - _SpecularSmoothness: 0.6
-    - _Stencil: 0
-    - _StencilComp: 8
-    - _StencilOp: 0
-    - _StencilReadMask: 255
-    - _StencilWriteMask: 255
-    - _TextureHeight: 2048
-    - _TextureWidth: 2048
-    - _Twist: 0
-    - _TwistStretchX: 1
-    - _TwistStretchY: 1
-    - _TwistUvAmount: 1
-    - _TwistUvPosX: 0.5
-    - _TwistUvPosY: 0.5
-    - _TwistUvRadius: 0.75
-    - _VertexShakeOn: 0
-    - _Warp: 0
-    - _WarpScale: 0.5
-    - _WarpSpeed: 8
-    - _WarpStrength: 0.025
-    - _Wave: 0
-    - _WaveAmount: 7
-    - _WaveSpeed: 10
-    - _WaveStrength: 7.5
-    - _WaveX: 0
-    - _WaveY: 0.5
-    - _WeightBold: 0.75
-    - _WeightNormal: 0
-    - _Wind: 0
-    - _WindAnchor: 0
-    - _WindBendAmount: 15
-    - _WindGustStrength: 0.5
-    - _WindLean: 0
-    - _WindRandomness: 0.15
-    - _WindSpeed: 0.5
-    - _WindWaveFrequency: 0.4
-    - _ZTestMode: 4
-    - _ZWrite: 0
-    m_Colors:
-    - _ColorGradingDark: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorGradingLight: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorGradingMiddle: {r: 1, g: 1, b: 1, a: 1}
-    - _DropShadow02_Color: {r: 0, g: 0, b: 0, a: 1}
-    - _DropShadowColor: {r: 0, g: 0, b: 0, a: 0.55}
-    - _ExtrudeColor: {r: 0.3529412, g: 0, b: 0.0627451, a: 1}
-    - _ExtrudeLightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ExtrudeOutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ExtrudeShadowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
-    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
-    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
-    - _HologramColor: {r: 1.25, g: 2.8, b: 6.8, a: 1}
-    - _InnerGlowColor: {r: 0, g: 1, b: 0, a: 0.5}
-    - _LedsColor01: {r: 1, g: 1, b: 1, a: 1}
-    - _LedsColor02: {r: 0, g: 1, b: 0, a: 1}
-    - _LightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _OuterGlowColor: {r: 0, g: 1, b: 0, a: 0.5}
-    - _Outline01Color: {r: 0.10980392, g: 0.039215688, b: 0.07058824, a: 1}
-    - _Outline02Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Outline03Color: {r: 0, g: 0, b: 0, a: 1}
-    - _OverlayColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0.6764706, g: 0.5, b: 0.53137255, a: 1}
-    - _ShakeMaxDisplacement: {r: 0.1, g: 0.1, b: 0.1, a: 0}
-    - _ShakeSpeed: {r: 41, g: 49, b: 45, a: 0}
-    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
-    - bottomLeftRect: {r: -43.315, g: -94.3, b: 0, a: 1}
-    - rectSize: {r: 86.63, g: 188.6, b: 0, a: 0}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
---- !u!1 &2013099522
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2013099525}
-  - component: {fileID: 2013099524}
-  - component: {fileID: 2013099523}
-  m_Layer: 0
-  m_Name: Burst
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2013099523
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2013099522}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1750f224db9644fc902656fc9c0ac09f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fadeInDuration: 0.22
-  fadeOutDuration: 0.25
-  ease: 1
-  hiddenScale: {x: 0.3, y: 0.3, z: 1}
-  hiddenRotation: 0
---- !u!225 &2013099524
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2013099522}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
---- !u!224 &2013099525
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2013099522}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 458722480}
-  - {fileID: 1870467851}
-  m_Father: {fileID: 1779296851}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &2064075278
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2064075279}
-  - component: {fileID: 2064075281}
-  - component: {fileID: 2064075280}
-  m_Layer: 0
-  m_Name: Glow
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &2064075279
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2064075278}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1364631429}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 460, y: 460}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2064075280
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2064075278}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.22745098, b: 0.16470589, a: 0.5}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: c4ffdf900c7da714993a1d77325d37c6, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &2064075281
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2064075278}
-  m_CullTransparentMesh: 1
 --- !u!1 &2067205302
 GameObject:
   m_ObjectHideFlags: 0
@@ -4610,525 +3042,69 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!1 &2090326465
-GameObject:
+--- !u!1001 &2131743673
+PrefabInstance:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2090326468}
-  - component: {fileID: 2090326467}
-  - component: {fileID: 2090326466}
-  m_Layer: 0
-  m_Name: Glow2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2090326466
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2090326465}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1750f224db9644fc902656fc9c0ac09f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fadeInDuration: 0.12
-  fadeOutDuration: 0.25
-  ease: 0
-  hiddenScale: {x: 0.4, y: 0.4, z: 1}
-  hiddenRotation: 0
---- !u!225 &2090326467
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2090326465}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
---- !u!224 &2090326468
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2090326465}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1935352851}
-  m_Father: {fileID: 1779296851}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!21 &2128555727
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: MAT_MAT_Preset_Basic
-  m_Shader: {fileID: 4800000, guid: b0ad53c5f3e24db4eab28b6c1e05acbb, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _COLORRAMPSTAGE_BEFOREEFFECTS
-  - _DROP_SHADOW_ON
-  - _EXTRUDE_ON
-  - _GRADIENTBLENDINGMODE_MULTIPLY
-  - _INNERGLOWBLENDING_ADDITIVE
-  - _LIGHTBLENDING_ADDITIVE
-  - _OUTLINE01POSITION_OUTSIDE
-  - _OUTLINE01SMOOTHNESSMODE_CLASSIC
-  - _OUTLINE02POSITION_OUTSIDE
-  - _OUTLINE02SMOOTHNESSMODE_CLASSIC
-  - _OUTLINE03POSITION_INSIDE
-  - _OUTLINE03SMOOTHNESSMODE_CLASSIC
-  - _OUTLINE_02_ON
-  - _SHADOWBLENDING_MULTIPLY
-  - _SPECULAR_ON
-  m_InvalidKeywords:
-  - RATIOS_OFF
-  - _BEVELLIGHTSOURCE_MATERIAL
-  - _BEVELSTYLE_CLASSIC
-  - _BLENDINGMODE_NONE
-  - _COLORRAMPLIGHTINGSTAGE_BEFORELIGHTING
-  - _DISTORTIONMOVEMENTTYPE_CONTINUOUS
-  - _EXTRUDELIGHTSOURCE_MATERIAL
-  - _GRADIENTSCOPE_CHARACTER
-  - _LEDSBACKGROUND_ENABLED
-  - _LEDSGRID_TEXT
-  - _OUTLINEPOSITION_INSIDE
-  - _OUTLINESMOOTHNESSMODE_CLASSIC
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
+  serializedVersion: 2
+  m_Modification:
     serializedVersion: 3
-    m_TexEnvs:
-    - _BlurredAtlas:
-        m_Texture: {fileID: 2800000, guid: 55e97afe5f3563445a0fcfde605762a1, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _BumpMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorGradientNoiseTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorGradientTex:
-        m_Texture: {fileID: 2800000, guid: e86b0a2f4d024b84e93a73195faa4194, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ColorRampTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DetailAlbedoMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DetailMask:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DetailNormalMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _DistortTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _EmissionMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _FadeTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: -4534459634706315563, guid: d895e4f4b538a8a4bb12eed19e9d0361, type: 2}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MetallicGlossMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _NormalMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OcclusionMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _OverlayTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ParallaxMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ReflectionsMap:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _ShineMask:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _WindNoise:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _AdvancedConfigurationEnabled: 0
-    - _AlphaCutoffOn: 0
-    - _AlphaCutoffValue: 0.25
-    - _AtlasPadding: 20
-    - _Bevel: 0.5
-    - _BevelAffectOutlines: 0
-    - _BevelEnabled: 0
-    - _BevelLightSource: 0
-    - _BevelSize: 9
-    - _BevelStyle: 0
-    - _BlendDst: 10
-    - _BlendSrc: 1
-    - _BlendingMode: 0
-    - _Brightness: 0
-    - _BumpScale: 1
-    - _CharacterExtraMargin: 0
-    - _CloseShadowsAttenuation: 1
-    - _CloseShadowsOn: 0
-    - _CloseShadowsSize: 0.7
-    - _CloseShadowsSmoothness: 1
-    - _ColorGradientNoiseCutoff: 0
-    - _ColorGradientNoiseOn: 0
-    - _ColorGradientNoiseSmoothness: 1
-    - _ColorGradientNoiseXSpeed: 1
-    - _ColorGradientNoiseYSpeed: 1
-    - _ColorGradientOn: 0
-    - _ColorGradingMidPoint: 0.5
-    - _ColorGradingOn: 0
-    - _ColorIntensity: 1.2
-    - _ColorMask: 15
-    - _ColorRampBlend: 1
-    - _ColorRampLightingStage: 0
-    - _ColorRampLuminosity: 0
-    - _ColorRampOn: 0
-    - _ColorRampScrollSpeed: 0
-    - _ColorRampStage: 0
-    - _ColorRampTiling: 1
-    - _Contrast: 1
-    - _ContrastBrightnessOn: 0
-    - _CullMode: 0
-    - _CullingMode: 0
-    - _CustomFaceDilate: 0
-    - _CustomOutlineSoftness: 0
-    - _Cutoff: 0.5
-    - _DetailNormalMapScale: 1
-    - _DistortAmount: 0.5
-    - _DistortXSpeed: 0.1
-    - _DistortYSpeed: 0.1
-    - _Distortion: 0
-    - _DistortionFrequency: 4
-    - _DistortionMovementType: 0
-    - _DropShadow02On: 0
-    - _DropShadow02_OffsetX: 3
-    - _DropShadow02_OffsetY: 0
-    - _DropShadow02_Size: 0.5
-    - _DropShadow02_Smoothness: 0
-    - _DropShadowOn: 1
-    - _DropShadowsOffsetX: 0
-    - _DropShadowsOffsetY: -32.97273
-    - _DropShadowsSize: 0.69022727
-    - _DropShadowsSmoothness: 0.6
-    - _DstBlend: 0
-    - _ExtrudeAngle: 270
-    - _ExtrudeDepth: 20.290909
-    - _ExtrudeDepthShade: 0.5
-    - _ExtrudeLetterTint: 0
-    - _ExtrudeLightAngle: 300
-    - _ExtrudeLightElevation: 90
-    - _ExtrudeLightSmoothness: 1
-    - _ExtrudeLightSource: 0
-    - _ExtrudeOn: 1
-    - _ExtrudeOutlineWidth: 0
-    - _FaceDilate: 0
-    - _FadeAmount: 0
-    - _FadeBurnOn: 0
-    - _FadeBurnWidth: 0.01
-    - _FadeOn: 0
-    - _FadePower: 1
-    - _FadeTransition: 0.2
-    - _Flicker: 0
-    - _FlickerAlpha: 0
-    - _FlickerFreq: 0.2
-    - _FlickerPercent: 0.05
-    - _FontPropertiesEnabled: 0
-    - _Glitch: 0
-    - _GlitchAmount: 10
-    - _GlitchSize: 0.5
-    - _GlitchSpeed: 10
-    - _GlossMapScale: 1
-    - _Glossiness: 0.5
-    - _GlossyReflections: 1
-    - _GradientAngle: 90
-    - _GradientBlend: 1
-    - _GradientBlendingMode: 1
-    - _GradientOrigin: 0
-    - _GradientScale: 21
-    - _GradientScope: 1
-    - _GradientSize: 1
-    - _GradientSpeed: 0
-    - _Greyscale: 0
-    - _GreyscaleBlend: 1
-    - _GreyscaleLuminosity: 0
-    - _HandDrawn: 0
-    - _HandDrawnAmount: 0.2
-    - _HandDrawnBlend: 1
-    - _HandDrawnNumSteps: 5
-    - _HandDrawnSpeed: 5
-    - _Hologram: 0
-    - _HologramAccentAlpha: 0.5
-    - _HologramAccentFrequency: 2
-    - _HologramAccentGlow: 0.6
-    - _HologramAccentSpeed: 1
-    - _HologramAccentWidth: 0.3
-    - _HologramAlpha: 1
-    - _HologramBaseAlpha: 0.1
-    - _HologramFrequency: 4
-    - _HologramLineCenter: 0.5
-    - _HologramLineGlow: 0.35
-    - _HologramLineSmoothness: 2
-    - _HologramLineSpacing: 2
-    - _HologramLineWidth: 0.45
-    - _HologramRotation: 0
-    - _HologramScrollSpeed: 2
-    - _HologramTint: 0.75
-    - _HueBrightness: 1
-    - _HueSaturation: 1
-    - _HueShift: 0
-    - _HueShiftEnabled: 0
-    - _InnerAlpha: 1
-    - _InnerGlowAtten: 1
-    - _InnerGlowBlending: 0
-    - _InnerGlowOn: 0
-    - _InnerGlowSize: 0.2
-    - _InnerGlowSmoothness: 0.8
-    - _LedOn: 0
-    - _LedSize: 0.5
-    - _LedsBackground: 0
-    - _LedsColorTransition: 0
-    - _LedsEdgeDimming: 0.25
-    - _LedsGrid: 0
-    - _LedsIntensity: 2
-    - _LedsRoundness: 1
-    - _LedsSmooth: 0.5
-    - _LedsSoftness: 0.1
-    - _LedsVariation: 0.15
-    - _LightAngle: 120
-    - _LightBlending: 1
-    - _LightCutoff: 0.5
-    - _LightElevation: 35
-    - _LightIntensity: 1.4
-    - _LightSmoothness: 0.75
-    - _MaskSoftnessX: 0
-    - _MaskSoftnessY: 0
-    - _Metallic: 0
-    - _Mode: 0
-    - _NormalFaceAtten: 1
-    - _NormalMapOn: 0
-    - _NormalOutlineAtten: 1
-    - _NormalStrength: 1
-    - _NumLeds: 64
-    - _OcclusionStrength: 1
-    - _OuterGlowAttenuation: 1
-    - _OuterGlowOn: 0
-    - _OuterGlowSize: 0.2
-    - _OuterGlowSmoothness: 0.5
-    - _Outline01Position: 1
-    - _Outline01Smoothness: 0
-    - _Outline01SmoothnessMode: 0
-    - _Outline01Width: 0.62
-    - _Outline02On: 1
-    - _Outline02Position: 1
-    - _Outline02Smoothness: 0
-    - _Outline02SmoothnessMode: 0
-    - _Outline02Width: 0.36
-    - _Outline03On: 0
-    - _Outline03Position: 0
-    - _Outline03Smoothness: 0
-    - _Outline03SmoothnessMode: 0
-    - _Outline03Width: 0.182
-    - _OutlineOn: 0
-    - _OutlinePosition: 0
-    - _OutlineSmoothnessMode: 0
-    - _OutlineSoftness: 0
-    - _OutlineWidth: 0
-    - _OutlineWidth00000: 0.1
-    - _OverlayBlend: 1
-    - _OverlayGlow: 1
-    - _OverlayTextureOn: 0
-    - _OverlayTextureScrollXSpeed: 0.25
-    - _OverlayTextureScrollYSpeed: 0.25
-    - _Parallax: 0.02
-    - _PerspectiveFilter: 0.875
-    - _Pixelate: 0
-    - _PixelateSize: 32
-    - _Posterize: 0
-    - _PosterizeGamma: 0.75
-    - _PosterizeNumColors: 8
-    - _ReflectionsAtten: 0.5
-    - _ReflectionsOn: 0
-    - _RenderPreset: 1
-    - _RoundWave: 0
-    - _RoundWaveSpeed: 2
-    - _RoundWaveStrength: 0.7
-    - _ScaleRatioA: 1
-    - _ScaleRatioB: 1
-    - _ScaleRatioC: 1
-    - _ScaleX: 1
-    - _ScaleY: 1
-    - _ShaderFlags: 0
-    - _ShadowBlending: 0
-    - _ShadowCutoff: 0
-    - _ShadowSmoothness: 0.6
-    - _ShakeBlend: 1
-    - _ShakeSpeedMult: 1
-    - _Sharpness: 0
-    - _Shine: 0
-    - _ShineGlow: 1
-    - _ShineLocation: 0.5
-    - _ShinePathLength: 1
-    - _ShineRotate: 0
-    - _ShineSpeed: 0.5
-    - _ShineWidth: 0.1
-    - _Shininess: 1.4
-    - _SmoothnessTextureChannel: 0
-    - _SpecularCutoff: 0.2
-    - _SpecularHighlights: 1
-    - _SpecularIntensity: 1.8
-    - _SpecularOn: 1
-    - _SpecularSmoothness: 0.6
-    - _SrcBlend: 1
-    - _Stencil: 0
-    - _StencilComp: 8
-    - _StencilOp: 0
-    - _StencilReadMask: 255
-    - _StencilWriteMask: 255
-    - _TextureHeight: 2048
-    - _TextureWidth: 2048
-    - _Twist: 0
-    - _TwistStretchX: 1
-    - _TwistStretchY: 1
-    - _TwistUvAmount: 1
-    - _TwistUvPosX: 0.5
-    - _TwistUvPosY: 0.5
-    - _TwistUvRadius: 0.75
-    - _UVSec: 0
-    - _UnderlayDilate: 0.952
-    - _UnderlayOffsetX: -0.14
-    - _UnderlayOffsetY: 0.24
-    - _UnderlaySoftness: 0.188
-    - _VertexOffsetX: 0
-    - _VertexOffsetY: 0
-    - _VertexShakeOn: 0
-    - _Warp: 0
-    - _WarpScale: 0.5
-    - _WarpSpeed: 8
-    - _WarpStrength: 0.025
-    - _Wave: 0
-    - _WaveAmount: 7
-    - _WaveSpeed: 10
-    - _WaveStrength: 7.5
-    - _WaveX: 0
-    - _WaveY: 0.5
-    - _WeightBold: 0.75
-    - _WeightNormal: 0
-    - _Wind: 0
-    - _WindAnchor: 0
-    - _WindBendAmount: 15
-    - _WindForceX: 16
-    - _WindForceY: 8
-    - _WindGustStrength: 0.5
-    - _WindLean: 0
-    - _WindRandomness: 0.15
-    - _WindSpeed: 0.5
-    - _WindWaveFrequency: 0.4
-    - _ZTestMode: 4
-    - _ZWrite: 0
-    m_Colors:
-    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
-    - _CloseShadowsColor: {r: 0, g: 0, b: 0, a: 1}
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorGradingDark: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorGradingLight: {r: 1, g: 1, b: 1, a: 1}
-    - _ColorGradingMiddle: {r: 1, g: 1, b: 1, a: 1}
-    - _DropShadow02_Color: {r: 0, g: 0, b: 0, a: 1}
-    - _DropShadowColor: {r: 0, g: 0, b: 0, a: 0.55}
-    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ExtrudeColor: {r: 0.3529412, g: 0, b: 0.0627451, a: 1}
-    - _ExtrudeLightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ExtrudeOutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ExtrudeShadowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
-    - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
-    - _GreyscaleTintColor: {r: 1, g: 1, b: 1, a: 1}
-    - _HologramColor: {r: 1.25, g: 2.8, b: 6.8, a: 1}
-    - _InnerGlowColor: {r: 0, g: 1, b: 0, a: 0.5}
-    - _LedsColor01: {r: 1, g: 1, b: 1, a: 1}
-    - _LedsColor02: {r: 0, g: 1, b: 0, a: 1}
-    - _LightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _OuterGlowColor: {r: 0, g: 1, b: 0, a: 0.5}
-    - _Outline01Color: {r: 0.10980392, g: 0.039215688, b: 0.07058824, a: 1}
-    - _Outline02Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Outline03Color: {r: 0, g: 0, b: 0, a: 1}
-    - _OutlineColor: {r: 0.00055434654, g: 0, b: 0, a: 1}
-    - _OverlayColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0.6764706, g: 0.5, b: 0.53137255, a: 1}
-    - _ShakeMaxDisplacement: {r: 0.1, g: 0.1, b: 0.1, a: 0}
-    - _ShakeSpeed: {r: 41, g: 49, b: 45, a: 0}
-    - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
-    - _UnderlayColor: {r: 0.24296403, g: 1, b: 0, a: 0.5}
-    - bottomLeftRect: {r: -43.565, g: -94.3, b: 0, a: 1}
-    - rectSize: {r: 87.13, g: 188.6, b: 0, a: 0}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4834223626572779385, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4834223626572779385, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4834223626572779385, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4834223626572779385, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4834223626572779385, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4834223626572779385, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4834223626572779385, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4834223626572779385, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4834223626572779385, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4834223626572779385, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7370688103532160360, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
+      propertyPath: m_Name
+      value: Scene Transitioner
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9e231ba446800aa4ebe635b040ef13bd, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1700835473}
-  - {fileID: 1373124725}
+  - {fileID: 2131743673}
   - {fileID: 1948930073}
   - {fileID: 1708231487}
   - {fileID: 2067205306}

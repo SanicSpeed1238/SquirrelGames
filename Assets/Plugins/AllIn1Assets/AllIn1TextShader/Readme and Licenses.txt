@@ -9,11 +9,11 @@ https://docs.seasidegamestudios.com/text-toolkit/
 
 ## Platform Requirements
 
-The text effects read per character data from compute buffers in the shader, so they need a GPU that supports compute buffers in vertex shaders:
-- Supported: DirectX 11 and 12, Metal, Vulkan, desktop OpenGL 4.3 or later, and OpenGL ES 3.1 devices whose GPU exposes buffers to vertex shaders.
-- Not supported: WebGL, OpenGL ES 3.0, and OpenGL ES 3.1 GPUs without vertex shader buffers (common on older Android devices).
+The text effects need shader model 3.5:
+- Supported: DirectX 11 and 12, Metal, Vulkan, desktop OpenGL, OpenGL ES 3.0 or later, and WebGL 2.
+- Not supported: OpenGL ES 2.0 and WebGL 1.
 
-On unsupported platforms the text still renders with its face color and dilate, but without shader effects. The animations (typewriter, tags, spline, warp) keep working.
+On unsupported platforms the text still renders with its face color, dilate and softness, but without shader effects. The animations (typewriter, tags, spline, warp) keep working.
 
 ## Contact Information
 
@@ -54,6 +54,7 @@ Restrictions:
    - Bangers: https://fonts.google.com/specimen/Bangers
    - Bungee Shade: https://fonts.google.com/specimen/Bungee+Shade
    - Cinzel Decorative: https://fonts.google.com/specimen/Cinzel+Decorative
+   - Kalam: https://fonts.google.com/specimen/Kalam
    - Lilita One: https://fonts.google.com/specimen/Lilita+One
    - Monoton: https://fonts.google.com/specimen/Monoton
    - Pacifico: https://fonts.google.com/specimen/Pacifico

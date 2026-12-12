@@ -8,12 +8,32 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: LuckiestGuy - Player
-  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Shader: {fileID: 4800000, guid: b0ad53c5f3e24db4eab28b6c1e05acbb, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - _COLORRAMPSTAGE_BEFOREEFFECTS
+  - _EXTRUDE_ON
+  - _GRADIENTBLENDINGMODE_MULTIPLY
+  - _GRADIENTSCOPE_RECT
+  - _INNERGLOWBLENDING_MULTIPLY
+  - _LIGHTBLENDING_ADDITIVE
+  - _OUTLINE01POSITION_OUTSIDE
+  - _OUTLINE01SMOOTHNESSMODE_CLASSIC
+  - _OUTLINE02POSITION_OUTSIDE
+  - _OUTLINE02SMOOTHNESSMODE_CLASSIC
+  - _OUTLINE03POSITION_INSIDE
+  - _OUTLINE03SMOOTHNESSMODE_CLASSIC
+  - _OUTLINE_ON
+  - _SHADOWBLENDING_MULTIPLY
+  m_InvalidKeywords:
   - UNDERLAY_ON
-  m_InvalidKeywords: []
+  - _BEVELLIGHTSOURCE_MATERIAL
+  - _BEVELSTYLE_CLASSIC
+  - _BLENDINGMODE_NONE
+  - _DISTORTIONMOVEMENTTYPE_CONTINUOUS
+  - _EXTRUDELIGHTSOURCE_MATERIAL
+  - _LEDSGRID_TEXT
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -86,11 +106,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AdvancedConfigurationEnabled: 1
+    - _AdvancedConfigurationEnabled: 0
     - _AlphaCutoffOn: 0
     - _AlphaCutoffValue: 0.25
     - _Ambient: 0.5
-    - _AtlasPadding: 9
+    - _AtlasPadding: 20
     - _Bevel: 0.5
     - _BevelAffectOutlines: 0
     - _BevelClamp: 0
@@ -147,16 +167,16 @@ Material:
     - _DropShadowsOffsetY: 0
     - _DropShadowsSize: 0.5
     - _DropShadowsSmoothness: 0
-    - _ExtrudeAngle: 270
-    - _ExtrudeDepth: 10
+    - _ExtrudeAngle: 0
+    - _ExtrudeDepth: 0
     - _ExtrudeDepthShade: 0.3
     - _ExtrudeLetterTint: 1
-    - _ExtrudeLightAngle: 300
+    - _ExtrudeLightAngle: 0
     - _ExtrudeLightElevation: 0
     - _ExtrudeLightSmoothness: 1
     - _ExtrudeLightSource: 0
-    - _ExtrudeOn: 0
-    - _ExtrudeOutlineWidth: 0
+    - _ExtrudeOn: 1
+    - _ExtrudeOutlineWidth: 0.5
     - _FaceDilate: 0.1
     - _FaceUVSpeedX: 0
     - _FaceUVSpeedY: 0
@@ -170,7 +190,7 @@ Material:
     - _FlickerAlpha: 0
     - _FlickerFreq: 0.2
     - _FlickerPercent: 0.05
-    - _FontPropertiesEnabled: 1
+    - _FontPropertiesEnabled: 0
     - _Glitch: 0
     - _GlitchAmount: 10
     - _GlitchSize: 0.5
@@ -247,7 +267,7 @@ Material:
     - _Outline01Position: 1
     - _Outline01Smoothness: 0
     - _Outline01SmoothnessMode: 0
-    - _Outline01Width: 0.38
+    - _Outline01Width: 0.5
     - _Outline02On: 0
     - _Outline02Position: 1
     - _Outline02Smoothness: 0
@@ -258,7 +278,7 @@ Material:
     - _Outline03Smoothness: 0
     - _Outline03SmoothnessMode: 0
     - _Outline03Width: 0.09
-    - _OutlineOn: 0
+    - _OutlineOn: 1
     - _OutlineSoftness: 0
     - _OutlineUVSpeedX: 0
     - _OutlineUVSpeedY: 0
@@ -357,10 +377,10 @@ Material:
     - _DropShadow02_Color: {r: 0, g: 0, b: 0, a: 1}
     - _DropShadowColor: {r: 0, g: 0, b: 0, a: 1}
     - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
-    - _ExtrudeColor: {r: 0.6, g: 0.6, b: 0.65, a: 1}
+    - _ExtrudeColor: {r: 1, g: 1, b: 1, a: 1}
     - _ExtrudeLightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ExtrudeOutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ExtrudeShadowColor: {r: 0.39999998, g: 0.39999998, b: 0.5, a: 1}
+    - _ExtrudeOutlineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ExtrudeShadowColor: {r: 0.4716981, g: 0.4716981, b: 0.4716981, a: 1}
     - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
     - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
     - _GlowColor: {r: 0, g: 0, b: 0, a: 0.5}
@@ -385,7 +405,7 @@ Material:
     - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
     - _UnderlayColor: {r: 1, g: 1, b: 1, a: 1}
-    - bottomLeftRect: {r: 0, g: 0, b: 0, a: 0}
-    - rectSize: {r: 0, g: 0, b: 0, a: 0}
+    - bottomLeftRect: {r: -300, g: -150, b: 0, a: 1}
+    - rectSize: {r: 600, g: 300, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

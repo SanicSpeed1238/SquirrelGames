@@ -12,8 +12,25 @@
 #define GET_POSITION_OS(input)			input.interpolator_01.xyz
 #define SET_POSITION_OS(input, value)	input.interpolator_01.xyz = value;
 
-#define GET_VERTEX_ID(input) input.interpolator_01.w
-#define SET_VERTEX_ID(input, value) input.interpolator_01.w = value;
+//The quad data, decoded once per vertex (DecodeQuadData) and the same on the quad's four corners, so it reaches the pixels flat
+#define SET_QUAD_DATA(input, quad) \
+	input.interpolator_07 = quad.uvCorners; \
+	input.interpolator_08 = quad.uvCornersInAtlas; \
+	input.interpolator_09 = float4(quad.glyphRight, quad.kind, quad.timingSeed); \
+	input.interpolator_10 = float4(quad.characterAspectRatio, g_EmSize, g_RectSize.xy);
+
+//Fills the quad data and the per text values the fragment stage reads
+#define GET_QUAD_DATA(input, quad) \
+	QuadData quad; \
+	quad.cornerUV = 0; \
+	quad.uvCorners = input.interpolator_07; \
+	quad.uvCornersInAtlas = input.interpolator_08; \
+	quad.glyphRight = input.interpolator_09.xy; \
+	quad.kind = input.interpolator_09.z; \
+	quad.timingSeed = input.interpolator_09.w; \
+	quad.characterAspectRatio = input.interpolator_10.x; \
+	g_EmSize = input.interpolator_10.y; \
+	g_RectSize = float4(input.interpolator_10.zw, 0.0, 0.0);
 
 #define GET_VIEWDIR_WS(input) input.interpolator_02.xyz
 #define SET_VIEWDIR_WS(input, value) input.interpolator_02.xyz = value;

@@ -15,6 +15,6 @@ namespace AllIn1Assets.AllIn1TextShader
 			= "This object has no TextMeshPro text (TextMeshPro or TextMeshPro - Text (UI)), so this component has nothing to drive. Add one to the object, or remove this component.";
 
 		public const string STR_WARNING_OTHER_FONT_CHARACTERS
-			= "{0} of this text's characters are missing from its font asset, so TextMeshPro draws them from another asset: a fallback font, a bold or italic typeface from the font's weight table, or a sprite. Those characters don't get this text's shader effects, and they don't reveal, hide or animate with it (they show from the start). To include them, add them to this font asset, or use a font asset that has them.";
+			= "{0} of this text's characters are missing from its font asset, so TextMeshPro draws them from another asset: a fallback font, a bold or italic typeface from the font's weight table, or a sprite. Those characters don't get this text's shader effects. To include them, add them to this font asset, or use a font asset that has them.";
 	}
 }

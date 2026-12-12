@@ -13,13 +13,12 @@ public class ANT_PlayerControllerCPU : MonoBehaviour
 
     // Variables for 'A' Button input
     private Coroutine actionCoroutine;
-    private float delayBetweenHammers;
 
     [Header("Computer Behavior")] 
-    [Range(0.2f, 1.0f)]
-    public float startingDelayBetweenHammers = 0.5f;
-    [Range(0.1f, 0.5f)]
-    public float minDelayBetweenHammers = 0.2f;
+    [Range(0.1f, 1.0f)]
+    public float delayBetweenHammers = 0.5f;
+    [Range(0.1f, 1.0f)]
+    public float delayBetweenHammersVariation = 0.1f;
 
     private void Awake()
     {
@@ -28,7 +27,6 @@ public class ANT_PlayerControllerCPU : MonoBehaviour
 
     private void Start()
     {
-        delayBetweenHammers = startingDelayBetweenHammers;
         SetMovementInput();
     }
 
@@ -67,11 +65,9 @@ public class ANT_PlayerControllerCPU : MonoBehaviour
     }
     IEnumerator ActionInputCoroutine()
     {
-        yield return new WaitForSeconds(Random.Range(minDelayBetweenHammers/2f, delayBetweenHammers));
+        yield return new WaitForSeconds(Random.Range
+            (delayBetweenHammers, delayBetweenHammers + delayBetweenHammersVariation));
         controller.SetActionInput(true);
-
-        if (delayBetweenHammers > minDelayBetweenHammers) delayBetweenHammers -= 0.01f;
-        else delayBetweenHammers = minDelayBetweenHammers;
 
         yield return new WaitUntil(() => controller.GetActionInputState() == false);
         actionCoroutine = null;

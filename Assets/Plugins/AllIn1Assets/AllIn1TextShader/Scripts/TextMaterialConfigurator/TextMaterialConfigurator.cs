@@ -12,7 +12,6 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		private static readonly int PROP_ID_BLENDING_MODE = Shader.PropertyToID("_BlendingMode");
 
-		protected static readonly int PROP_ID_TIMING_SEEDS_BUFFER = Shader.PropertyToID("timingSeedsBuffer");
 		protected static readonly int PROP_ID_BLURRED_ATLAS = Shader.PropertyToID("_BlurredAtlas");
 		protected static readonly int PROP_ID_FONT_ATLAS = Shader.PropertyToID("_MainTex");
 
@@ -32,12 +31,6 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		public TextLayeredComponent textLayeredComponent;
 
-		// Which live text owns each material at runtime: the per text data lives on the material, and UGUI also batches texts that share one into a single draw
-		private static readonly Dictionary<Material, TextMaterialConfigurator> materialOwners = new Dictionary<Material, TextMaterialConfigurator>();
-
-		private Material claimedMaterial;
-		private Material ownedMaterialInstance;
-		private Material materialBeforeInstance;
 
 		public abstract void InitMeshHandler();
 
@@ -46,88 +39,25 @@ namespace AllIn1Assets.AllIn1TextShader
 			textComponent.fontSharedMaterial = material;
 		}
 
-		protected virtual CanvasRenderer GetCanvasRenderer()
+
+		// The effect SubShaders need shader model 3.5 (integer and bit operations on the mesh's quad data): GLES 3.0 and WebGL 2 have it, GLES 2 and WebGL 1 don't
+		public static bool AreEffectsSupported()
 		{
-			CanvasRenderer res = textComponent is TextMeshProUGUI uiText ? uiText.canvasRenderer : null;
-			return res;
+			return SystemInfo.graphicsShaderLevel >= 35;
 		}
 
-		// Play mode only, and never from inside TMP's rebuild: switching the material there would re register the text mid rebuild loop
-		public void ClaimMaterial()
-		{
-			if (!Application.isPlaying) { return; }
-
-			Material mat = TextMaterial;
-			if (mat == null || mat == claimedMaterial) { return; }
-
-			ReleaseMaterialClaim();
-
-			if (materialOwners.TryGetValue(mat, out TextMaterialConfigurator owner) && owner != null && owner != this)
-			{
-				// Another text was given this very instance, so it is no longer ours to destroy
-				if (ownedMaterialInstance == mat)
-				{
-					ownedMaterialInstance = null;
-				}
-
-				DestroyOwnedMaterialInstance();
-
-				materialBeforeInstance = mat;
-				ownedMaterialInstance = new Material(mat);
-				ownedMaterialInstance.name = mat.name + " (Instance)";
-				SetTextMaterial(ownedMaterialInstance);
-
-				// A copy of the same material is no font change, while a pending one still reaches the master's font change handling
-				if (lastMaterial == mat)
-				{
-					lastMaterial = ownedMaterialInstance;
-				}
-
-				mat = ownedMaterialInstance;
-			}
-
-			materialOwners[mat] = this;
-			claimedMaterial = mat;
-		}
-
-		protected void ReleaseMaterialClaim()
-		{
-			if (claimedMaterial != null && materialOwners.TryGetValue(claimedMaterial, out TextMaterialConfigurator owner) && owner == this)
-			{
-				materialOwners.Remove(claimedMaterial);
-			}
-
-			claimedMaterial = null;
-		}
-
-		protected void DestroyOwnedMaterialInstance()
-		{
-			if (ownedMaterialInstance == null) { return; }
-
-			// Only this component is going away: the text goes back to the material it had
-			if (TextMaterial == ownedMaterialInstance)
-			{
-				SetTextMaterial(materialBeforeInstance);
-			}
-
-			Destroy(ownedMaterialInstance);
-			ownedMaterialInstance = null;
-			materialBeforeInstance = null;
-		}
-
-		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-		private static void ResetMaterialOwners()
-		{
-			materialOwners.Clear();
-		}
-
-		// The effects read StructuredBuffers in the vertex and fragment stages, which WebGL, GLES 3.0 and some GLES 3.1 GPUs can't
+		[Obsolete("Effects no longer use compute buffers. Use AreEffectsSupported.")]
 		public static bool AreBuffersSupported()
 		{
-			return SystemInfo.supportsComputeShaders && SystemInfo.maxComputeBufferInputsVertex >= 2 && SystemInfo.maxComputeBufferInputsFragment >= 2;
+			return AreEffectsSupported();
 		}
 
-		// #pragma target 4.5 already skips the effect SubShaders where compute is missing; this covers GPUs that have compute but no vertex stage buffers
+		[Obsolete("Texts no longer need a material of their own, so there is nothing to claim.")]
+		public void ClaimMaterial()
+		{
+		}
+
+		// #pragma target 3.5 already skips the effect SubShaders below it; this also covers a project that forces a lower level
 		protected void UsePlainSubShader()
 		{
 			if (TextMaterial != null)
@@ -135,9 +65,6 @@ namespace AllIn1Assets.AllIn1TextShader
 				TextMaterial.shader.maximumLOD = PLAIN_SUBSHADER_LOD;
 			}
 		}
-
-		public abstract void ApplyTimingSeedsBuffer();
-
 
 		public void WriteMeshChanges()
 		{
@@ -195,33 +122,5 @@ namespace AllIn1Assets.AllIn1TextShader
 			TextMaterial.SetTexture(PROP_ID_BLURRED_ATLAS, blurredAtlasTex);
 		}
 
-		// Under a stencil Mask, UGUI renders a copy it made once from the material (StencilMaterial), which the per text data has to reach too
-		protected Material GetMaskCopyMaterial()
-		{
-			Material res = null;
-
-			CanvasRenderer canvasRenderer = GetCanvasRenderer();
-			if (canvasRenderer != null && canvasRenderer.materialCount > 0)
-			{
-				Material renderMaterial = canvasRenderer.GetMaterial(0);
-				if (renderMaterial != null && renderMaterial != TextMaterial)
-				{
-					res = renderMaterial;
-				}
-			}
-
-			return res;
-		}
-
-		protected void SetTimingSeedsBuffer(ComputeBuffer timingSeedsBuffer)
-		{
-			TextMaterial.SetBuffer(PROP_ID_TIMING_SEEDS_BUFFER, timingSeedsBuffer);
-
-			Material maskCopy = GetMaskCopyMaterial();
-			if (maskCopy != null)
-			{
-				maskCopy.SetBuffer(PROP_ID_TIMING_SEEDS_BUFFER, timingSeedsBuffer);
-			}
-		}
 	}
 }

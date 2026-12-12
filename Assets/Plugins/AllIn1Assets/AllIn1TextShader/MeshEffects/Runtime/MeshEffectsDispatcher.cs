@@ -118,11 +118,10 @@ namespace AllIn1Assets.AllIn1TextShader
 			if (state == null) { return true; }
 			if (meshCache.subMeshes == null || meshCache.subMeshes.Length == 0) { return false; }
 
-			int numVertices = meshCache.subMeshes[0].currentVerts != null ? meshCache.subMeshes[0].currentVerts.Length : 0;
 			VertexGroupLayout[] layouts = state.vertexGroupLayouts;
 			for (int i = 0; i < layouts.Length; i++)
 			{
-				if (layouts[i].endVertexIndex >= numVertices) { return false; }
+				if (!meshCache.GroupFitsItsSubMesh(ref layouts[i])) { return false; }
 			}
 
 			return true;
@@ -245,12 +244,16 @@ namespace AllIn1Assets.AllIn1TextShader
 			}
 		}
 
-		public int GetRevealGroupStartVertex(int groupIndex)
+		// Where the group's first glyph sits: its submesh and first vertex. False for no such group
+		public bool GetRevealGroupStart(int groupIndex, out int subMeshIndex, out int startVertexIndex)
 		{
-			if (revealState == null || groupIndex < 0 || groupIndex >= revealState.vertexGroupLayouts.Length) { return -1; }
+			subMeshIndex = -1;
+			startVertexIndex = -1;
+			if (revealState == null || groupIndex < 0 || groupIndex >= revealState.vertexGroupLayouts.Length) { return false; }
 
-			int res = revealState.vertexGroupLayouts[groupIndex].startVertexIndex;
-			return res;
+			subMeshIndex = revealState.vertexGroupLayouts[groupIndex].subMeshIndex;
+			startVertexIndex = revealState.vertexGroupLayouts[groupIndex].startVertexIndex;
+			return true;
 		}
 
 		public bool IsRevealComplete()

@@ -24,6 +24,10 @@ namespace AllIn1Assets.AllIn1TextShader
 			public Vector2[] uvs0;
 #endif
 			public Vector2[] uvs2;
+
+			// The text shader's per quad data on mesh channels 2 and 3 (TextQuadData), main sub mesh only. Its uv1.x, normals and tangents go in the arrays above
+			public Vector4[] uvChannel2;
+			public Vector4[] uvChannel3;
 		}
 
 		public GroupType groupType;
@@ -102,21 +106,23 @@ namespace AllIn1Assets.AllIn1TextShader
 #endif
 
 					subMeshes[m].uvs2			= new Vector2[vertCount];
+
+					subMeshes[m].uvChannel2		= m == 0 ? new Vector4[vertCount] : null;
+					subMeshes[m].uvChannel3		= m == 0 ? new Vector4[vertCount] : null;
 				}
 
-				for (int i = 0; i < vertCount; i++)
-				{
-					subMeshes[m].srcVerts[i]		= srcVerts[i];
-					subMeshes[m].srcColors[i]		= srcColors[i];
-					subMeshes[m].currentVerts[i]	= srcVerts[i];
-					subMeshes[m].currentColors[i]	= srcColors[i];
-					subMeshes[m].outputVerts[i]		= srcVerts[i];
-					subMeshes[m].outputColors[i]	= srcColors[i];
-					subMeshes[m].normals[i]			= normals[i];
-					subMeshes[m].tangents[i]		= tangents[i];
-					subMeshes[m].uvs0[i]			= uvs0[i];
-					subMeshes[m].uvs2[i]			= uvs2[i];
-				}
+				// Whole arrays at once: a copy per element through the struct array cost several times more. An empty sub mesh can have no arrays at all
+				if (vertCount == 0) { continue; }
+				System.Array.Copy(srcVerts, subMeshes[m].srcVerts, vertCount);
+				System.Array.Copy(srcColors, subMeshes[m].srcColors, vertCount);
+				System.Array.Copy(srcVerts, subMeshes[m].currentVerts, vertCount);
+				System.Array.Copy(srcColors, subMeshes[m].currentColors, vertCount);
+				System.Array.Copy(srcVerts, subMeshes[m].outputVerts, vertCount);
+				System.Array.Copy(srcColors, subMeshes[m].outputColors, vertCount);
+				System.Array.Copy(normals, subMeshes[m].normals, vertCount);
+				System.Array.Copy(tangents, subMeshes[m].tangents, vertCount);
+				System.Array.Copy(uvs0, subMeshes[m].uvs0, vertCount);
+				System.Array.Copy(uvs2, subMeshes[m].uvs2, vertCount);
 
 				// TMP clears the other sub meshes' unused vertices only when it uploads, after this snapshot, so a write back would bring old glyphs back
 				if (m > 0)
@@ -240,7 +246,7 @@ namespace AllIn1Assets.AllIn1TextShader
 		}
 
 		// Groups come from TMP's own character list: rich text tags never reach it and vertexIndex says where each glyph's quad sits,
-		// so the string is never counted. Only main material glyphs are grouped, fallback font and sprite glyphs live in other submeshes
+		// so the string is never counted. Sprites, fallback font glyphs and inline material spans are grouped too, each in its own submesh
 		public EffectFlag BuildVertexGroups(TMP_TextInfo textInfo, GroupType groupType, List<TextParsedGroup> parsedGroups, PlaybackMode playbackMode, ref VertexGroupLayout[] vertexGroupLayouts)
 		{
 			EffectFlag res = EffectFlag.All;
@@ -276,15 +282,34 @@ namespace AllIn1Assets.AllIn1TextShader
 			return characterInfo.isVisible && characterInfo.materialReferenceIndex == 0;
 		}
 
-		private static VertexGroupLayout CreateGroupLayout(int groupIndex, int startVertexIndex, int endVertexIndex, PlaybackMode playbackMode)
+		private static VertexGroupLayout CreateGroupLayout(int groupIndex, int subMeshIndex, int startVertexIndex, int endVertexIndex, PlaybackMode playbackMode)
 		{
 			VertexGroupLayout res = new VertexGroupLayout();
 			res.groupIndex = groupIndex;
+			res.subMeshIndex = subMeshIndex;
 			res.startVertexIndex = startVertexIndex;
 			res.endVertexIndex = endVertexIndex;
 			res.enabledEffectsMask = EffectFlag.All;
 			res.playbackMode = playbackMode;
 			return res;
+		}
+
+		// Adds the glyph to the group of its submesh among groups [firstGroup, end), or starts one. A submesh's glyphs take consecutive
+		// quads in reading order, so within a word or a tag each submesh's glyphs form one range
+		private static void AddToSubMeshGroup(List<VertexGroupLayout> groups, int firstGroup, ref TMP_CharacterInfo characterInfo, PlaybackMode playbackMode)
+		{
+			int subMesh = characterInfo.materialReferenceIndex;
+			for (int g = firstGroup; g < groups.Count; g++)
+			{
+				if (groups[g].subMeshIndex != subMesh) { continue; }
+
+				VertexGroupLayout group = groups[g];
+				group.endVertexIndex = characterInfo.vertexIndex + 3;
+				groups[g] = group;
+				return;
+			}
+
+			groups.Add(CreateGroupLayout(groups.Count, subMesh, characterInfo.vertexIndex, characterInfo.vertexIndex + 3, playbackMode));
 		}
 
 		public void InitVertexLayoutsPerCharacter(TMP_TextInfo textInfo, PlaybackMode playbackMode, ref VertexGroupLayout[] vertexGroupLayouts)
@@ -295,46 +320,40 @@ namespace AllIn1Assets.AllIn1TextShader
 			for (int i = 0; i < numCharacters; i++)
 			{
 				ref TMP_CharacterInfo characterInfo = ref textInfo.characterInfo[i];
-				if (!OwnsMainQuad(ref characterInfo)) { continue; }
+				if (!characterInfo.isVisible) { continue; }
 
-				groups.Add(CreateGroupLayout(groups.Count, characterInfo.vertexIndex, characterInfo.vertexIndex + 3, playbackMode));
+				groups.Add(CreateGroupLayout(groups.Count, characterInfo.materialReferenceIndex, characterInfo.vertexIndex, characterInfo.vertexIndex + 3, playbackMode));
 			}
 
 			vertexGroupLayouts = groups.ToArray();
 		}
 
-		// A word is a run of glyphs between whitespace characters. Whitespace only runs own no vertices and make no group
+		// A word is a run of glyphs between whitespace characters. Whitespace only runs own no vertices and make no group. A word mixing
+		// submeshes (a number and its icon) makes one group per submesh, in the order they first appear
 		public void InitVertexLayoutsPerWord(TMP_TextInfo textInfo, PlaybackMode playbackMode, ref VertexGroupLayout[] vertexGroupLayouts)
 		{
 			int numCharacters = GetCharacterCount(textInfo);
 			List<VertexGroupLayout> groups = new List<VertexGroupLayout>();
 
-			int wordStart = -1;
-			int wordEnd = -1;
-			for (int i = 0; i <= numCharacters; i++)
+			int wordFirstGroup = 0;
+			for (int i = 0; i < numCharacters; i++)
 			{
-				bool separator = i == numCharacters || char.IsWhiteSpace(textInfo.characterInfo[i].character);
-				if (separator)
+				ref TMP_CharacterInfo characterInfo = ref textInfo.characterInfo[i];
+				if (char.IsWhiteSpace(characterInfo.character))
 				{
-					if (wordStart >= 0)
-					{
-						groups.Add(CreateGroupLayout(groups.Count, wordStart, wordEnd, playbackMode));
-					}
-					wordStart = -1;
+					wordFirstGroup = groups.Count;
 					continue;
 				}
+				if (!characterInfo.isVisible) { continue; }
 
-				ref TMP_CharacterInfo characterInfo = ref textInfo.characterInfo[i];
-				if (!OwnsMainQuad(ref characterInfo)) { continue; }
-
-				if (wordStart < 0) { wordStart = characterInfo.vertexIndex; }
-				wordEnd = characterInfo.vertexIndex + 3;
+				AddToSubMeshGroup(groups, wordFirstGroup, ref characterInfo, playbackMode);
 			}
 
 			vertexGroupLayouts = groups.ToArray();
 		}
 
-		// A parsed group spans a range of the clean string (custom tags removed, TMP tags kept); characterInfo.index is that same string's index
+		// A parsed group spans a range of the clean string (custom tags removed, TMP tags kept); characterInfo.index is that same string's index.
+		// A tag over glyphs of several submeshes makes one group per submesh, each with the tag's values
 		public EffectFlag InitVertexLayoutsPerTags(TMP_TextInfo textInfo, List<TextParsedGroup> parsedGroups, PlaybackMode playbackMode, ref VertexGroupLayout[] vertexGroupLayouts)
 		{
 			EffectFlag res = EffectFlag.None;
@@ -348,39 +367,40 @@ namespace AllIn1Assets.AllIn1TextShader
 				int rangeStart = parsedGroup.initIndex;
 				int rangeEnd = parsedGroup.initIndex + parsedGroup.length;
 
-				int groupStart = -1;
-				int groupEnd = -1;
+				int tagFirstGroup = groups.Count;
 				for (int c = 0; c < numCharacters; c++)
 				{
 					ref TMP_CharacterInfo characterInfo = ref textInfo.characterInfo[c];
 					if (characterInfo.index < rangeStart || characterInfo.index >= rangeEnd) { continue; }
-					if (!OwnsMainQuad(ref characterInfo)) { continue; }
+					if (!characterInfo.isVisible) { continue; }
 
-					if (groupStart < 0) { groupStart = characterInfo.vertexIndex; }
-					groupEnd = characterInfo.vertexIndex + 3;
+					AddToSubMeshGroup(groups, tagFirstGroup, ref characterInfo, playbackMode);
 				}
 
-				if (groupStart < 0) { continue; }
+				if (groups.Count == tagFirstGroup) { continue; }
 
-				VertexGroupLayout groupLayout = CreateGroupLayout(groups.Count, groupStart, groupEnd, playbackMode);
-				groupLayout.enabledEffectsMask = parsedGroup.effectMask;
+				for (int g = tagFirstGroup; g < groups.Count; g++)
+				{
+					VertexGroupLayout groupLayout = groups[g];
+					groupLayout.enabledEffectsMask = parsedGroup.effectMask;
 
-				//Effect States
-				groupLayout.initialRotationStateValues = parsedGroup.initialRotationStateValues;
-				groupLayout.scaleStateValues	= parsedGroup.scaleStateValues;
-				groupLayout.alphaStateValues	= parsedGroup.alphaStateValues;
-				groupLayout.offsetStateValues	= parsedGroup.offsetStateValues;
-				groupLayout.pendulumStateValues = parsedGroup.pendulumStateValues;
-				groupLayout.shakeStateValues	= parsedGroup.shakeStateValues;
-				groupLayout.rainbowStateValues	= parsedGroup.rainbowStateValues;
-				groupLayout.swingStateValues	= parsedGroup.swingStateValues;
-				groupLayout.rotationStateValues = parsedGroup.rotationStateValues;
-				groupLayout.dangleStateValues	= parsedGroup.dangleStateValues;
-				groupLayout.slideStateValues	= parsedGroup.slideStateValues;
-				groupLayout.verticalMovementStateValues	= parsedGroup.verticalMovementValues;
-				//
+					//Effect States
+					groupLayout.initialRotationStateValues = parsedGroup.initialRotationStateValues;
+					groupLayout.scaleStateValues	= parsedGroup.scaleStateValues;
+					groupLayout.alphaStateValues	= parsedGroup.alphaStateValues;
+					groupLayout.offsetStateValues	= parsedGroup.offsetStateValues;
+					groupLayout.pendulumStateValues = parsedGroup.pendulumStateValues;
+					groupLayout.shakeStateValues	= parsedGroup.shakeStateValues;
+					groupLayout.rainbowStateValues	= parsedGroup.rainbowStateValues;
+					groupLayout.swingStateValues	= parsedGroup.swingStateValues;
+					groupLayout.rotationStateValues = parsedGroup.rotationStateValues;
+					groupLayout.dangleStateValues	= parsedGroup.dangleStateValues;
+					groupLayout.slideStateValues	= parsedGroup.slideStateValues;
+					groupLayout.verticalMovementStateValues	= parsedGroup.verticalMovementValues;
+					//
 
-				groups.Add(groupLayout);
+					groups[g] = groupLayout;
+				}
 
 				res = res | parsedGroup.effectMask;
 			}
@@ -483,11 +503,11 @@ namespace AllIn1Assets.AllIn1TextShader
 			}
 		}
 
-		// Groups index main material glyphs, which all live in submesh 0; the other submeshes hold fallback font and sprite glyphs at unrelated indices
-		private bool GroupFitsMainSubMesh(ref VertexGroupLayout groupLayout)
+		public bool GroupFitsItsSubMesh(ref VertexGroupLayout groupLayout)
 		{
-			return subMeshes.Length > 0 && subMeshes[0].currentVerts != null &&
-				groupLayout.startVertexIndex >= 0 && groupLayout.endVertexIndex < subMeshes[0].currentVerts.Length;
+			int m = groupLayout.subMeshIndex;
+			return m >= 0 && m < subMeshes.Length && subMeshes[m].currentVerts != null &&
+				groupLayout.startVertexIndex >= 0 && groupLayout.endVertexIndex < subMeshes[m].currentVerts.Length;
 		}
 
 		public void SetSubmeshToSrcValues(ref VertexGroupLayout[] vertexGroupLayouts)
@@ -495,9 +515,9 @@ namespace AllIn1Assets.AllIn1TextShader
 			for (int vertexGroupIdx = 0; vertexGroupIdx < vertexGroupLayouts.Length; vertexGroupIdx++)
 			{
 				ref VertexGroupLayout groupLayout = ref vertexGroupLayouts[vertexGroupIdx];
-				if (!GroupFitsMainSubMesh(ref groupLayout)) { continue; }
+				if (!GroupFitsItsSubMesh(ref groupLayout)) { continue; }
 
-				ref MeshCache.SubMeshBuffers subMesh = ref subMeshes[0];
+				ref MeshCache.SubMeshBuffers subMesh = ref subMeshes[groupLayout.subMeshIndex];
 				for (int vertIdx = groupLayout.startVertexIndex; vertIdx <= groupLayout.endVertexIndex; vertIdx++)
 				{
 					subMesh.currentVerts[vertIdx] = subMesh.srcVerts[vertIdx];
@@ -542,9 +562,9 @@ namespace AllIn1Assets.AllIn1TextShader
 			for (int vertexGroupIdx = 0; vertexGroupIdx < vertexGroupLayouts.Length; vertexGroupIdx++)
 			{
 				ref VertexGroupLayout groupLayout = ref vertexGroupLayouts[vertexGroupIdx];
-				if (!GroupFitsMainSubMesh(ref groupLayout)) { continue; }
+				if (!GroupFitsItsSubMesh(ref groupLayout)) { continue; }
 
-				ApplyStates(effectGroupState, ref groupLayout, ref subMeshes[0]);
+				ApplyStates(effectGroupState, ref groupLayout, ref subMeshes[groupLayout.subMeshIndex]);
 			}
 		}
 

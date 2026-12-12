@@ -174,8 +174,8 @@ Material:
     - _ContrastBrightnessOn: 0
     - _CullMode: 0
     - _CullingMode: 0
-    - _CustomFaceDilate: 0.45
-    - _CustomOutlineSoftness: 0.61
+    - _CustomFaceDilate: 0.17855
+    - _CustomOutlineSoftness: 0.35685
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
     - _DistortAmount: 1.85
@@ -216,7 +216,7 @@ Material:
     - _FlickerAlpha: 0
     - _FlickerFreq: 0.2
     - _FlickerPercent: 0.05
-    - _FontPropertiesEnabled: 1
+    - _FontPropertiesEnabled: 0
     - _Glitch: 0
     - _GlitchAmount: 10
     - _GlitchSize: 0.5
@@ -443,7 +443,4 @@ Material:
     - _ShineColor: {r: 1, g: 1, b: 1, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
     - _UnderlayColor: {r: 0, g: 0, b: 0, a: 0.5}
-    - bottomLeftRect: {r: 0, g: 0, b: 0, a: 0}
-    - rectSize: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
-  m_AllowLocking: 1

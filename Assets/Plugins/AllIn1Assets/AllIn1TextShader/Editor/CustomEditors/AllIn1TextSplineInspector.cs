@@ -179,7 +179,7 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		private string GetSessionKey()
 		{
-			return STR_SESSION_KEY_EDITING + spline.GetInstanceID();
+			return STR_SESSION_KEY_EDITING + TextObjectKey.Of(spline);
 		}
 
 		private void SetEditing(bool value)

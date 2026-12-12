@@ -35,8 +35,16 @@ namespace AllIn1Assets.AllIn1TextShader
 		// The slices' UVs reach the mesh with TMP's own upload after the hook; a snapshot taken without the hook has to send them itself
 		private bool uvUploadPending;
 
-		// Set by the material configurator: only the text shader reads the stamped uv2.x, while TMP's own shaders map face textures with it
-		public bool stampVertexIndices;
+		// Set by the material configurator: writes the per quad data the text shader reads (TextQuadData) into every finished mesh. TMP's own shaders read uv1 as face texture mapping
+		public IQuadDataWriter quadDataWriter;
+		// Whether the last finished mesh got quad data, which is what gets uploaded with it
+		private bool quadDataWritten;
+
+		// A text drawn as TMP made it (DrawsTMPMeshAsIs) skips the snapshot: its quad data goes straight into TMP's arrays, and the cache is
+		// taken from them only when something reads it (EnsureCache)
+		private bool cacheOutOfDate;
+		private Vector4[] asIsUvChannel2 = new Vector4[0];
+		private Vector4[] asIsUvChannel3 = new Vector4[0];
 
 		// Bumped every time the output buffers change, so consumers can skip work while the mesh is still
 		public int OutputVersion { get; private set; }
@@ -67,12 +75,12 @@ namespace AllIn1Assets.AllIn1TextShader
 			layers.Clear();
 		}
 
+		// No layout here: the text's next relayout writes its data (the configurator forces one only for a text already drawn), and the cache's
+		// first reader takes the snapshot (EnsureCache). Laying the text out here cost a second full layout for every text created
 		public void Init()
 		{
 			meshCache = new MeshCache();
-			RebuildCache();
-
-			WriteChanges();
+			cacheOutOfDate = true;
 		}
 
 		public void UpdateTMPMesh()
@@ -86,9 +94,12 @@ namespace AllIn1Assets.AllIn1TextShader
 			// TMP clears the mesh of an empty text without the relayout callback, so the cache still holds the previous text and must not bring it back
 			if (tmpText == null || tmpText.textInfo == null || tmpText.textInfo.characterCount == 0) { return; }
 
+			EnsureCache();
 			FinishOutput();
 
-			meshCache.WriteBackTo(tmpText, uvUploadPending);
+			// The rect axes only change with a relayout, which a snapshot taken here without TMP's upload is
+			bool quadData = UploadQuadData(tmpText.textInfo, uvUploadPending);
+			meshCache.WriteBackTo(tmpText, uvUploadPending || quadData);
 			uvUploadPending = false;
 
 			MirrorToLayers();
@@ -109,6 +120,12 @@ namespace AllIn1Assets.AllIn1TextShader
 		private void SnapshotLayout(TMP_TextInfo textInfo)
 		{
 			decorations.Build(tmpText, textInfo);
+			SnapshotDecoratedLayout(textInfo);
+		}
+
+		private void SnapshotDecoratedLayout(TMP_TextInfo textInfo)
+		{
+			cacheOutOfDate = false;
 			meshCache.decorationFirstVertex = decorations.FirstVertex;
 			meshCache.decorationVertexCount = decorations.VertexCount;
 
@@ -123,29 +140,37 @@ namespace AllIn1Assets.AllIn1TextShader
 			meshCache.backFirstVertex = backQuads.FirstVertex;
 			meshCache.backVertexCount = backQuads.VertexCount;
 
-			// After the slices and back copies are written, so TMP's upload and every copy of the arrays carry it
-			if (stampVertexIndices)
-			{
-				StampVertexIndices(textInfo);
-			}
-
 			meshCache.Rebuild(tmpText);
 
 			LayoutVersion++;
 		}
 
-		// SV_VertexID includes the draw's base vertex on Vulkan, OpenGL and WebGPU, so each vertex carries its own index in TMP's uv2.x, which the text shader reads instead
-		private static void StampVertexIndices(TMP_TextInfo textInfo)
+		// The per quad data rides with the mesh: uv1 in TMP's arrays, which TMP uploads itself; uv2, uv3, the normals and the tangents set on the mesh,
+		// which TMP only rewrites when it resizes it. The normals and tangents (the rect's axes, the em size) only change with a relayout, so
+		// includeAxes is false for the write-backs between relayouts. False when there is nothing to send (no writer, or a cache taken before TMP resized)
+		private bool UploadQuadData(TMP_TextInfo textInfo, bool includeAxes)
 		{
-			if (textInfo == null || textInfo.meshInfo == null || textInfo.meshInfo.Length == 0) { return; }
+			if (!quadDataWritten || textInfo == null || textInfo.meshInfo == null || textInfo.meshInfo.Length == 0) { return false; }
+			if (meshCache.subMeshes.Length == 0) { return false; }
 
-			Vector2[] uvs2 = textInfo.meshInfo[0].uvs2;
-			if (uvs2 == null) { return; }
+			Mesh mesh = tmpText.mesh;
+			ref MeshCache.SubMeshBuffers buffers = ref meshCache.subMeshes[0];
+			TMP_MeshInfo meshInfo = textInfo.meshInfo[0];
+			int count = buffers.uvChannel2 != null ? buffers.uvChannel2.Length : -1;
+			if (mesh == null || mesh.vertexCount != count || meshInfo.uvs2 == null || meshInfo.uvs2.Length != count) { return false; }
 
-			for (int i = 0; i < uvs2.Length; i++)
+			System.Array.Copy(buffers.uvs2, meshInfo.uvs2, count);
+			if (includeAxes)
 			{
-				uvs2[i].x = -(i + 1);
+				System.Array.Copy(buffers.normals, meshInfo.normals, count);
+				System.Array.Copy(buffers.tangents, meshInfo.tangents, count);
+				mesh.SetNormals(buffers.normals);
+				mesh.SetTangents(buffers.tangents);
 			}
+			mesh.SetUVs(2, buffers.uvChannel2);
+			mesh.SetUVs(3, buffers.uvChannel3);
+
+			return true;
 		}
 
 		// Any layer drawing Extrude needs the copies, and every layer draws the main text's mesh
@@ -203,12 +228,6 @@ namespace AllIn1Assets.AllIn1TextShader
 					visibility = alphaRatio * sizeRatio;
 				}
 
-				// A mark's alpha is stored as its fourth root (see TextDecorationBuilder), so its linear opacity scales by the fourth root too
-				if (slice.kind == TextDecorationKind.HIGHLIGHT)
-				{
-					visibility = Mathf.Sqrt(Mathf.Sqrt(visibility));
-				}
-
 				for (int k = 0; k < 4; k++)
 				{
 					Color32 color = subMesh.srcColors[slice.firstVertex + k];
@@ -218,12 +237,78 @@ namespace AllIn1Assets.AllIn1TextShader
 			}
 		}
 
+		// A component destroyed while inactive never detached itself
+		private void DropDestroyedStages()
+		{
+			if (layoutStage is Object destroyedStage && destroyedStage == null) { layoutStage = null; }
+			if (outputModifier is Object destroyedModifier && destroyedModifier == null) { outputModifier = null; }
+			// A typewriter removed in edit mode gets no OnDisable, so its hook stayed and kept the text off TMP's mesh
+			if (reapplyEffects != null && reapplyEffects.Target is Object destroyedTypewriter && destroyedTypewriter == null) { reapplyEffects = null; }
+		}
+
+		// Nothing moves, recolours, copies or adds to TMP's quads, so TMP's own arrays are the finished mesh. Call after decorations.Build
+		private bool DrawsTMPMeshAsIs()
+		{
+			if (reapplyEffects != null || layoutStage != null || outputModifier != null) { return false; }
+			if (decorations.SliceCount > 0) { return false; }
+
+			for (int i = 0; i < layers.Count; i++)
+			{
+				if (layers[i] != null) { return false; }
+			}
+
+			return !NeedsBackQuads();
+		}
+
+		// The quad data into TMP's arrays, which TMP uploads after its relayout callback: uv1 itself, the rest set on the mesh here, as UploadQuadData does
+		private void WriteQuadDataAsIs(TMP_TextInfo textInfo)
+		{
+			quadDataWritten = false;
+			if (quadDataWriter == null || textInfo.meshInfo == null || textInfo.meshInfo.Length == 0) { return; }
+
+			TMP_MeshInfo meshInfo = textInfo.meshInfo[0];
+			if (meshInfo.vertices == null) { return; }
+
+			int count = meshInfo.vertices.Length;
+			if (asIsUvChannel2.Length != count)
+			{
+				asIsUvChannel2 = new Vector4[count];
+				asIsUvChannel3 = new Vector4[count];
+			}
+
+			QuadDataTarget target = new QuadDataTarget
+			{
+				vertices = meshInfo.vertices,
+				uvs2 = meshInfo.uvs2,
+				uvChannel2 = asIsUvChannel2,
+				uvChannel3 = asIsUvChannel3,
+				normals = meshInfo.normals,
+				tangents = meshInfo.tangents,
+				colors = meshInfo.colors32,
+			};
+			quadDataWritten = quadDataWriter.WriteQuadData(target, textInfo);
+
+			Mesh mesh = tmpText.mesh;
+			if (!quadDataWritten || mesh == null || mesh.vertexCount != count) { return; }
+
+			mesh.SetNormals(meshInfo.normals);
+			mesh.SetTangents(meshInfo.tangents);
+			mesh.SetUVs(2, asIsUvChannel2);
+			mesh.SetUVs(3, asIsUvChannel3);
+		}
+
+		// A text drawn as TMP made it has no snapshot; TMP's arrays hold its finished mesh, so whatever reads the cache gets one taken from them
+		private void EnsureCache()
+		{
+			if (!cacheOutOfDate || tmpText == null || tmpText.textInfo == null) { return; }
+
+			SnapshotLayout(tmpText.textInfo);
+		}
+
 		// The layout stage and the output modifier on top of the effects. Every mesh handed to TMP passes through here, so the version counts every change
 		private void FinishOutput()
 		{
-			// A component destroyed while inactive never detached itself
-			if (layoutStage is Object destroyedStage && destroyedStage == null) { layoutStage = null; }
-			if (outputModifier is Object destroyedModifier && destroyedModifier == null) { outputModifier = null; }
+			DropDestroyedStages();
 
 			ApplyDecorationVisibility();
 			meshCache.ApplyLayoutStage(layoutStage);
@@ -238,10 +323,31 @@ namespace AllIn1Assets.AllIn1TextShader
 				backQuads.Mirror(meshCache.subMeshes[0].outputVerts, meshCache.subMeshes[0].outputColors);
 			}
 
+			// From the finished positions, so the shader's quad sizes, axes and centers match what is drawn
+			quadDataWritten = false;
+			if (quadDataWriter != null && meshCache.subMeshes.Length > 0)
+			{
+				ref MeshCache.SubMeshBuffers buffers = ref meshCache.subMeshes[0];
+				QuadDataTarget target = new QuadDataTarget
+				{
+					vertices = buffers.outputVerts,
+					uvs2 = buffers.uvs2,
+					uvChannel2 = buffers.uvChannel2,
+					uvChannel3 = buffers.uvChannel3,
+					normals = buffers.normals,
+					tangents = buffers.tangents,
+					colors = buffers.outputColors,
+					backFirstVertex = meshCache.backFirstVertex,
+					backVertexCount = meshCache.backVertexCount,
+				};
+				quadDataWritten = quadDataWriter.WriteQuadData(target, tmpText.textInfo);
+			}
+
 			OutputVersion++;
 		}
 
-		public void RebuildCache()
+		// True when TMP's relayout callback took the snapshot, so TMP already uploaded the finished mesh; false when it still waits for WriteChanges
+		public bool RebuildCache()
 		{
 			snapshotTakenByTMP = false;
 			UpdateTMPMesh();
@@ -254,6 +360,8 @@ namespace AllIn1Assets.AllIn1TextShader
 				uvUploadPending = true;
 				MirrorToLayers();
 			}
+
+			return snapshotTakenByTMP;
 		}
 
 		// Runs inside TMP's generation (OnPreRenderText): layout is final, mesh not uploaded yet
@@ -261,8 +369,22 @@ namespace AllIn1Assets.AllIn1TextShader
 		{
 			if (tmpText == null || textInfo != tmpText.textInfo) { return; }
 
-			SnapshotLayout(textInfo);
 			snapshotTakenByTMP = true;
+			DropDestroyedStages();
+			decorations.Build(tmpText, textInfo);
+
+			if (DrawsTMPMeshAsIs())
+			{
+				cacheOutOfDate = true;
+				// Extrude was turned off, so BackQuadsOutOfDate stops asking for a refresh
+				backQuads.Clear();
+				WriteQuadDataAsIs(textInfo);
+				LayoutVersion++;
+				OutputVersion++;
+				return;
+			}
+
+			SnapshotDecoratedLayout(textInfo);
 
 			if (reapplyEffects != null)
 			{
@@ -271,6 +393,7 @@ namespace AllIn1Assets.AllIn1TextShader
 
 			FinishOutput();
 			meshCache.CopyOutputTo(textInfo);
+			UploadQuadData(textInfo, true);
 			MirrorToLayers();
 		}
 
@@ -286,23 +409,36 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		public EffectFlag BuildVertexGroupsReveal(GroupType groupType, List<TextParsedGroup> parsedGroups)
 		{
-			EffectFlag effectsEnabled = meshCache.BuildVertexReveal(GetCurrentTextInfo(), groupType, parsedGroups);
+			TMP_TextInfo textInfo = GetCurrentTextInfo();
+			EnsureCache();
+			EffectFlag effectsEnabled = meshCache.BuildVertexReveal(textInfo, groupType, parsedGroups);
 			return effectsEnabled;
 		}
 
 		public EffectFlag BuildVertexGroupsLooped(GroupType groupType, List<TextParsedGroup> parsedGroups)
 		{
-			EffectFlag effectsEnabled = meshCache.BuildVertexGroupsLooped(GetCurrentTextInfo(), groupType, parsedGroups);
+			TMP_TextInfo textInfo = GetCurrentTextInfo();
+			EnsureCache();
+			EffectFlag effectsEnabled = meshCache.BuildVertexGroupsLooped(textInfo, groupType, parsedGroups);
 			return effectsEnabled;
 		}
 
 		public EffectFlag BuildVertexGroupsHide(GroupType groupType, List<TextParsedGroup> parsedGroups)
 		{
-			EffectFlag effectsEnabled = meshCache.BuildVertexHide(GetCurrentTextInfo(), groupType, parsedGroups);
+			TMP_TextInfo textInfo = GetCurrentTextInfo();
+			EnsureCache();
+			EffectFlag effectsEnabled = meshCache.BuildVertexHide(textInfo, groupType, parsedGroups);
 			return effectsEnabled;
 		}
 
 		public MeshCache GetMeshCache()
+		{
+			EnsureCache();
+			return meshCache;
+		}
+
+		// The cache as it is, for a reader that only needs it while the text is not drawn as TMP made it (Extrude's draw order), so a plain text never pays for a snapshot
+		public MeshCache PeekMeshCache()
 		{
 			return meshCache;
 		}
@@ -334,7 +470,8 @@ namespace AllIn1Assets.AllIn1TextShader
 
 		public int GetNumCharacters()
 		{
-			return tmpText.text.Length;
+			// Null on a text a script just added, until it sets one
+			return tmpText.text != null ? tmpText.text.Length : 0;
 		}
 
 		public Bounds GetTextBounds()
