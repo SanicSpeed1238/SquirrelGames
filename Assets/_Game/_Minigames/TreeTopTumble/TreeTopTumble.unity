@@ -276,6 +276,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 761220642284011295, guid: e8540bcf69ca4e44aa1b865556e0c7b1, type: 3}
+      propertyPath: gameMusic
+      value: 
+      objectReference: {fileID: 8300000, guid: 3e208adee1d5e4946962e304c7264f91, type: 3}
     - target: {fileID: 845007812544824056, guid: e8540bcf69ca4e44aa1b865556e0c7b1, type: 3}
       propertyPath: m_LocalPosition.y
       value: 35.5
@@ -615,6 +619,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 452852938}
+  - component: {fileID: 452852939}
   m_Layer: 0
   m_Name: Environment
   m_TagString: Untagged
@@ -640,6 +645,19 @@ Transform:
   - {fileID: 1462337212}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &452852939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452852937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0facb1b64926027429bbea8e239b483a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TreeClimb_SimpleMove
+  destroyHeight: -1000
 --- !u!1 &540348891
 GameObject:
   m_ObjectHideFlags: 0
